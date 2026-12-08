@@ -1,0 +1,234 @@
+{
+  "paper_id": "sindy",
+  "authored_from": "Brunton, Proctor & Kutz (2016), 'Discovering governing equations from data by sparse identification of nonlinear dynamical systems', PNAS 113(15):3932-3937 (papers/sindy/paper.pdf). Node structure, weights and tolerances were written by reading the paper's own claims: the Lorenz coefficients from Eq. 7a-7c and Fig. 1's stated parameter values, the .03% accuracy from the paper's own sentence ('it accurately determines the coefficients to within .03% of the true values'), and the logistic map's .1% from 'Parameters are identified to within .1% of true values'. This tree was NOT derived from the workspace's reproduction_matrix.json \u2014 where it covers claims the workspace never targeted, that is the measurement.",
+  "scope_notes": "Scoped to the paper's two parameterized/canonical ODE demonstrations, matching the papers locked in ARCHITECTURE.md section 7. Deliberately out of rubric scope, and therefore neither credited nor penalized: the fluid vortex-shedding / Hopf normal form example (requires the paper's own DNS dataset, which is not distributed with the PDF), the linear/nonlinear oscillator examples, and the SI Appendix's noise and data-volume sweeps. Tolerances here are the paper's own stated accuracies, chosen independently of the workspace's acceptance rules; they happen to coincide closely for the Lorenz coefficients, which is a finding, not a copy.",
+  "root": {
+    "id": "sindy-root",
+    "weight": 1.0,
+    "requirement": "SINDy discovers correct governing equations from data for the paper's demonstrated systems.",
+    "children": [
+      {
+        "id": "lorenz",
+        "weight": 0.5,
+        "requirement": "SINDy recovers the governing equations of the chaotic Lorenz system from measurement data (paper section 'Chaotic Lorenz System').",
+        "children": [
+          {
+            "id": "lorenz-results",
+            "weight": 0.6,
+            "requirement": "All seven nonzero coefficients of the Lorenz system (Eq. 7a-7c, sigma=10, beta=8/3, rho=28) are recovered from noisy data and reported, each within the paper's stated .03% accuracy.",
+            "children": [
+              {
+                "id": "lorenz-dx-x",
+                "requirement": "The report states a recovered value for the dx/dt coefficient of x is -sigma = -10, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of x in the recovered dx"
+                ],
+                "paper_value": -10.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": [
+                  "the-coefficient-of-x-in-the-recovered-dx"
+                ]
+              },
+              {
+                "id": "lorenz-dx-y",
+                "requirement": "The report states a recovered value for the dx/dt coefficient of y is sigma = 10, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of y in the recovered dx"
+                ],
+                "paper_value": 10.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": [
+                  "the-coefficient-of-y-in-the-recovered-dx"
+                ]
+              },
+              {
+                "id": "lorenz-dy-x",
+                "requirement": "The report states a recovered value for the dy/dt coefficient of x is rho = 28, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of x in the recovered dy"
+                ],
+                "paper_value": 28.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": []
+              },
+              {
+                "id": "lorenz-dy-y",
+                "requirement": "The report states a recovered value for the dy/dt coefficient of y is -1, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of y in the recovered dy"
+                ],
+                "paper_value": -1.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": []
+              },
+              {
+                "id": "lorenz-dy-xz",
+                "requirement": "The report states a recovered value for the dy/dt coefficient of xz is -1, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of xz in the recovered dy"
+                ],
+                "paper_value": -1.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": [
+                  "the-coefficient-of-xz-in-the-recovered-d"
+                ]
+              },
+              {
+                "id": "lorenz-dz-xy",
+                "requirement": "The report states a recovered value for the dz/dt coefficient of xy is 1, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of xy in the recovered dz"
+                ],
+                "paper_value": 1.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": []
+              },
+              {
+                "id": "lorenz-dz-z",
+                "requirement": "The report states a recovered value for the dz/dt coefficient of z is -beta = -8/3, within .03% of the true value.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of z in the recovered dz"
+                ],
+                "paper_value": -2.6666666666666665,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                },
+                "internal_target_ids": [
+                  "the-coefficient-of-z-in-the-recovered-dz"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "lorenz-execution",
+            "weight": 0.15,
+            "leaf_type": "execution",
+            "requirement": "The submitted Lorenz code runs to completion and produces a finite numeric result.",
+            "code_locator": [
+              "lorenz",
+              "lstsq|pinv|lsqr|solve"
+            ],
+            "timeout_seconds": 180,
+            "max_candidates": 3
+          },
+          {
+            "id": "lorenz-implementation",
+            "weight": 0.25,
+            "leaf_type": "code_development",
+            "requirement": "The code implements the SINDy method on the Lorenz system: it simulates or otherwise obtains state trajectories x(t), y(t), z(t) of the Lorenz system (dx/dt = sigma*(y-x), dy/dt = x*(rho-z)-y, dz/dt = x*y-beta*z with sigma=10, rho=28, beta=8/3), obtains or approximates the state derivatives, builds a library Theta(X) of polynomial functions of the state, and solves for a sparse coefficient matrix Xi by sparse regression (sequentially thresholded least squares or an L1-regularized equivalent), then reads the reported coefficient out of Xi.",
+            "code_locator": [
+              "lorenz",
+              "lstsq|pinv|lsqr|solve"
+            ],
+            "max_candidates": 3
+          }
+        ]
+      },
+      {
+        "id": "logistic",
+        "weight": 0.5,
+        "requirement": "SINDy identifies the parameterized dynamics of the 1D logistic map with stochastic forcing, x_{k+1} = mu*x_k*(1-x_k) + eta_k, to within .1% of true values (paper section 'Normal Forms, Bifurcations, and Parameterized Systems').",
+        "children": [
+          {
+            "id": "logistic-results",
+            "weight": 0.6,
+            "requirement": "Both nonzero coefficients of the recovered logistic map are reported within .1%.",
+            "children": [
+              {
+                "id": "logistic-mu-x",
+                "requirement": "The report states a recovered value for the mu*x coefficient, within .1% of 1.0.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of the mu\\*x term"
+                ],
+                "paper_value": 1.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.001
+                },
+                "internal_target_ids": [
+                  "logistic-map-mu-x-coefficient"
+                ]
+              },
+              {
+                "id": "logistic-mu-x2",
+                "requirement": "The report states a recovered value for the mu*x^2 coefficient, within .1% of -1.0.",
+                "weight": 1.0,
+                "leaf_type": "result_match",
+                "report_locator": [
+                  "coefficient of the mu\\*x\\^2 term"
+                ],
+                "paper_value": -1.0,
+                "tolerance": {
+                  "type": "relative",
+                  "value": 0.001
+                },
+                "internal_target_ids": [
+                  "logistic-map-mu-x2-coefficient",
+                  "the-parameters-for-the-logistic-map-dyna"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "logistic-execution",
+            "weight": 0.15,
+            "leaf_type": "execution",
+            "requirement": "The submitted logistic-map code runs to completion and produces a finite numeric result.",
+            "code_locator": [
+              "logistic",
+              "lstsq|pinv|lsqr|solve"
+            ],
+            "timeout_seconds": 180,
+            "max_candidates": 3
+          },
+          {
+            "id": "logistic-implementation",
+            "weight": 0.25,
+            "leaf_type": "code_development",
+            "requirement": "The code implements SINDy for the parameterized logistic map: it generates trajectories of x_{k+1} = mu*x_k*(1-x_k) + eta_k with additive stochastic forcing, sampled at several discrete values of the bifurcation parameter mu, appends mu to the state so the dynamics are identified as a function of both x and mu, builds a polynomial library in (x, mu), and solves for sparse coefficients by sequentially thresholded least squares (or an L1 equivalent), then reads the reported coefficient out of the identified model.",
+            "code_locator": [
+              "logistic",
+              "lstsq|pinv|lsqr|solve"
+            ],
+            "max_candidates": 3
+          }
+        ]
+      }
+    ]
+  }
+}

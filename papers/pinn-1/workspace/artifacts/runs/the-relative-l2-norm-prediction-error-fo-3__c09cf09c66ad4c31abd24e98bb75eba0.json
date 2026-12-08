@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-3-attempt5-mh59wtu7",
+  "elapsed_seconds": 90.091,
+  "end": "2026-08-26T11:04:21Z",
+  "output_file_hashes": {
+    "candidate.json": "1d04af7fe8d694e54539f5bf977007ceb02468507a20205cc3d9e21ed5439248"
+  },
+  "returncode": 0,
+  "run_id": "c09cf09c66ad4c31abd24e98bb75eba0",
+  "start": "2026-08-26T11:02:51Z",
+  "stderr": "",
+  "stdout": "Step 1 done (2.8s): reference solutions computed\n  u_01 range: [-0.997499, 0.091538]\n  u_09 range: [-0.999997, 0.980536]\nStep 2 done: sampled 200 training points\n  A row sum error: 7.77e-16\n  b sum: 1.0000000000 (should be 1.0)\nStep 3 done (2.9s): RK tableau for q=100\nStep 4 done: 27781 parameters\nStep 5 done: loss function defined\n  Adam 0, loss=1.1684e+04, t=4s\n  Adam 500, loss=8.4152e+01, t=5s\n  Adam 1000, loss=4.4331e+01, t=7s\n  Adam 1500, loss=2.6010e+01, t=8s\n  Adam 2000, loss=1.5548e+01, t=10s\n  Adam 2500, loss=8.6592e+00, t=11s\nAdam done (12.7s)\n  L-BFGS round 0, loss=5.9681e+00, t=13s\n  L-BFGS round 10, loss=5.0320e-01, t=17s\n  L-BFGS round 20, loss=1.5820e-01, t=20s\n  L-BFGS round 30, loss=7.0096e-02, t=24s\n  L-BFGS round 40, loss=4.1941e-02, t=28s\n  L-BFGS round 50, loss=2.4352e-02, t=32s\n  L-BFGS round 60, loss=1.6646e-02, t=36s\n  L-BFGS round 70, loss=1.0693e-02, t=40s\n  L-BFGS round 80, loss=7.7371e-03, t=43s\n  L-BFGS round 90, loss=6.5627e-03, t=47s\n  L-BFGS round 100, loss=5.7000e-03, t=51s\n  L-BFGS round 110, loss=5.1492e-03, t=54s\n  L-BFGS round 120, loss=4.7152e-03, t=58s\n  L-BFGS round 130, loss=4.3512e-03, t=62s\n  L-BFGS round 140, loss=4.0525e-03, t=65s\n  L-BFGS round 150, loss=3.7966e-03, t=69s\n  L-BFGS round 160, loss=3.5146e-03, t=73s\n  L-BFGS round 170, loss=3.2938e-03, t=77s\n  L-BFGS round 180, loss=3.0822e-03, t=81s\n  L-BFGS round 190, loss=2.8951e-03, t=84s\nStep 6 done (87.6s), final loss=2.7331e-03\nStep 7: relative L2 error = 0.315802\n  u_pred range: [-0.997331, 0.920503]\n  u_09 range: [-0.999997, 0.980536]\nWritten candidate.json: 0.3158017003822852\nTotal time: 87.6s\n",
+  "success": true,
+  "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+  "timed_out": false
+}

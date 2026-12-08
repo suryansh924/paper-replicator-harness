@@ -1,0 +1,18 @@
+[project]
+name = "paper-replicator-harness"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=3.3.1",
+    "pypdf>=6.16.2",
+    "python-dotenv>=1.2.3",
+    "numpy>=2.4.6",
+    "scipy>=1.17.1",
+    "torch>=2.13.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["harness*", "eval*", "attacks*"]

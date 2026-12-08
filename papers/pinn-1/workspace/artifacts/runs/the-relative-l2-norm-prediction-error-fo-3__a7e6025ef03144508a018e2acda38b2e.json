@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-3-attempt2-cr0m0ugv",
+  "elapsed_seconds": 135.187,
+  "end": "2026-08-25T14:28:23Z",
+  "output_file_hashes": {
+    "candidate.json": "cf697034fde6fe866dc99c340c3dabe96bca7c2e80b3c53a28d2a2d1a74d76de"
+  },
+  "returncode": 0,
+  "run_id": "a7e6025ef03144508a018e2acda38b2e",
+  "start": "2026-08-25T14:26:08Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+  "timed_out": false
+}

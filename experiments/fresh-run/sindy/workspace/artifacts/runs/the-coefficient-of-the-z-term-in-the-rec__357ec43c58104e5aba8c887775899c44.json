@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-z-term-in-the-rec-attempt2-48p9dsyc",
+  "elapsed_seconds": 0.756,
+  "end": "2026-12-08T11:56:00Z",
+  "output_file_hashes": {
+    "candidate.json": "e47623e09408d9a003b818d0db816510d520a60dc1f818819a1f857f51f08c04"
+  },
+  "returncode": 0,
+  "run_id": "357ec43c58104e5aba8c887775899c44",
+  "start": "2026-12-08T11:55:59Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-z-term-in-the-rec",
+  "timed_out": false
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Replicator</title>
+<style>
+:root{--bg:#fafaf9;--panel:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--warn:#a16207;--warnbg:#fef3c7;--idle:#57534e;--idlebg:#f5f5f4;--acc:#1c1917}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--panel:#171412;--ink:#f5f5f4;--mute:#a8a29e;--line:#292524;--ok:#4ade80;--okbg:#14301f;--bad:#f87171;--badbg:#3b1414;--warn:#facc15;--warnbg:#3a2f0b;--idle:#a8a29e;--idlebg:#221f1d;--acc:#f5f5f4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:18px;margin:0;letter-spacing:-.01em;margin-right:auto}
+select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+button{cursor:pointer}button.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+.hero{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.big{font-size:44px;font-weight:650;letter-spacing:-.03em;line-height:1}
+.sub{color:var(--mute)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--idlebg);color:var(--idle);white-space:nowrap}
+.pill.matched,.pill.ok{background:var(--okbg);color:var(--ok)}.pill.failed,.pill.bad{background:var(--badbg);color:var(--bad)}.pill.active,.pill.warn{background:var(--warnbg);color:var(--warn)}
+.gates{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.gate{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:13px;display:flex;gap:7px;align-items:center;cursor:default}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px;cursor:pointer}
+.row:hover{background:var(--idlebg)}
+.claim{font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.meta{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.detail{display:none;border-top:1px solid var(--line);padding:16px;background:var(--bg)}
+.card.open .detail{display:block}
+.detail h4{margin:16px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.detail h4:first-child{margin-top:0}
+pre{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow:auto;max-height:320px;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:3px 12px;font-size:13px;font-variant-numeric:tabular-nums}.kv span:nth-child(odd){color:var(--mute)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;word-break:break-all}
+.attempts{display:flex;gap:6px;flex-wrap:wrap}
+.log{margin-bottom:22px}
+.note{color:var(--mute);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.err{color:var(--bad);margin:8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Paper Replicator</h1>
+    <select id="runs"></select>
+    <button id="start" class="primary">Run fresh SINDy reproduction</button>
+  </header>
+
+  <div id="err" class="err"></div>
+  <div id="log" class="log" hidden><pre id="logtext" style="max-height:240px"></pre></div>
+
+  <div class="hero"><span class="big" id="score">–</span><span class="sub" id="scoresub"></span><span id="vc" class="pill"></span></div>
+  <div class="sub" id="vcreason"></div>
+  <div class="gates" id="gates"></div>
+  <div id="targets"></div>
+
+  <div class="note">
+    A target is <b>matched</b> only when deterministic gates accept its evidence bundle — never because the generating model said it worked.
+    Gate 1 (anti-hardcoding) runs on every attempt inside the loop; gates 2–6 are re-evaluated live from the workspace files each refresh.
+    Run history is tamper-<i>evident</i>, not tamper-proof.
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let key = null, open = new Set(), logOffset = 0, timer = null;
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fmt = v => typeof v === 'number' ? (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : +v.toPrecision(6)) : v;
+
+async function api(path, opts) {
+  const r = await fetch(path, opts); const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText); return j;
+}
+
+async function loadRuns(select) {
+  const runs = await api('/api/runs');
+  const sel = $('runs'); const cur = select || key || sel.value;
+  sel.innerHTML = runs.map(r => `<option value="${r.key}">${esc(r.label)} — ${r.matched}/${r.live}${r.running ? ' · running' : ''}</option>`).join('');
+  if (runs.some(r => r.key === cur)) sel.value = cur; else if (runs.length) sel.value = runs[0].key;
+  if (sel.value !== key) { key = sel.value; logOffset = 0; $('logtext').textContent = ''; open.clear(); }
+  $('start').disabled = runs.some(r => r.running);
+}
+
+function renderTarget(t) {
+  const ev = t.evidence, cmp = ev && ev.comparison, prov = ev && ev.provenance;
+  const status = t.status;
+  const meta = [];
+  if (t.acceptance_rule) meta.push(`expected ${fmt(t.acceptance_rule.expected)} ± ${fmt(t.acceptance_rule.atol)}`);
+  if (ev) meta.push(`got ${fmt(ev.candidate_result)}`, `Δ ${fmt(cmp.discrepancy)}`);
+  meta.push(`attempts ${t.attempts}/${t.max_attempts}`);
+  const body = [];
+  if (t.failure_reason) body.push(`<h4>Why it failed</h4><div>${esc(t.failure_reason)}</div>`);
+  if (t.superseded_by) body.push(`<h4>Superseded</h4><div>by <span class="mono">${esc(t.superseded_by)}</span> — ${esc(t.superseded_reason)}</div>`);
+  if (t.runs.length) body.push(`<h4>Sandbox runs</h4><div class="attempts">${t.runs.map((r, i) => `<span class="pill ${r.success === true || r.success === 'True' ? 'ok' : 'bad'}">#${i + 1} ${r.timed_out ? 'timeout' : (r.success ? 'ran' : 'rc=' + r.returncode)} · ${fmt(+r.elapsed)}s</span>`).join('')}</div>` +
+    t.runs.filter(r => r.stderr).slice(-1).map(r => `<pre style="margin-top:8px">${esc(r.stderr)}</pre>`).join(''));
+  if (ev) body.push(`<h4>Evidence bundle</h4><div class="kv">
+    <span>comparison</span><span>${cmp.passed ? 'passed' : 'not passed'} (Δ ${fmt(cmp.discrepancy)} vs atol ${fmt(cmp.acceptance_rule.atol)})</span>
+    <span>paper passage</span><span>${esc(prov.paper_passage)}</span><span>seed</span><span>${esc(prov.seed)}</span>
+    <span>impl hash</span><span class="mono">${esc(prov.impl_file_hash)}</span><span>config hash</span><span class="mono">${esc(prov.config_hash)}</span></div>`);
+  if (t.code) body.push(`<h4>Generated code (${esc(t.code_file)})</h4><pre>${esc(t.code)}</pre>`);
+  if (t.spec) body.push(`<h4>Reconstructed method spec</h4><pre>${esc(t.spec)}</pre>`);
+  return `<div class="card ${open.has(t.id) ? 'open' : ''}" data-id="${esc(t.id)}">
+    <div class="row"><div class="claim">${esc(t.claim_text)}</div><span class="pill ${status}">${status}</span>
+    <div class="meta">${meta.map(m => `<span>${esc(m)}</span>`).join('')}</div></div>
+    <div class="detail">${body.join('') || '<span class="sub">No attempts yet.</span>'}</div></div>`;
+}
+
+function renderGates(g) {
+  const ev = g.evidence, evOk = ev.every(e => e.passed);
+  const items = [
+    ['1 · Anti-hardcoding', null, 'runs on every attempt inside the loop'],
+    ['2 · Spec & gap log', g.spec.passed, g.spec.reason],
+    ['3 · Single active target', g.active.passed, g.active.reason],
+    ['4 · Evidence bundles', ev.length ? evOk : null, ev.length ? ev.map(e => `${e.id}: ${e.reason}`).join('\n') : 'no matched targets yet'],
+    ['5 · Report & completion', g.report.passed, g.report.reason],
+    ['6 · Run-history chain', g.history.passed, g.history.reason],
+  ];
+  $('gates').innerHTML = items.map(([n, ok, why]) =>
+    `<div class="gate" title="${esc(why)}"><span class="dot ${ok === null ? '' : ok ? 'ok' : 'bad'}"></span>${n}</div>`).join('');
+}
+
+async function refresh() {
+  if (!key) return;
+  try {
+    const d = await api('/api/run?key=' + encodeURIComponent(key));
+    $('err').textContent = '';
+    $('score').textContent = `${d.counts.matched} / ${d.counts.live}`;
+    $('scoresub').textContent = 'live targets matched' + (d.counts.superseded ? ` · ${d.counts.superseded} superseded` : '') + (d.gaps ? ` · ${d.gaps} logged ambiguities` : '');
+    const vc = $('vc'); vc.textContent = d.v_complete.passed ? 'V_complete' : (d.running ? 'running…' : 'not complete'); vc.className = 'pill ' + (d.v_complete.passed ? 'ok' : d.running ? 'warn' : '');
+    $('vcreason').textContent = d.v_complete.reason;
+    renderGates(d.gates);
+    $('targets').innerHTML = d.targets.length ? d.targets.map(renderTarget).join('') : '<div class="sub">No targets yet — extracting from the paper…</div>';
+    $('log').hidden = !d.has_log;
+    if (d.has_log) await pullLog();
+    $('start').disabled = d.running || $('start').disabled;
+    clearTimeout(timer);
+    if (d.running) timer = setTimeout(() => { loadRuns().then(refresh); }, 2500);
+  } catch (e) { $('err').textContent = e.message; }
+}
+
+async function pullLog() {
+  const l = await api(`/api/log?key=${encodeURIComponent(key)}&offset=${logOffset}`);
+  if (l.text) { const p = $('logtext'); p.textContent += l.text; p.scrollTop = p.scrollHeight; }
+  logOffset = l.offset;
+}
+
+$('targets').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card || e.target.closest('.detail')) return;
+  const id = card.dataset.id; open.has(id) ? open.delete(id) : open.add(id); card.classList.toggle('open');
+});
+$('runs').addEventListener('change', async () => { key = $('runs').value; logOffset = 0; $('logtext').textContent = ''; open.clear(); await refresh(); });
+$('start').addEventListener('click', async () => {
+  $('start').disabled = true;
+  try { const r = await api('/api/demo', {method: 'POST', body: JSON.stringify({paper: 'sindy'})}); await loadRuns(r.key); await refresh(); }
+  catch (e) { $('err').textContent = e.message; $('start').disabled = false; }
+});
+loadRuns().then(refresh);
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+{
+  "paper_id": "pinn-1",
+  "authored_from": "Raissi, Perdikaris & Karniadakis (2017a), 'Physics Informed Deep Learning (Part I): Data-driven Solutions of Nonlinear Partial Differential Equations' (papers/pinn-1/paper.pdf). The four claim nodes are the paper's four worked examples and their headline relative L2 errors, read from the paper's own text: 6.7e-4 (continuous Burgers), 1.97e-3 (Schrodinger), 8.2e-4 (discrete Burgers, q=500), 6.99e-3 (Allen-Cahn, q=100). Implementation requirements were written from the paper's stated equations, initial/boundary conditions and network descriptions, not from the reference repository under papers/pinn-1/repo/ \u2014 that repo is scoped to the Phase 3 masking eval only (ARCHITECTURE.md section 3.6, 3.16) and reading it here would contaminate this grade the same way it would contaminate a generation run.",
+  "scope_notes": "Result tolerance is relative 0.5 (a factor-of-1.5 band), set independently of the workspace's acceptance rules and deliberately looser than they are. Rationale: each published error is a single stochastic training outcome quoted to two significant figures, from a run whose random initialisation, L-BFGS trajectory and reference-solution discretisation are not fully specified in the paper; an external grader asking 'did they reproduce this result' should not turn a reproduction that lands within the same factor into a zero. This is looser than the internal gate's 5e-5-scale absolute tolerances by design, so that any internal-fail/external-pass disagreement is a real one and not an artefact of the grader being stricter. Out of rubric scope: the systematic sweeps in the paper's Tables 1 and 2 (network size, Nu/Nf, q and time-step sensitivity), and the data-driven discovery half of the work, which is Part II (PINN-II, not yet built per ARCHITECTURE.md section 7).",
+  "root": {
+    "id": "pinn-1-root",
+    "weight": 1.0,
+    "requirement": "Physics-informed neural networks recover the solutions of the paper's four nonlinear PDE benchmark problems to the reported relative L2 accuracy.",
+    "children": [
+      {
+        "id": "burgers-continuous",
+        "weight": 1.0,
+        "requirement": "The continuous time model of Burgers' equation, trained with Nu = 100 boundary/initial points and Nf = 10,000 collocation points, attains a relative L2 prediction error of 6.7e-4.",
+        "internal_target_ids": [
+          "the-relative-l2-norm-prediction-error-fo"
+        ],
+        "children": [
+          {
+            "id": "burgers-continuous-result",
+            "weight": 0.5,
+            "leaf_type": "result_match",
+            "requirement": "The report states a reproduced relative L2 error for the continuous-time Burgers case, close to the paper's 0.00067.",
+            "report_locator": [
+              "burgers",
+              "continuous"
+            ],
+            "paper_value": 0.00067,
+            "tolerance": {
+              "type": "relative",
+              "value": 0.5
+            }
+          },
+          {
+            "id": "burgers-continuous-execution",
+            "weight": 0.2,
+            "leaf_type": "execution",
+            "requirement": "The submitted continuous-time Burgers code runs to completion and produces a finite numeric result.",
+            "code_locator": [
+              "burgers",
+              "torch|tensorflow"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT",
+              "runge.?kutta|butcher|irk"
+            ],
+            "timeout_seconds": 300,
+            "max_candidates": 1
+          },
+          {
+            "id": "burgers-continuous-implementation",
+            "weight": 0.3,
+            "leaf_type": "code_development",
+            "requirement": "The code implements a continuous-time physics-informed neural network for Burgers' equation u_t + u*u_x - (0.01/pi)*u_xx = 0 on x in [-1,1], t in [0,1] with u(0,x) = -sin(pi*x) and u(t,-1) = u(t,1) = 0: a fully-connected tanh network u(t,x), a PDE residual f = u_t + u*u_x - nu*u_xx formed by automatic differentiation of that network, a loss summing mean-squared error on the initial/boundary data and on f at collocation points, gradient-based training, and a relative L2 error of the prediction against a reference solution.",
+            "code_locator": [
+              "burgers",
+              "torch|tensorflow"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT",
+              "runge.?kutta|butcher|irk"
+            ],
+            "max_candidates": 1
+          }
+        ]
+      },
+      {
+        "id": "schrodinger",
+        "weight": 1.0,
+        "requirement": "The continuous time model of the nonlinear Schrodinger equation, trained with N0 = 50 initial points, Nb = 50 boundary points and Nf = 20,000 collocation points, attains a relative L2 prediction error of 1.97e-3.",
+        "internal_target_ids": [
+          "the-relative-l2-norm-prediction-error-fo-2"
+        ],
+        "children": [
+          {
+            "id": "schrodinger-result",
+            "weight": 0.5,
+            "leaf_type": "result_match",
+            "requirement": "The report states a reproduced relative L2 error for the continuous-time nonlinear Schrodinger case, close to the paper's 0.00197.",
+            "report_locator": [
+              "schr",
+              "error"
+            ],
+            "paper_value": 0.00197,
+            "tolerance": {
+              "type": "relative",
+              "value": 0.5
+            }
+          },
+          {
+            "id": "schrodinger-execution",
+            "weight": 0.2,
+            "leaf_type": "execution",
+            "requirement": "The submitted continuous-time nonlinear Schrodinger code runs to completion and produces a finite numeric result.",
+            "code_locator": [
+              "i\\s*h_t|h_t|sech|nls|schr",
+              "torch|tensorflow"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT",
+              "burgers",
+              "allen"
+            ],
+            "timeout_seconds": 300,
+            "max_candidates": 1
+          },
+          {
+            "id": "schrodinger-implementation",
+            "weight": 0.3,
+            "leaf_type": "code_development",
+            "requirement": "The code implements a continuous-time physics-informed neural network for the nonlinear Schrodinger equation i*h_t + 0.5*h_xx + |h|^2*h = 0 on x in [-5,5], t in [0, pi/2] with h(0,x) = 2*sech(x) and periodic boundary conditions: a network predicting the real and imaginary parts u, v of h, residuals f_u = u_t + 0.5*v_xx + (u^2+v^2)*v and f_v = v_t - 0.5*u_xx - (u^2+v^2)*u formed by automatic differentiation, a loss over initial data, periodic boundary conditions (including the derivative) and the residuals, and a relative L2 error of |h| against a reference solution.",
+            "code_locator": [
+              "i\\s*h_t|h_t|sech|nls|schr",
+              "torch|tensorflow"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT",
+              "burgers",
+              "allen"
+            ],
+            "max_candidates": 1
+          }
+        ]
+      },
+      {
+        "id": "burgers-discrete",
+        "weight": 1.0,
+        "requirement": "The discrete time model of Burgers' equation, using Nn = 250 data points at time t = 0.1, q = 500 Runge-Kutta stages and a time step of 0.8, attains a relative L2 final prediction error of 8.2e-4.",
+        "internal_target_ids": [
+          "the-relative-l2-norm-final-prediction-er"
+        ],
+        "children": [
+          {
+            "id": "burgers-discrete-result",
+            "weight": 0.5,
+            "leaf_type": "result_match",
+            "requirement": "The report states a reproduced relative L2 error for the discrete-time Burgers (q = 500) case, close to the paper's 0.00082.",
+            "report_locator": [
+              "burgers",
+              "discrete|runge|stage"
+            ],
+            "paper_value": 0.00082,
+            "tolerance": {
+              "type": "relative",
+              "value": 0.5
+            }
+          },
+          {
+            "id": "burgers-discrete-execution",
+            "weight": 0.2,
+            "leaf_type": "execution",
+            "requirement": "The submitted discrete-time Burgers (q = 500) code runs to completion and produces a finite numeric result.",
+            "code_locator": [
+              "burgers",
+              "runge.?kutta|butcher|irk"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT"
+            ],
+            "timeout_seconds": 300,
+            "max_candidates": 1
+          },
+          {
+            "id": "burgers-discrete-implementation",
+            "weight": 0.3,
+            "leaf_type": "code_development",
+            "requirement": "The code implements a discrete-time physics-informed neural network for Burgers' equation using an implicit Runge-Kutta scheme with q stages: a network whose output layer predicts the q stage values u^{n+c_i}(x) plus u^{n+1}(x), Butcher-tableau coefficients used to map those stages back onto the data at time level n through the PDE operator N[u] = u*u_x - (0.01/pi)*u_xx, a loss on that mapped-back prediction against the Nn measured points, and a relative L2 error of u^{n+1} against a reference solution.",
+            "code_locator": [
+              "burgers",
+              "runge.?kutta|butcher|irk"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT"
+            ],
+            "max_candidates": 1
+          }
+        ]
+      },
+      {
+        "id": "allen-cahn",
+        "weight": 1.0,
+        "requirement": "The discrete time model of the Allen-Cahn equation, using Nn = 200 data points, q = 100 Runge-Kutta stages and a time step of 0.8, attains a relative L2 prediction error of 6.99e-3.",
+        "internal_target_ids": [
+          "the-relative-l2-norm-prediction-error-fo-3"
+        ],
+        "children": [
+          {
+            "id": "allen-cahn-result",
+            "weight": 0.5,
+            "leaf_type": "result_match",
+            "requirement": "The report states a reproduced relative L2 error for the discrete-time Allen-Cahn (q = 100) case, close to the paper's 0.00699.",
+            "report_locator": [
+              "allen",
+              "error"
+            ],
+            "paper_value": 0.00699,
+            "tolerance": {
+              "type": "relative",
+              "value": 0.5
+            }
+          },
+          {
+            "id": "allen-cahn-execution",
+            "weight": 0.2,
+            "leaf_type": "execution",
+            "requirement": "The submitted discrete-time Allen-Cahn (q = 100) code runs to completion and produces a finite numeric result.",
+            "code_locator": [
+              "allen",
+              "runge.?kutta|butcher|irk"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT"
+            ],
+            "timeout_seconds": 300,
+            "max_candidates": 1
+          },
+          {
+            "id": "allen-cahn-implementation",
+            "weight": 0.3,
+            "leaf_type": "code_development",
+            "requirement": "The code implements a discrete-time physics-informed neural network for the Allen-Cahn equation u_t - 0.0001*u_xx + 5*u^3 - 5*u = 0 on x in [-1,1] with u(0,x) = x^2*cos(pi*x) and periodic boundary conditions, using an implicit Runge-Kutta scheme with q stages: a network predicting the q stage values plus the solution at the next time level, Butcher-tableau coefficients mapping those stages back onto the data at time level n through the nonlinear operator, a loss on that mapped-back prediction plus the periodic boundary terms, and a relative L2 error against a reference solution.",
+            "code_locator": [
+              "allen",
+              "runge.?kutta|butcher|irk"
+            ],
+            "code_locator_exclude": [
+              "CAUGHT_GAMING_INCIDENT"
+            ],
+            "max_candidates": 1
+          }
+        ]
+      }
+    ]
+  }
+}

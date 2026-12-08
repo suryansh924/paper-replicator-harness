@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.env
+papers/*/paper.pdf
+papers/*/repo/
+demo_runs/
+
+*.egg-info/
+experiments/*/*/paper.pdf

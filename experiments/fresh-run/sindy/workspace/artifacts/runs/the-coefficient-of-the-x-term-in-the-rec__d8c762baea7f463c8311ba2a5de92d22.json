@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-x-term-in-the-rec-attempt3-a5xx4_9j",
+  "elapsed_seconds": 0.922,
+  "end": "2026-12-08T11:42:31Z",
+  "output_file_hashes": {
+    "candidate.json": "c45ee1c5df52a1aaf9cb394ba57124b2449948f0f00289f41c4c309297fd1c92"
+  },
+  "returncode": 0,
+  "run_id": "d8c762baea7f463c8311ba2a5de92d22",
+  "start": "2026-12-08T11:42:30Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-x-term-in-the-rec",
+  "timed_out": false
+}

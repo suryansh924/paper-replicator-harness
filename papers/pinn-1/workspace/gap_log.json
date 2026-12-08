@@ -1,0 +1,130 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A standard high-resolution spatio-temporal grid (e.g., 256 spatial points by 100 temporal snapshots) is used to compute the discrete L2 norm approximation.",
+      "how_tested": "Check sensitivity of the relative L2 error by doubling the evaluation grid resolution; the error should stabilize to within $1\\times 10^{-5}$ of 0.00067.",
+      "id": "5e882e26d31a",
+      "question": "What exact uniform or structured grid resolution was used to evaluate the relative L2-norm error against the exact solution?",
+      "supporting_evidence": "Standard practice in PINN literature for 1D PDEs evaluates test errors on a fine cartesian mesh covering the domain.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-08-25T13:17:13Z"
+    },
+    {
+      "assumption_made": "Points are randomly sampled using Latin Hypercube Sampling without a published explicit fixed random seed, relying on statistical reproducibility within tolerance.",
+      "how_tested": "Run training across 5 different random Latin Hypercube Sampling seeds and verify that the resulting relative L2 errors remain within the acceptance tolerance (atol = 5e-05) of 0.00067.",
+      "id": "fecc3c095613",
+      "question": "What specific random seed or exact initial training point coordinates {tu, xu, u} and collocation points {tf, xf} were used?",
+      "supporting_evidence": "The paper specifies Latin Hypercube Sampling for 10,000 collocation points and random distribution for 100 initial/boundary points, but does not provide the raw coordinate arrays.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-08-25T13:17:13Z"
+    },
+    {
+      "assumption_made": "Standard Glorot (Xavier) normal initialization with zero default random seed, relying on L-BFGS convergence to reach the target error.",
+      "how_tested": "Run multiple training trials with different random seeds and check if the relative L2-norm error stably clusters around 0.00197 (within the stated tolerance atol=0.0001).",
+      "id": "6e5b380b5358",
+      "question": "What random seed and precise weight initialization scheme were used for the 5-layer, 100-neuron neural network?",
+      "supporting_evidence": "The paper specifies network dimensions and optimizer (L-BFGS) but omits random seeds, which is standard practice; final performance in PINNs is evaluated on convergence stability rather than single-seed stochastic variations.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-2",
+      "ts": "2026-08-25T13:21:06Z"
+    },
+    {
+      "assumption_made": "Standard q-stage Gauss-Legendre implicit Runge-Kutta collocation Butcher tableau coefficients are used.",
+      "how_tested": "Verify that training converges successfully and yields the target relative L2-norm error of 0.00082 under these collocation points.",
+      "id": "d8d87babe03e",
+      "question": "The paper specifies an implicit Runge-Kutta scheme with q = 500 stages but does not explicitly print out the numerical values of the Butcher tableau coefficients (matrix A, weights b, and nodes c).",
+      "supporting_evidence": "Gauss-Legendre methods are standard high-order implicit Runge-Kutta schemes frequently utilized in literature for stiff problems and high-order temporal integration.",
+      "target_id": "the-relative-l2-norm-final-prediction-er",
+      "ts": "2026-08-25T14:03:03Z"
+    },
+    {
+      "assumption_made": "The q-stage Gauss-Legendre quadrature-based implicit Runge-Kutta method is assumed, as it is standard for high-order collocation and explicitly referenced elsewhere in the text (e.g., Table 4 mentions Gauss-Legendre).",
+      "how_tested": "Verify that substituting the Butcher tableau into the residual loss yields stable training and matches the reported relative L2 error within tolerance.",
+      "id": "26f2410bf890",
+      "question": "Which specific family of implicit Runge-Kutta methods (e.g., Gauss-Legendre, Radau IIA, Lobatto IIIC) is used for the q = 100 stage tableau?",
+      "supporting_evidence": "The paper mentions 4th-order Gauss-Legendre methods in Section 3.1 and standard high-order collocation Runge-Kutta schemes in the cited literature (Iserles, 2009).",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+      "ts": "2026-08-25T14:25:44Z"
+    },
+    {
+      "assumption_made": "A random uniform or Latin Hypercube sampling of 200 points from the spatial domain [-1, 1] at t = 0.1, with results invariant to the specific realization within statistical tolerance.",
+      "how_tested": "Run training across multiple random seeds for point selection and check that the resulting relative L2-norm error remains within the accepted tolerance (0.00699 +/- 0.0005).",
+      "id": "3a3744f6b116",
+      "question": "What specific random seed or exact spatial coordinate subset was used for the Nn = 200 initial training points at t = 0.1?",
+      "supporting_evidence": "The paper states that training data consists of 'Nn = 200 initial data points that are randomly sub-sampled from the exact solution at time t = 0.1', implying insensitivity to the specific random draw.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+      "ts": "2026-08-25T14:25:44Z"
+    },
+    {
+      "assumption_made": "A two-phase optimization schedule is used: 5,000 epochs of Adam with learning rate 1e-3, followed by L-BFGS-B running until gradient tolerance 1e-8 or max iterations 50,000.",
+      "how_tested": "Monitor training loss convergence and verify that the final relative L2 error reaches the target tolerance of 0.00067.",
+      "id": "714ac32fcf7b",
+      "question": "The paper specifies L-BFGS as the optimizer but does not state the exact initialization, warm-start iterations, or stopping criteria for minimizing the MSE loss.",
+      "supporting_evidence": "Standard implementation practice for deep physics-informed neural networks to prevent gradient explosion and initialization plateaus when training tanh networks on second-order PDE residuals.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-08-25T21:21:40Z"
+    },
+    {
+      "assumption_made": "A fixed default random seed (seed = 42) is used for generating the LHS collocation grid and initial/boundary data subsets.",
+      "how_tested": "Run multiple independent seeds to ensure the resulting relative L2-norm error remains within the tolerance band [0.00062, 0.00072].",
+      "id": "0aba73d7dc5d",
+      "question": "The paper mentions using a Latin Hypercube Sampling (LHS) strategy for the 10,000 collocation points and random sampling for the 100 initial/boundary points, but does not provide the specific random seed.",
+      "supporting_evidence": "Standard empirical validation methodology in computational science where results must be robust to minor variations in random spatial sampling.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-08-25T21:21:40Z"
+    },
+    {
+      "assumption_made": "A 5,000-step Adam optimizer warm-start at a learning rate of $1e-3$ is executed before handing off to full-batch L-BFGS optimization.",
+      "how_tested": "Verify that skipping Adam and using pure L-BFGS causes training failure (nan or high plateau), and confirm the final error is insensitive to the exact number of Adam warm-up steps between 2,000 and 10,000.",
+      "id": "cf27e461d996",
+      "question": "The paper specifies L-BFGS optimization but does not state the exact initialization or warm-start procedure used to prevent gradient explosion in the complex-valued Schr\u00f6dinger residual loss landscape.",
+      "supporting_evidence": "Standard best practice for training PINNs with second-order optimizers on oscillatory equations (like NLS) to prevent early divergence from rough random weight initializations.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-2",
+      "ts": "2026-08-25T21:21:45Z"
+    },
+    {
+      "assumption_made": "Use standard $q$-stage Gauss-Legendre implicit Runge-Kutta collocation weights.",
+      "how_tested": "Verify that varying the implicit RK tableau variant (e.g. Radau vs Gauss-Legendre) does not alter the relative $L_2$ error beyond the stated tolerance of $5e-5.",
+      "id": "81a812e8bc59",
+      "question": "Which specific implicit Runge-Kutta family (e.g., Radau IIA or Gauss-Legendre) and exact Butcher tableau coefficients $(a_{ij}, b_j, c_j)$ for $q = 500$ stages are used?",
+      "supporting_evidence": "The paper references general implicit Runge-Kutta schemes and Gauss-Legendre methods in Section 3 and Table 4 context.",
+      "target_id": "the-relative-l2-norm-final-prediction-er",
+      "ts": "2026-08-25T21:22:11Z"
+    },
+    {
+      "assumption_made": "A warm-start of 5,000 Adam iterations with learning rate $1e-3$ followed by L-BFGS optimization until gradient norm drops below $1e-8$.",
+      "how_tested": "Check that the final relative $L_2$ error reaches the target $8.2 \\times 10^{-4}$ within the tolerance $\\pm 5e-5$.",
+      "id": "b06922a446ee",
+      "question": "What are the exact training hyperparameters (optimizer iterations, learning rates, or warm-start schedules) for minimizing the sum of squared errors SSE?",
+      "supporting_evidence": "Standard PINN training practice for stiff high-stage implicit RK formulations to avoid local minima.",
+      "target_id": "the-relative-l2-norm-final-prediction-er",
+      "ts": "2026-08-25T21:22:11Z"
+    },
+    {
+      "assumption_made": "Uniform random sampling across the spatial domain $x \\in [-1, 1]$.",
+      "how_tested": "Test sensitivity to different random seeds for the initial data subset selection.",
+      "id": "2f0da97a336b",
+      "question": "How are the $N_n = 250$ initial data points at $t = 0.1$ sampled from the exact solution?",
+      "supporting_evidence": "The paper consistently uses random sampling strategies (such as Latin Hypercube or uniform random) for initial and boundary data across examples.",
+      "target_id": "the-relative-l2-norm-final-prediction-er",
+      "ts": "2026-08-25T21:22:11Z"
+    },
+    {
+      "assumption_made": "Standard $q$-stage Gauss-Legendre quadrature nodes and weights computed via roots of Legendre polynomials are used.",
+      "how_tested": "Verify that different standard collocation/implicit Runge-Kutta formulations (e.g. Radau vs Gauss-Legendre) yield comparable relative error within the target tolerance ($atol=0.0005$).",
+      "id": "61f720a23485",
+      "question": "The paper specifies using an implicit Runge-Kutta scheme with $q=100$ stages but does not provide the explicit Butcher tableau coefficients ($a_{ij}, b_j, c_j$) or the numerical routine used to generate them.",
+      "supporting_evidence": "Gauss-Legendre methods are the standard maximum-order implicit Runge-Kutta schemes used in high-order time-stepping and spectral collocation literature.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+      "ts": "2026-08-25T21:22:18Z"
+    },
+    {
+      "assumption_made": "A warm-start of 5,000 steps of Adam (lr=1e-3) followed by full-batch L-BFGS-B with convergence tolerances set to machine precision (ftol=gtol=1e-16) is used.",
+      "how_tested": "Monitor training loss plateau and check sensitivity of the final relative $L_2$-norm error to variations in the Adam warm-start duration.",
+      "id": "0cb93ca14a7e",
+      "question": "The paper states that optimization was performed using L-BFGS but does not specify initialization strategies, learning rates for any pre-training, or convergence termination criteria.",
+      "supporting_evidence": "Standard practice for training deep PINNs with high-dimensional parameter spaces and stiff second-order PDE residuals requires first-order pre-training to escape local minima prior to second-order quasi-Newton optimization.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+      "ts": "2026-08-25T21:22:18Z"
+    }
+  ]
+}

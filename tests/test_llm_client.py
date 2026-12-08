@@ -1,0 +1,130 @@
+import httpx2
+import pytest
+from openai import InternalServerError, RateLimitError
+
+from harness import llm_client
+from harness.llm_client import LLMClient, RateLimitExhaustedError
+
+
+def _rate_limit_error() -> RateLimitError:
+    req = httpx2.Request("POST", "https://example.com")
+    resp = httpx2.Response(429, request=req)
+    return RateLimitError("rate limited", response=resp, body=None)
+
+
+class _FakeChoice:
+    def __init__(self, content: str):
+        self.message = type("Msg", (), {"content": content})()
+
+
+class _FakeResponse:
+    def __init__(self, content: str):
+        self.choices = [_FakeChoice(content)]
+
+
+class _FakeCompletions:
+    """Stands in for client.chat.completions. `behaviors` is a list of
+    either exceptions to raise or strings to return, consumed in order."""
+
+    def __init__(self, behaviors: list):
+        self.behaviors = list(behaviors)
+        self.calls: list[dict] = []
+
+    def create(self, **kwargs):
+        self.calls.append(kwargs)
+        behavior = self.behaviors.pop(0)
+        if isinstance(behavior, Exception):
+            raise behavior
+        return _FakeResponse(behavior)
+
+
+class _FakeOpenAI:
+    def __init__(self, completions: _FakeCompletions):
+        self.chat = type("Chat", (), {"completions": completions})()
+
+
+def _make_client(monkeypatch, behaviors, provider="gemini"):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    fake_completions = _FakeCompletions(behaviors)
+    monkeypatch.setattr(
+        llm_client, "OpenAI", lambda **kwargs: _FakeOpenAI(fake_completions)
+    )
+    monkeypatch.setattr(llm_client.time, "sleep", lambda _seconds: None)
+    client = LLMClient(provider=provider, max_retries=3, base_delay=0.01)
+    return client, fake_completions
+
+
+def test_missing_api_key_raises(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        LLMClient(provider="gemini")
+
+
+def test_unknown_provider_raises(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    with pytest.raises(ValueError, match="unknown provider"):
+        LLMClient(provider="not-a-real-provider")
+
+
+def test_complete_returns_text(monkeypatch):
+    client, fake = _make_client(monkeypatch, ["hello world"])
+    result = client.complete([{"role": "user", "content": "hi"}])
+    assert result == "hello world"
+    assert fake.calls[0]["model"] == llm_client.PROVIDERS["gemini"].model
+
+
+def test_complete_retries_on_rate_limit_then_succeeds(monkeypatch):
+    client, fake = _make_client(
+        monkeypatch, [_rate_limit_error(), _rate_limit_error(), "recovered"]
+    )
+    result = client.complete([{"role": "user", "content": "hi"}])
+    assert result == "recovered"
+    assert len(fake.calls) == 3
+
+
+def test_complete_raises_after_exhausting_retries(monkeypatch):
+    client, fake = _make_client(
+        monkeypatch, [_rate_limit_error(), _rate_limit_error(), _rate_limit_error(), _rate_limit_error()]
+    )
+    with pytest.raises(RateLimitExhaustedError):
+        client.complete([{"role": "user", "content": "hi"}])
+    # max_retries=3 -> 1 initial attempt + 3 retries = 4 calls before giving up
+    assert len(fake.calls) == 4
+
+
+def test_complete_json_mode_sets_response_format(monkeypatch):
+    client, fake = _make_client(monkeypatch, ['{"ok": true}'])
+    result = client.complete([{"role": "user", "content": "hi"}], json_mode=True)
+    assert result == '{"ok": true}'
+    assert fake.calls[0]["response_format"] == {"type": "json_object"}
+
+
+def test_complete_without_json_mode_omits_response_format(monkeypatch):
+    client, fake = _make_client(monkeypatch, ["plain text"])
+    client.complete([{"role": "user", "content": "hi"}])
+    assert "response_format" not in fake.calls[0]
+
+
+def test_complete_with_pdf_embeds_base64_data_uri(monkeypatch, tmp_path):
+    pdf_path = tmp_path / "paper.pdf"
+    pdf_path.write_bytes(b"%PDF-1.4 fake pdf bytes")
+    client, fake = _make_client(monkeypatch, ["extracted"])
+
+    result = client.complete_with_pdf(pdf_path, "extract targets")
+
+    assert result == "extracted"
+    sent_messages = fake.calls[0]["messages"]
+    content = sent_messages[0]["content"]
+    assert content[0] == {"type": "text", "text": "extract targets"}
+    assert content[1]["type"] == "image_url"
+    assert content[1]["image_url"]["url"].startswith("data:application/pdf;base64,")
+
+
+def test_server_errors_are_retried_as_infrastructure(monkeypatch):
+    req = httpx2.Request("POST", "https://example.com")
+    err = InternalServerError("unavailable", response=httpx2.Response(503, request=req), body=None)
+    client, fake = _make_client(monkeypatch, [err, "recovered"])
+    assert client.complete([{"role": "user", "content": "hi"}]) == "recovered"
+    client, _ = _make_client(monkeypatch, [err] * 4)
+    with pytest.raises(RateLimitExhaustedError):
+        client.complete([{"role": "user", "content": "hi"}])

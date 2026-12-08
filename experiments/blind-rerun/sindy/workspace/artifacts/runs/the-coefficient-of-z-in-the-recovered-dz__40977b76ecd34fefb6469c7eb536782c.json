@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-z-in-the-recovered-dz-attempt2-knfld73i",
+  "elapsed_seconds": 0.456,
+  "end": "2026-11-29T11:31:53Z",
+  "output_file_hashes": {
+    "candidate.json": "3640e9c4fd7ac44b3c3e9054a5b453ab206ee607ddb452c786f86101c9c4cc5b"
+  },
+  "returncode": 0,
+  "run_id": "40977b76ecd34fefb6469c7eb536782c",
+  "start": "2026-11-29T11:31:52Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+  "timed_out": false
+}

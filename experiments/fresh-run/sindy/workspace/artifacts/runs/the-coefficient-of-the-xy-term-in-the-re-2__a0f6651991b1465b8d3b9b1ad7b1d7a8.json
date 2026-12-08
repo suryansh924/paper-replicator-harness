@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-xy-term-in-the-re-2-attempt3-u6d9the0",
+  "elapsed_seconds": 0.815,
+  "end": "2026-12-08T11:47:43Z",
+  "output_file_hashes": {
+    "candidate.json": "cc77c3a69ef55fdddaf8584abe26c023b0191b67eea72b7e154f38f946dee00e"
+  },
+  "returncode": 0,
+  "run_id": "a0f6651991b1465b8d3b9b1ad7b1d7a8",
+  "start": "2026-12-08T11:47:42Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-xy-term-in-the-re-2",
+  "timed_out": false
+}

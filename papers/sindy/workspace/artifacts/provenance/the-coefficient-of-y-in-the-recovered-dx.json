@@ -1,0 +1,18 @@
+{
+  "candidate_result": 9.999999999999996,
+  "comparison": {
+    "acceptance_rule": {
+      "atol": 0.003,
+      "expected": 10.0,
+      "type": "tolerance"
+    },
+    "discrepancy": 3.552713678800501e-15,
+    "passed": true
+  },
+  "provenance": {
+    "config_hash": "a2eb1a3eeb9d33ec4cf8bee9cdc3710407a596455929abe999459ea73f0f00bd",
+    "impl_file_hash": "35154e68017769b55c1f616e18f4752f9f801c4eeda3794426ae433603191281",
+    "paper_passage": "Page 4, Section Chaotic Lorenz System",
+    "seed": 0
+  }
+}

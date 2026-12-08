@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-final-prediction-er-attempt3-ay_zx1iw",
+  "elapsed_seconds": 224.193,
+  "end": "2026-08-25T14:17:11Z",
+  "output_file_hashes": {
+    "candidate.json": "71c45d233d602e4374af1322d401966dfbf77d3a38c1389f5883b85ec59496c7"
+  },
+  "returncode": 0,
+  "run_id": "9bb9aaf1c92c432a8ba6f8762a60ae2f",
+  "start": "2026-08-25T14:13:27Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-relative-l2-norm-final-prediction-er",
+  "timed_out": false
+}

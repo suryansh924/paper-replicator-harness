@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-x-term-in-the-rec-attempt2-337lahy7",
+  "elapsed_seconds": 0.516,
+  "end": "2026-12-08T11:42:21Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "e62415b220b9438f88f6201e8a387f99",
+  "start": "2026-12-08T11:42:20Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-x-term-in-the-rec-attempt2-337lahy7/run.py\", line 23, in <module>\n    sol = solve_ivp(lorenz, [t_start, t_end], x0, args=(sigma, beta, rho), t_eval=t_eval, method='RK45', rtol=1e-12, atol=1e-12)\n  File \"/Users/suryanshdubey/Code/paper-replicator/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/ivp.py\", line 609, in solve_ivp\n    raise ValueError(\"Values in `t_eval` are not within `t_span`.\")\nValueError: Values in `t_eval` are not within `t_span`.\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-the-x-term-in-the-rec",
+  "timed_out": false
+}

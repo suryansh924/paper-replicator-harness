@@ -1,0 +1,85 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Simulated from $t = 0$ to $t = 20$ with a time step $\\delta t = 0.01$ using standard Runge-Kutta integration.",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in the sampling rate and total integration window length.",
+      "id": "c59311be993c",
+      "question": "What are the exact time span, sampling frequency, and ODE integration method used to generate the Lorenz trajectory data?",
+      "supporting_evidence": "Standard practices in dynamic system identification and numerical simulations of the Lorenz attractor.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T19:57:03Z"
+    },
+    {
+      "assumption_made": "A threshold of $0.05$ or tuned iteratively until the true sparse support is recovered.",
+      "how_tested": "Verify that the identified support matches the true nonzero terms of the Lorenz equations without pruning true active terms.",
+      "id": "beae27458788",
+      "question": "What is the exact sparsification threshold parameter ($\\lambda$ or threshold magnitude) used in the sequential thresholded least-squares regression algorithm?",
+      "supporting_evidence": "Sequential thresholded least-squares is detailed in the supplementary code provided by the authors.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T19:57:03Z"
+    },
+    {
+      "assumption_made": "Simulated from t = 0 to t = 10 with a time step of \\Delta t = 0.01 using standard ODE integration.",
+      "how_tested": "Verify that varying the sample density or total time window by 20% does not shift the recovered coefficient beyond the reported accuracy.",
+      "id": "a2d8fce19a43",
+      "question": "What exact time span, number of sample points, and integration time step are used to generate the Lorenz trajectory data matrices X and \\dot{X}?",
+      "supporting_evidence": "Standard practice in dynamical systems identification to sample sufficiently densely across the attractor transients.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-08T19:58:24Z"
+    },
+    {
+      "assumption_made": "A sequential thresholded least-squares algorithm is used with a threshold parameter set around 0.04 and an iteration limit sufficient for convergence.",
+      "how_tested": "Check sensitivity of the recovered coefficients to small variations in the sparsification threshold to ensure the recovered integer/sparse structure is robust.",
+      "id": "66982ad80d50",
+      "question": "The exact threshold value or regularization hyperparameter used in the sparse regression (sequential thresholded least-squares or LASSO) to isolate the active terms is not explicitly stated in the main text.",
+      "supporting_evidence": "Sequential thresholded least-squares is the standard auxiliary method detailed in the cited SINDy codebase and supplemental materials for discovering exact sparse coefficients from clean or lightly sampled ODE data.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dy",
+      "ts": "2026-12-08T19:59:46Z"
+    },
+    {
+      "assumption_made": "Simulated from $t = 0$ to $t = 20$ with $\\Delta t = 0.01$ using standard Runge-Kutta (RK45) integration.",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in the total time span (e.g., $t=10$ vs $t=50$) and sampling rate.",
+      "id": "bc901fb07882",
+      "question": "What specific time span, sampling frequency, and numerical integration scheme were used to generate the Lorenz training trajectory?",
+      "supporting_evidence": "Standard practices in SINDy implementations for the Lorenz attractor in literature and companion code repositories.",
+      "target_id": "the-coefficient-of-xy-in-the-recovered-d",
+      "ts": "2026-12-08T20:01:25Z"
+    },
+    {
+      "assumption_made": "A threshold of $\\lambda = 0.1$ was used for coefficient pruning.",
+      "how_tested": "Verify that the recovered sparse support matches the exact active terms of the Lorenz equations across a range of thresholds $\\lambda \\in [0.01, 0.5]$.",
+      "id": "293556e25dc5",
+      "question": "What exact threshold value was used in the sequential thresholded least-squares algorithm to determine sparsity?",
+      "supporting_evidence": "Standard default threshold in open-source SINDy implementations for noise-free or low-noise canonical system identification.",
+      "target_id": "the-coefficient-of-xy-in-the-recovered-d",
+      "ts": "2026-12-08T20:01:25Z"
+    },
+    {
+      "assumption_made": "Simulated from t = 0 to 20 with a fixed time step dt = 0.01 using standard fourth-order Runge-Kutta (ode45 equivalent).",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in total time span and sample rate.",
+      "id": "d86f07f48b37",
+      "question": "What are the exact integration time span, time step, and numerical solver used to generate the Lorenz trajectory data?",
+      "supporting_evidence": "Standard practices for Lorenz system data generation in dynamical systems literature and sufficient attractor coverage.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T20:02:35Z"
+    },
+    {
+      "assumption_made": "A threshold $\\lambda = 0.1$ (or tuned iteratively via sequential least squares until correct sparsity and coefficients are attained) is used.",
+      "how_tested": "Verify that the identified active terms match exactly the true non-zero sparsity pattern of the Lorenz equations.",
+      "id": "d33a6044d9b3",
+      "question": "What is the exact sparsification threshold or regularization parameter in the sequential thresholded least-squares (or LASSO) algorithm?",
+      "supporting_evidence": "Standard SINDy implementation defaults for clean data as described in the companion code repository.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T20:02:35Z"
+    },
+    {
+      "assumption_made": "A standard range of \\(\\mu\\) spanning the bifurcation cascade (e.g., between 2.5 and 4.0), a small stochastic noise variance (e.g., \\(\\sigma \\approx 10^{-3}\\)), and standard up-to-quadratic or cubic polynomials in \\(x\\) and \\(\\mu\\) are used.",
+      "how_tested": "Check sensitivity of the recovered parameter identification error relative to variations in the noise level and the specific choice of \\(\\mu\\) sampling density.",
+      "id": "25c2d141a9b2",
+      "question": "What are the exact 10 discrete parameter values of \\(\\mu\\), the magnitude of the stochastic forcing \\(\\eta_k\\), and the exact set of candidate polynomial functions included in \\(\\Theta(X)\\) for the logistic map example?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values and that parameters are identified to within 0.1% of true values, implying standard sparse regression recovery under low-to-moderate noise.",
+      "target_id": "the-parameters-for-the-logistic-map-are",
+      "ts": "2026-12-08T20:03:02Z"
+    }
+  ]
+}

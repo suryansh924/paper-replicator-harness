@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-xy-in-the-recovered-d-attempt1-no428b3o",
+  "elapsed_seconds": 0.668,
+  "end": "2026-12-08T20:01:31Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "a1b9cc70cc294147b045d963f2eecbb1",
+  "start": "2026-12-08T20:01:31Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-xy-in-the-recovered-d-attempt1-no428b3o/run.py\", line 21, in <module>\n    sol = solve_ivp(\n        lorenz_ode,\n    ...<6 lines>...\n        atol=1e-8\n    )\n  File \"/Users/suryanshdubey/Code/paper-replicator/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/ivp.py\", line 609, in solve_ivp\n    raise ValueError(\"Values in `t_eval` are not within `t_span`.\")\nValueError: Values in `t_eval` are not within `t_span`.\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-xy-in-the-recovered-d",
+  "timed_out": false
+}

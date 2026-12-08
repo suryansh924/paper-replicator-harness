@@ -1,0 +1,100 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": 10.0,
+        "type": "tolerance"
+      },
+      "attempts": 2,
+      "claim_text": "the coefficient of y in the recovered dx/dt equation equals 10 (the true value of sigma), within the reported 0.03% accuracy (supports: SINDy correctly recovers the governing equations of the Lorenz system from data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-y-in-the-recovered-dx",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-y-in-the-recovered-dx",
+      "source_location": "Figure 1, page 3 and page 4",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": -10.0,
+        "type": "tolerance"
+      },
+      "attempts": 1,
+      "claim_text": "the coefficient of x in the recovered dx/dt equation equals -10 (the true value of -sigma), within the reported 0.03% accuracy (supports: SINDy correctly recovers the governing equations of the Lorenz system from data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-x-in-the-recovered-dx",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-x-in-the-recovered-dx",
+      "source_location": "Figure 1, page 3 and page 4",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0003,
+        "expected": -1.0,
+        "type": "tolerance"
+      },
+      "attempts": 1,
+      "claim_text": "the coefficient of y in the recovered dy/dt equation equals -1, within the reported 0.03% accuracy (supports: SINDy correctly recovers the governing equations of the Lorenz system from data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-y-in-the-recovered-dy",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-y-in-the-recovered-dy",
+      "source_location": "Figure 1, page 3 and page 4",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0003,
+        "expected": 1.0,
+        "type": "tolerance"
+      },
+      "attempts": 2,
+      "claim_text": "the coefficient of xy in the recovered dz/dt equation equals 1, within the reported 0.03% accuracy (supports: SINDy correctly recovers the governing equations of the Lorenz system from data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-xy-in-the-recovered-d",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-xy-in-the-recovered-d",
+      "source_location": "Figure 1, page 3 and page 4",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0008,
+        "expected": -2.6666666666666665,
+        "type": "tolerance"
+      },
+      "attempts": 2,
+      "claim_text": "the coefficient of z in the recovered dz/dt equation equals -2.6665 (the true value of -beta = -8/3), within the reported 0.03% accuracy (supports: SINDy correctly recovers the governing equations of the Lorenz system from data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-z-in-the-recovered-dz",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-z-in-the-recovered-dz",
+      "source_location": "Figure 1, page 3 and page 4",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.001,
+        "expected": 1.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the parameters for the logistic map are identified to within 0.1% of true values (supports: SINDy correctly identifies parameterized dynamics for the 1D logistic map)",
+      "failure_reason": null,
+      "id": "the-parameters-for-the-logistic-map-are",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 5, right column",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "author_code_access_policy": "deny for harness/generation/codegen.py (Phase 2 normal generation never reads papers/pinn-1/repo/). Exception, first legitimate use, Phase 3 (docs/ARCHITECTURE.md \u00a76): maziarraissi/PINNs cloned into papers/pinn-1/repo/ (fetched via manual tarball download, not git clone \u2014 see \u00a73.15) for eval/mask.py's masking eval only \u2014 read-only, structural/functional-equivalence comparison of one masked residual function per target, never executed as training code (repo is TF1, no arm64 wheel exists). Not accessible to codegen.py under any mode.",
+  "compute_env": {},
+  "created_at": "2026-08-25T13:13:09Z",
+  "paper_hash": "2a8db6776a110a4f36bd1e36af79cf31a2e74baa5af8f7ee3d9286a75fdc400d",
+  "paper_source": "papers/pinn-1/paper.pdf",
+  "rerun_instructions": ""
+}

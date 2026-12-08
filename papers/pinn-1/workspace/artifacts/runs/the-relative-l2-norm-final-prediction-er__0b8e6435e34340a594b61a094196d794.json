@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-final-prediction-er-attempt3-wck6mqqj",
+  "elapsed_seconds": 152.213,
+  "end": "2026-08-26T10:46:03Z",
+  "output_file_hashes": {
+    "candidate.json": "8e989880c68d5fb7fb3f284ac891d4d7afe02b9a3470646013ee219903d0213b"
+  },
+  "returncode": 0,
+  "run_id": "0b8e6435e34340a594b61a094196d794",
+  "start": "2026-08-26T10:43:31Z",
+  "stderr": "",
+  "stdout": "Adam step 0, loss = 6.230955e+04\nAdam step 1000, loss = 3.604351e+02\nAdam step 2000, loss = 3.055621e+02\nAdam step 3000, loss = 1.739663e+02\nAdam step 4000, loss = 1.447138e+02\nL-BFGS outer iter 0, total steps 52, loss = 1.174479e+02, time = 24.5s\nL-BFGS outer iter 50, total steps 2826, loss = 3.167022e+01, time = 43.6s\nL-BFGS outer iter 100, total steps 5653, loss = 2.641770e+01, time = 63.0s\nL-BFGS outer iter 150, total steps 8505, loss = 2.415074e+01, time = 82.6s\nL-BFGS outer iter 200, total steps 11377, loss = 2.147276e+01, time = 102.3s\nL-BFGS outer iter 250, total steps 14280, loss = 1.995830e+01, time = 122.3s\nL-BFGS outer iter 300, total steps 17202, loss = 1.901948e+01, time = 142.2s\nTime limit approaching (150.3s), stopping L-BFGS.\nRelative L2 error: 9.89385746e-01\n",
+  "success": true,
+  "target_id": "the-relative-l2-norm-final-prediction-er",
+  "timed_out": false
+}

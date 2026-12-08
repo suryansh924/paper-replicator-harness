@@ -1,0 +1,260 @@
+{
+  "id": "sindy-root",
+  "leaf_type": null,
+  "weight": 1.0,
+  "score": 0.7214285714285713,
+  "reason": "weighted mean of 2 graded child node(s)",
+  "detail": {},
+  "children": [
+    {
+      "id": "lorenz",
+      "leaf_type": null,
+      "weight": 0.5,
+      "score": 0.7428571428571428,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "lorenz-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.5714285714285714,
+          "reason": "weighted mean of 7 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "lorenz-dx-x",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 1.0,
+              "reason": "report states -9.99976 for a paper value of -10; discrepancy 2.42e-05 against this rubric's rule (relative error <= 0.0003) \u2014 within tolerance",
+              "detail": {
+                "section": "the-coefficient-of-x-in-the-recovered-dx",
+                "stated_value": -9.999757788521165,
+                "paper_value": -10.0,
+                "discrepancy": 2.4221147883451975e-05,
+                "rubric_tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                }
+              },
+              "children": []
+            },
+            {
+              "id": "lorenz-dx-y",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 1.0,
+              "reason": "report states 10 for a paper value of 10; discrepancy 3.55e-16 against this rubric's rule (relative error <= 0.0003) \u2014 within tolerance",
+              "detail": {
+                "section": "the-coefficient-of-y-in-the-recovered-dx",
+                "stated_value": 9.999999999999996,
+                "paper_value": 10.0,
+                "discrepancy": 3.552713678800501e-16,
+                "rubric_tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                }
+              },
+              "children": []
+            },
+            {
+              "id": "lorenz-dy-x",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "coefficient of x in the recovered dy"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "lorenz-dy-y",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "coefficient of y in the recovered dy"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "lorenz-dy-xz",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 1.0,
+              "reason": "report states -1 for a paper value of -1; discrepancy 7.22e-15 against this rubric's rule (relative error <= 0.0003) \u2014 within tolerance",
+              "detail": {
+                "section": "the-coefficient-of-xz-in-the-recovered-d",
+                "stated_value": -0.9999999999999928,
+                "paper_value": -1.0,
+                "discrepancy": 7.216449660063518e-15,
+                "rubric_tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                }
+              },
+              "children": []
+            },
+            {
+              "id": "lorenz-dz-xy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "coefficient of xy in the recovered dz"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "lorenz-dz-z",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 1.0,
+              "reason": "report states -2.66667 for a paper value of -2.66667; discrepancy 1.67e-16 against this rubric's rule (relative error <= 0.0003) \u2014 within tolerance",
+              "detail": {
+                "section": "the-coefficient-of-z-in-the-recovered-dz",
+                "stated_value": -2.666666666666666,
+                "paper_value": -2.6666666666666665,
+                "discrepancy": 1.6653345369377348e-16,
+                "rubric_tolerance": {
+                  "type": "relative",
+                  "value": 0.0003
+                }
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lorenz-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-coefficient-of-y-in-the-recovered-dx/attempt2_run.py: exit 0, emitted 10",
+          "detail": {
+            "file": "the-coefficient-of-y-in-the-recovered-dx/attempt2_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 1.265,
+            "reexecuted_value": 9.999999999999996,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "lorenz-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-y-in-the-recovered-dx/attempt2_run.py: The code correctly implements the SINDy method on the Lorenz system by simulating trajectories, constructing a polynomial feature library, and applying sequential thresholded least squares (STLSQ) sparse regression to extract the coefficients.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-y-in-the-recovered-dx/attempt2_run.py",
+                "satisfied": true,
+                "justification": "The code correctly implements the SINDy method on the Lorenz system by simulating trajectories, constructing a polynomial feature library, and applying sequential thresholded least squares (STLSQ) sparse regression to extract the coefficients."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "logistic",
+      "leaf_type": null,
+      "weight": 0.5,
+      "score": 0.7,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "logistic-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.5,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "logistic-mu-x",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 1.0,
+              "reason": "report states 1 for a paper value of 1; discrepancy 1.58e-08 against this rubric's rule (relative error <= 0.001) \u2014 within tolerance",
+              "detail": {
+                "section": "logistic-map-mu-x-coefficient",
+                "stated_value": 0.99999998416686,
+                "paper_value": 1.0,
+                "discrepancy": 1.583314002129299e-08,
+                "rubric_tolerance": {
+                  "type": "relative",
+                  "value": 0.001
+                }
+              },
+              "children": []
+            },
+            {
+              "id": "logistic-mu-x2",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "coefficient of the mu\\*x\\^2 term"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "logistic-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-parameters-for-the-logistic-map-dyna/attempt3_run.py: exit 0, emitted 5.02142e-08",
+          "detail": {
+            "file": "the-parameters-for-the-logistic-map-dyna/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 0.255,
+            "reexecuted_value": 5.021417726069899e-08,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "logistic-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-parameters-for-the-logistic-map-dyna/attempt3_run.py: The code correctly implements SINDy for the parameterized logistic map by generating trajectories across multiple mu values, building a polynomial library in (x, mu), solving via sequentially thresholded least squares, and extracting the relevant coefficients.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-parameters-for-the-logistic-map-dyna/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly implements SINDy for the parameterized logistic map by generating trajectories across multiple mu values, building a polynomial library in (x, mu), solving via sequentially thresholded least squares, and extracting the relevant coefficients."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

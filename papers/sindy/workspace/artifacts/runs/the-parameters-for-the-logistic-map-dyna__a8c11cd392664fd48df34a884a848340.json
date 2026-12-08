@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-parameters-for-the-logistic-map-dyna-attempt2-sjroyuz6",
+  "elapsed_seconds": 0.146,
+  "end": "2026-08-25T15:28:46Z",
+  "output_file_hashes": {
+    "candidate.json": "ace168ccbe2c7e616a6d613baaf21cb638da35972119e1dd0946ed0ad2e59ba7"
+  },
+  "returncode": 0,
+  "run_id": "a8c11cd392664fd48df34a884a848340",
+  "start": "2026-08-25T15:28:46Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-parameters-for-the-logistic-map-dyna",
+  "timed_out": false
+}

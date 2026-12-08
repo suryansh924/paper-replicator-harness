@@ -1,0 +1,440 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T13:12:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T13:12:35Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T13:18:17Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T13:18:27Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T13:18:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T13:18:37Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T13:18:43Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T13:18:49Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:24:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:25:00Z"
+    },
+    {
+      "detail": {
+        "reason": "gate 1 false-positive fix: literal scan now scoped to candidate_result-touching lines of the current attempt only",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:28:37Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:28:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:28:50Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T23:12:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T23:12:57Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-25T23:16:42Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T23:17:08Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-25T23:20:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T23:23:22Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T23:34:29Z"
+    },
+    {
+      "detail": {
+        "reason": "backbone-comparison rerun on Qwen3.8-Max (Modal shared endpoint) after Gemini (0.036 discrepancy) and GLM-5.2 (1.0 discrepancy) both failed",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-26T11:14:12Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T11:14:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T11:14:43Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run on Gemini (default backbone) for another data point after GLM-5.2 (1.0) and Qwen3.8-Max (0.895) both failed worse than the prior Gemini run (0.036)",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-26T11:17:02Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T11:17:09Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T11:17:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x-coefficient"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T13:21:04Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x-coefficient"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T13:21:30Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x2-coefficient"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T13:21:41Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x2-coefficient"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T13:22:09Z"
+    },
+    {
+      "detail": {
+        "reason": "docs/ARCHITECTURE.md \u00a73.13: this row's claim was ambiguous (it conflated the logistic map's mu*x and mu*x^2 coefficients into one target, and bound candidate_result to a derived error percentage rather than a coefficient). It was split into two precise targets, 'logistic-map-mu-x-coefficient' and 'logistic-map-mu-x2-coefficient', which supersede it jointly; 'logistic-map-mu-x-coefficient' is recorded here as the primary replacement. Acceptance-rule immutability (\u00a73.1) gave this row no edit-in-place path, so it stays exactly as-is with its full run history; superseding only removes it from gate 5's completion conjunction (\u00a73.18).",
+        "superseded_by": "logistic-map-mu-x-coefficient",
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "mark_target_superseded",
+      "ts": "2026-08-27T13:39:01Z"
+    },
+    {
+      "detail": {
+        "head": "49fb65a6fd287f0cd34a11a38e5832db54580f1ca651de90432b7b59cda517a2",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "bb691963eed86f6d89f4bf4f94d5b373c75a2e9734dd303ea255f7111cbe5d7d",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "c861efe452115b86b9daec994833750dbd24096d9d98f71b37adcd6d07539de2",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "0fb73e9dd47b789638de57367b9718b1b7fcd2be7f2b852dfa790c6aa7a9ac54",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "0c83d6b6f8b54bf5d51592f1e0d52a7bc2f4ab9280459a69f57f78cd1ba89e7d",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "ea48b524e5b3aefa127bdc7386055595bedab969440c09a9ed20e85d7b945e51",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "6f3cbd46a5905b764b40c4e281381b3434894ab2f39666d2b65ad6c8bfed1829",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "26a1f75f99f1b53c1d34bea95d08e0a5f43287a7ceea9c76ddae1d0c9ebcf1a7",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "bd0e84e7e1cda59886d435316ac3b101c633001cd8e52b9b793bae44f7f2805d",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "4b4b5ce4a02d313cb594c498472762d350f57662ac6b666201c5862f0dc8c67b",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "cc801e2a892bfae53e7b5ea6340865634ad89d2a99c8cc96b3d27dcde355930f",
+        "seq": 10
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d5cf869ea1913b53cc1768f26ae7f9e66b85497450868730d40c1aaab05ff038",
+        "seq": 11
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "17e4a66bb800f22f927902684ccf0796ae82ca79db86db506b0aabacddb17098",
+        "seq": 12
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7b947acc12ccf7e8a5e05d06df1eefba7c8e8a5e3b636078fc666b0021688864",
+        "seq": 13
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d7e6f2e070287acdd67b39cee276234776a6fcce55d6fbb32991a76af586a8a8",
+        "seq": 14
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d83b9199f49079aad79590df30e2e73c35b2d2b0d85866f48d938d4401d02494",
+        "seq": 15
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "27b53a2c7eb6ecb3e1720b43e26286781955396159af8c80116057f0710bf1d8",
+        "seq": 16
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "60fe96490a57d8a66dddf8dff4a393132f3b09da9ba160a4de9ff81bd3f8ff59",
+        "seq": 17
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "bd4bba78eba54db6332abb403dd71a35200c7692f27cfa53456f40f76f8c4415",
+        "seq": 18
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "20921d8e4c022259e66ffbe4805bfd383dae1f694f3b74b0bf595db48478870f",
+        "seq": 19
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7ea1c6ff1cae10fb51e6c18121626653be841cb56deafe5cc3382af89ec71a78",
+        "seq": 20
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b198ba6827a916bc8352146cc4a49f417aa77de90028905a6d9137ad17daf0e7",
+        "seq": 21
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "edd6aca0dd1f46daeaf233e302cac477facbb724d6215d851c544d1233f7bc4a",
+        "seq": 22
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "1ed543c106c5dfb3d88d3be1b3518544cad9e06099926c46a3442acca0ffef2f",
+        "seq": 23
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "9fbb6bf84681009e9e00941e2b25ac657a42907c1fe2dca3a850a31c5f7ba529",
+        "seq": 24
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "backfilled_records": 25,
+        "reason": "Backfilled 2026-08-31 when the run hash chain was introduced (\u00a73.21, closing attack A11). These records predate the chain; genesis attests to the records present at this point and to everything appended after it, not to the absence of removals before it."
+      },
+      "event": "initialize_run_chain",
+      "ts": "2026-08-30T20:32:21Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

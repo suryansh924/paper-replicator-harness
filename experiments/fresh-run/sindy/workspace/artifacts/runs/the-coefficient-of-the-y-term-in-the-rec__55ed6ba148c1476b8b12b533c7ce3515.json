@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-y-term-in-the-rec-attempt2-z1vzjkxo",
+  "elapsed_seconds": 0.543,
+  "end": "2026-12-08T11:42:52Z",
+  "output_file_hashes": {
+    "candidate.json": "d5052f73557fbed4703fcc10849bc1d0fbb1c110117d8de91e10614f5492b167"
+  },
+  "returncode": 0,
+  "run_id": "55ed6ba148c1476b8b12b533c7ce3515",
+  "start": "2026-12-08T11:42:51Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-y-term-in-the-rec",
+  "timed_out": false
+}

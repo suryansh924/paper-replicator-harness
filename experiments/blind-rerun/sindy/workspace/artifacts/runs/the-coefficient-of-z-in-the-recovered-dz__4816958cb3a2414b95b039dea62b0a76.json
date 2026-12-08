@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-z-in-the-recovered-dz-attempt1-9eha_tcl",
+  "elapsed_seconds": 0.383,
+  "end": "2026-11-29T11:31:50Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "4816958cb3a2414b95b039dea62b0a76",
+  "start": "2026-11-29T11:31:50Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-z-in-the-recovered-dz-attempt1-9eha_tcl/run.py\", line 24, in <module>\n    sol = solve_ivp(\n        fun=lambda t, s: lorenz(t, s, sigma, beta, rho),\n    ...<5 lines>...\n        atol=1e-8\n    )\n  File \"/Users/suryanshdubey/Code/paper-replicator/.venv/lib/python3.14/site-packages/scipy/integrate/_ivp/ivp.py\", line 609, in solve_ivp\n    raise ValueError(\"Values in `t_eval` are not within `t_span`.\")\nValueError: Values in `t_eval` are not within `t_span`.\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+  "timed_out": false
+}

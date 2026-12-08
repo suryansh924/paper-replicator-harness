@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-exelidbt",
+  "elapsed_seconds": 240.037,
+  "end": "2026-08-26T10:25:33Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": null,
+  "run_id": "6bee046ce8ac42fbbd39f5f98cbb234d",
+  "start": "2026-08-26T10:21:33Z",
+  "stderr": "/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-exelidbt/run.py:41: RuntimeWarning: overflow encountered in exp\n  h_hat = h_hat * np.exp(-0.5j * k2 * dt_ref)\n/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-exelidbt/run.py:41: RuntimeWarning: invalid value encountered in multiply\n  h_hat = h_hat * np.exp(-0.5j * k2 * dt_ref)\n/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-exelidbt/run.py:30: RuntimeWarning: invalid value encountered in multiply\n  nl = 1j * np.abs(h_phys) ** 2 * h_phys\n/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-exelidbt/run.py:69: RuntimeWarning: overflow encountered in exp\n  h_hat = h_hat * np.exp(-0.5j * k2 * dt_ref)\n/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-exelidbt/run.py:69: RuntimeWarning: invalid value encountered in multiply\n  h_hat = h_hat * np.exp(-0.5j * k2 * dt_ref)\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-relative-l2-norm-prediction-error-fo-2",
+  "timed_out": true
+}

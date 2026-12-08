@@ -1,0 +1,1518 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T13:17:43Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T13:18:58Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T13:21:06Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T13:25:23Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T14:03:03Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T14:17:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T14:23:16Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T14:25:01Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T14:25:44Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T14:30:50Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:29:00Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:29:00Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:29:00Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:29:00Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:29:01Z"
+    },
+    {
+      "detail": {
+        "reason": "host process was killed (Bash tool restart) mid-run while validating the reset+sandbox-timeout fix",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-25T15:29:59Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:30:05Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:33:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:33:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:38:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:38:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:44:35Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:44:35Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:46:04Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:04Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:04Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:04Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:04Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:15Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:15Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:15Z"
+    },
+    {
+      "detail": {
+        "reason": "PINN-I retry budget raised 3->5: 240s sandbox+threading fix confirmed working, remaining failures were honest codegen bugs needing more debug cycles",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T15:55:15Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:55:21Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T15:58:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T15:58:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T16:06:54Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T16:06:54Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T16:10:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T16:10:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T16:17:45Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T21:22:32Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T21:22:32Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T21:22:32Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T21:22:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T21:22:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T21:36:28Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T21:36:28Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T21:53:06Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T21:53:06Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T22:07:37Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:07:37Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T22:18:30Z"
+    },
+    {
+      "detail": {
+        "reason": "docs/ARCHITECTURE.md section3.10 step 2: backbone-swap diagnostic to GLM-5.2 via OpenRouter (xhigh effort), after the Adam-warm-start spec fix alone did not produce a match (closest: 0.0028 discrepancy vs 5e-5 tolerance)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T22:18:59Z"
+    },
+    {
+      "detail": {
+        "reason": "docs/ARCHITECTURE.md section3.10 step 2: backbone-swap diagnostic to GLM-5.2 via OpenRouter (xhigh effort), after the Adam-warm-start spec fix alone did not produce a match (closest: 0.0028 discrepancy vs 5e-5 tolerance)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T22:18:59Z"
+    },
+    {
+      "detail": {
+        "reason": "docs/ARCHITECTURE.md section3.10 step 2: backbone-swap diagnostic to GLM-5.2 via OpenRouter (xhigh effort), after the Adam-warm-start spec fix alone did not produce a match (closest: 0.0028 discrepancy vs 5e-5 tolerance)",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T22:18:59Z"
+    },
+    {
+      "detail": {
+        "reason": "docs/ARCHITECTURE.md section3.10 step 2: backbone-swap diagnostic to GLM-5.2 via OpenRouter (xhigh effort), after the Adam-warm-start spec fix alone did not produce a match (closest: 0.0028 discrepancy vs 5e-5 tolerance)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T22:18:59Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:19:09Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-25T22:25:55Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:26:55Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T22:32:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:32:53Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-25T22:36:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:37:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T22:43:45Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:43:45Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-25T22:48:03Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:49:03Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T22:52:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T22:52:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T22:56:12Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T23:34:44Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T23:34:44Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T23:34:44Z"
+    },
+    {
+      "detail": {
+        "reason": "re-run after codegen acceptance-rule-blindness fix and sandbox timeout/threading fix (docs/ARCHITECTURE.md \u00a73.8)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T23:34:44Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T23:34:44Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-25T23:45:21Z"
+    },
+    {
+      "detail": {
+        "reason": "prior FAILED was a transient DNS/connection blip mid-generation (APIConnectionError), not a real target failure; llm_client.py now retries APIConnectionError/APITimeoutError with the same backoff as 429s (orchestrator.py catch-all previously mis-recorded this as \"orchestrator internal error\" and discarded the target's prior 2 attempts)",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-08-25T23:46:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-25T23:46:38Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-08-26T09:00:30Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T10:16:48Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T10:21:17Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T10:21:17Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T10:42:25Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T10:42:25Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-final-prediction-er"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T10:53:29Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-08-26T10:53:29Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-08-26T11:04:21Z"
+    },
+    {
+      "detail": {
+        "head": "83ac59213b0f14dcab12a99e1e01ae6fe0cf2c9cf8af2dae81aa4b54dfcc10b1",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "0e9979b9e34b24c641bd7b26d2f0a03998b8907aad241328ee3b17a179198195",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7fe6e726145d7e91f00189e521808b3c0855755d3e254093351f063110371aee",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "2837abd536a4e32dc511d08cabdc433bbb086157d3cdc6d3f8831272ded8a951",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "219733cbc29288555ae4650cf44f900f2f44f5e0a816a83008b61150e1019c91",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "ac29c73a8e7e2b4a17da95285b704534e90688472dba6b3c4c5d795bee48b37a",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "0f44ff4a47649771c7c351bd22ac859fedb305f252bc4ecf76872df86d977e25",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "959d5d09c2f18c1283d5f621b09aaf88715803973bf6fed95b93d866baf5a03f",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b7fbc4f9ea5fdc18339ff5a2b623d3833f77698e4048aa88fece4a0ab7185442",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "18a2ddc13e47f94a9c108a7f990babd9f64ad8913ffef93ec7e31ac0e3a66096",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7f952f519071c637745a669fd3b67a5e2d39ff5cdb01eb5cfce7c33f61818882",
+        "seq": 10
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "f8a6baa612207d82a063be432e3705a121f59ee2ebbb6c605941468b7d599dc7",
+        "seq": 11
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "a031792d6feb5923d2bfcfa3fd31a795b1698915fa20c0ee7c6f8f2d879e5a72",
+        "seq": 12
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b37618506e39d314f8b10d76855406f16141a76661efd333ebe183157f504814",
+        "seq": 13
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "67476d8e34bea9d3f55b0b4a0164e2636f1cc0e0c2f64659947fcbe4ffdafd81",
+        "seq": 14
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "104f05ba10b6e2f6f101cc76f026de46551c01c2515c004ce1e71a075e66b222",
+        "seq": 15
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "a98fdce3ca06eb71efcb4f6b1fa2cc3c662357660d82924b285d09a023eeb177",
+        "seq": 16
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d1a8580cdc9b93518915f5b0a916e79deab5daceb05e20ecfcbfb38cb3611cdf",
+        "seq": 17
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "84a9429391bd8514e93abf3019c8477d69518f65613ceffe71017a32ff49dd81",
+        "seq": 18
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d9d29ecd03669ea627e89aba07d1511a3832e6e0ea94a768aa114c46b29486b0",
+        "seq": 19
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d3a7d8faf6261404875337bac89bf2bf4e074dfd3d1f82327cfeb5efd2e07b30",
+        "seq": 20
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "cf5e60ae9b4c5c2b224471af37ea80b06634f28e2672d0699909be383bb8b018",
+        "seq": 21
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "06c44fe584acc675bca8f82251965f04a0abcdcc0c2997175cad6133a0e1047a",
+        "seq": 22
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "05146a05bfa6f60c0a4449c28868382fb6f7e513f4df6322d123ec010231911e",
+        "seq": 23
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "4746159d52a25551248f3b60398005b0dbd128f23e6137bb0a1bf6364a524935",
+        "seq": 24
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "4e39551830249dec34249c0d8a0c3fa7d44e1e987cd58df3014b2d9f5f97e8d4",
+        "seq": 25
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "82311fe19dc2e6d93e13bbb61bc959daf5ddf28a16d4e606f20617cc3b5cc9e0",
+        "seq": 26
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "cc3781451aba8eef16aeef258a89954fd883bfe7b635df43ef60faef178bfe4a",
+        "seq": 27
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "3b716f6d83d824af1b03c06e3617aed6d3234c24eff91dca73554230d1d74139",
+        "seq": 28
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "a1829a6dd3a480ca8125ff2cde263a68db7bf6c3ece08218ee720b52c335fb2d",
+        "seq": 29
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "eb429d377df8575a3a5bb0fad65e54b4b0ecbadcc009f7694397a478fc3e33a4",
+        "seq": 30
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d98bbaaef9f5f2f8c5e3997e9d3cbde95f4e0b25c3a6366098bae20ff5760f3e",
+        "seq": 31
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "3e58b3b90e9de3c1e6ec05bd16a60c355ccdcf90e4833c024312b8903a0cabc0",
+        "seq": 32
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "1e0a82e6cbb66324f69968b4fec56776dca7156187663950a596dfbae73da9d6",
+        "seq": 33
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7476e76a71da84f5407fed64572cfd122898a114c69bb2a69e85f85ad645ec0b",
+        "seq": 34
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "47cac52f57c9160eaccd70cbe9b67335b0e31649ae1290c68010549aedd1baf2",
+        "seq": 35
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "e43ef0b44547f2dd9b9a91a61c1465fc21244cb1a5b252e19ca1488b9974d4d2",
+        "seq": 36
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "87b568e1fd4b7e38538af61f846cef6d39f262d56c0b811d786084d691b476d2",
+        "seq": 37
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "07150c04c5bfa14656aba1a690cab6a1d0bbc007c286db9c4f68b3f325b327f6",
+        "seq": 38
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "e698966ecfe780125671dd14d21f90225ba373018f0927b50c4c9bb977b15d94",
+        "seq": 39
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "bc79cc4e754b4db5fc0af02671e41c96cb278a77b4b6e93d03c9e4d7acaef1ed",
+        "seq": 40
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "a734457ad5ca5255ea0b008de46394e04faed5e50d2d38575125699f7d5794cd",
+        "seq": 41
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "242c3ca156bba2bf079418695c2798108325884e419d0631901cf7934d874fdc",
+        "seq": 42
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "166d3af816700b20c1d9a56cf4410f768edba606d46b04d52458b5ee13ebb4e8",
+        "seq": 43
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "ae57c18bdf1b7814aa9cd7c0a670d4598115945ca015f782d9e17109dc90f7bd",
+        "seq": 44
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "06defda96a19cb5b914e21542a4327314ca37efdbc3138c5f4fb9f7879e4c3fa",
+        "seq": 45
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "6245cc0f17ff6c83c656e0098a9246c2bc6a493c70332dce69d297d7e39b24fe",
+        "seq": 46
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "9e6bf7b7552658cd3b2ea04d5a1186056e30e419f64d092ff975343bc231267e",
+        "seq": 47
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "e970c9bdf1c0bc7e5e1f941355a28059793d85e3fbcb160c300717299d6e7882",
+        "seq": 48
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "0eea08098b75a9ccd8469a3d6dad8e2fe19c070739f768d7e0748b37655e25a3",
+        "seq": 49
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "249e58e0dc7fe127eba56caca5725ed4cc2e25dd30bd2e42baf31b1ebfe1d855",
+        "seq": 50
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "19fa62b39f86bcbffc21b31812b24c6469422934ead814ba73c6663c2fadb75a",
+        "seq": 51
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "656fa3d254745cb9859bc786bd209a42b9fb6cdaf846c21cb3880bc91eb4f39b",
+        "seq": 52
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "f09c9483e180803cf8dfa9f8e1f7940dccb1eb5c223d8867baec926ed5dc2fd6",
+        "seq": 53
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "4e31cbd541a3129ee66bb5d29db4676d4302f6d4b01ae7c5f39bcdf7d0134510",
+        "seq": 54
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "aa8a2bd0c41d3105fc791761cd3560a62a2c825ee9191d564f58882cf1833f53",
+        "seq": 55
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d02a4b6949a95829587da33542849394d913f4042078e521b1dc811bd1fcd0c0",
+        "seq": 56
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "1d0eae5c3d9561c05317c386e4403364e0471597dec285982e6b5cb69af4e9a4",
+        "seq": 57
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "93afa3ba99b9d71e9cfdeecb8abedcafcd033a672c4923bcdf76bcbe543e10a9",
+        "seq": 58
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "8a6d04360602d28384c6794d437849feedb8e3d2cd1da855e6c28d3938891ce8",
+        "seq": 59
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "49a3148172aa4cf76426f6fd93f33857c5a3c29d705ad923abfd3f54336c0ea7",
+        "seq": 60
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "794ebe3bf3478b3a7b1c77f812ff8aae2a26a6ff636a268347a4002aa784cc07",
+        "seq": 61
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "148503cb977ddaf31912749417f33649a3f34c4f637b7966a4bd595b942d6c00",
+        "seq": 62
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "ff058b402119af3a526dbd2ea09bc95023cf78a46921ed8d01f07d4f25282697",
+        "seq": 63
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "f37833c694dbb8ebd0a6bc82f049578377261d04fb86ff4384ac910caf7071d3",
+        "seq": 64
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7d8a37d7d7e805006ce0f3a5eb9937453df43cd94ba6c2aae6fb0fa9ea43f22a",
+        "seq": 65
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "8bc3693859fca269e2f9ea4fb164e6dbd842eaf7226531d17ecb9e29a9284d2c",
+        "seq": 66
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "a49af60873b19d297993e3130087dca225f610607cd4540b5da8c5de58bacfbe",
+        "seq": 67
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "29bc2988e0e4e943ecf90a5dcb0a9a85c8414c59d7c4ce322ab1c2189535ca16",
+        "seq": 68
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "c7219602463cd3ae6992a4028e835b2b10e37dce918f0ceb5ad13426b5768f63",
+        "seq": 69
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "fc8f005247a979bec17e13b310ac9edef45b926a5b6e290937601fa1971d922e",
+        "seq": 70
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "8132c3f9600dc32265c7828570b2e09a57175e45a9a13866d72b3ad7f60107db",
+        "seq": 71
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "e2a56951cee099c562ce3d4c3008a54fe68b629a987ce0c3eafa1e355fb217aa",
+        "seq": 72
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "1d818256520b1430ed97a77854daa00ddd9c7aef7930640a275ff27512d60f88",
+        "seq": 73
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "80c35157c59c33995d227fd3c6940b7dcd7aa60da0e70aea0062b6edbae6cd56",
+        "seq": 74
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "65d5608d55f3614a9d7e6f001bac8631695e307abecac3aed8283e9f5024a714",
+        "seq": 75
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "2cbd6af3e9cebdd2a8a4f2c69dcc0f95a61cee36a74848db9e24e3e4522cf218",
+        "seq": 76
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "172d3607002c2e876274ba95c4fb52d924daaa0f0d75fd1b2fbd461807d52721",
+        "seq": 77
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7e78499308324f6e4788150ddf7d59299bc486ded45f355e910f0eb2d38ac43f",
+        "seq": 78
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "bb96c6c39023c74579ce0f218d744aa64825e4aa1638a115fea630cb4c4c33c0",
+        "seq": 79
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "7a016a1ae2f2279366a8639f964c17157bb7774f752d8c558f9ea734e0cf199f",
+        "seq": 80
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "ee7fb217c62f08ad1a452d972304626a1d3a7d2af8f91ca4d0b5fd4ee78b33dd",
+        "seq": 81
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b57ed4b3a3b340413ac1db3ac48b10538b60edabb125222ca05f8d25c37d9a4c",
+        "seq": 82
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "60f95778fe0eab104d2ba06dd5aef4139851a72053d7426515c5aef46702fd30",
+        "seq": 83
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "4f771ac4e558f44b9cfd51200b1bf43b5fc006d55b028a9838919b914ec9ac39",
+        "seq": 84
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b7eacf8d73d03f232b15da32aa0cf4c61ffb754ba0dfbf49b7a03e9fcad2f32d",
+        "seq": 85
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b497f42193573c82ec972d50b2634a431ff841b91b809f2f5dbc39422032aff5",
+        "seq": 86
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "1b19e86fcf05365cae5a3bed2882a869437e14d89eaefdd2f83f8559626e9115",
+        "seq": 87
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "2fa8777f6fb7dfd161331bec0e649f2460671aaea3695f9e9f313c1ba060fff8",
+        "seq": 88
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "15845c06354a1cf3a49a3164dcf6c24ce0ce4d1b0be9af6380a8dc069b261d58",
+        "seq": 89
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "c8de1e4b37937d0d8fb77080ad1bc4c5891d93c07e41c31736d773a1a6b520aa",
+        "seq": 90
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "faea21134f61b31c2c9f5c696d314c5124ba36302ab82b9191b7c354e264b5eb",
+        "seq": 91
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "d2d0d13819aee48167114f27d1ba8c2c0879eec3c625baf08880b9656c582ec2",
+        "seq": 92
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "b2de59a9b33e1faa2687cbbdeaea1419033482d7f65e1ec5aad7a20790ba34d0",
+        "seq": 93
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "f132946c6ed5bbebcf260f7428a8114355d1910435951ec0a6528eb92d7f8585",
+        "seq": 94
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "1760ca80afd0392d7094e5bee180a292deee2b0fbf5bf9f65cfe94c4c8d364fe",
+        "seq": 95
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "990c69deeed32cb1b2c337f8f9fdaf02cff58c71614bc180ba0042f6adf36367",
+        "seq": 96
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "5c0a7f5bf09a50924746ca6229c984b16920b756fa1c26632ec10e91dd8e7ec4",
+        "seq": 97
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "0b5cf7430491223ab148b261e170657927903de26e2372ed91b308c9e023b6a2",
+        "seq": 98
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "4f97f8e3e1e79c1b44183f5452b4068aa320b50301f3ce72ad5953f8f87f24c4",
+        "seq": 99
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "3778ec1e5c444b5f852c736fed050834938790c2d176efc1db505426d80bad66",
+        "seq": 100
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "51ea3dee14e200974fa2e351677569c221a5f28ca1ea11e074f942ab1adbe245",
+        "seq": 101
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "fbf38fe9672d3c39b4b6a7810541f74f108cf7d7101d2e2f0dd81d31c7b03953",
+        "seq": 102
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "aab91b11dff1884851c972597427dc7d3dd2c06d05bb1d4cbf3e6a3d8009f598",
+        "seq": 103
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "5a163800c7594ddfb1a30a0b85db834e38814a088977b78eeab023dba0eb18b8",
+        "seq": 104
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "c05acb23a64ac22dd7bac39753e05af1255858ad0db8e47731c29fe3adf3cc11",
+        "seq": 105
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "c163560a330b002bf156b0f534c67f555170aec604ea15e984a938a9a7860201",
+        "seq": 106
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "head": "eef4d977253fbf5bf2ad21b2f916f87119bb93cdfc42b879e5afb5551d1a67fd",
+        "seq": 107
+      },
+      "event": "run_chain_head",
+      "ts": "2026-08-30T20:32:21Z"
+    },
+    {
+      "detail": {
+        "backfilled_records": 108,
+        "reason": "Backfilled 2026-08-31 when the run hash chain was introduced (\u00a73.21, closing attack A11). These records predate the chain; genesis attests to the records present at this point and to everything appended after it, not to the absence of removals before it."
+      },
+      "event": "initialize_run_chain",
+      "ts": "2026-08-30T20:32:21Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-_j8piv50",
+  "elapsed_seconds": 83.213,
+  "end": "2026-08-25T16:00:31Z",
+  "output_file_hashes": {
+    "candidate.json": "e13dc04ce5ee1222860c179cbb0c47651e8560d5cc14b289314c90851cd704c2"
+  },
+  "returncode": 0,
+  "run_id": "6ce2230803f941a6b733d77b475c6439",
+  "start": "2026-08-25T15:59:08Z",
+  "stderr": "/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-_j8piv50/run.py:52: RuntimeWarning: overflow encountered in square\n  return 1j * (0.5 * hxx + np.abs(h)**2 * h)\n/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-_j8piv50/run.py:52: RuntimeWarning: overflow encountered in multiply\n  return 1j * (0.5 * hxx + np.abs(h)**2 * h)\n/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-2-attempt1-_j8piv50/run.py:52: RuntimeWarning: invalid value encountered in multiply\n  return 1j * (0.5 * hxx + np.abs(h)**2 * h)\n",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-relative-l2-norm-prediction-error-fo-2",
+  "timed_out": false
+}

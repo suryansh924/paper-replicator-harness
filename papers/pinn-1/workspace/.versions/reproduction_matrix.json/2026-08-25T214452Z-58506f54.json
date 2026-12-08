@@ -1,0 +1,68 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 5e-05,
+        "expected": 0.00067,
+        "type": "tolerance"
+      },
+      "attempts": 5,
+      "claim_text": "the relative L2-norm prediction error for the continuous time model of Burgers' equation using Nu = 100 and Nf = 10000 equals 0.00067 (supports: Physics informed neural networks accurately infer solutions to continuous-time nonlinear partial differential equations such as Burgers' equation)",
+      "failure_reason": "exhausted 5 attempts; last discrepancy=0.0028220298783916474",
+      "id": "the-relative-l2-norm-prediction-error-fo",
+      "kind": "numeric",
+      "max_attempts": 5,
+      "report_location": null,
+      "source_location": "Section 2.1, Page 7, Figure 1 caption",
+      "status": "failed"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0001,
+        "expected": 0.00197,
+        "type": "tolerance"
+      },
+      "attempts": 3,
+      "claim_text": "the relative L2-norm prediction error for the continuous time model of the nonlinear Schr\u00f6dinger equation using N0 = 50, Nb = 50, and Nf = 20000 equals 0.00197 (supports: Physics informed neural networks accurately infer solutions to continuous-time nonlinear partial differential equations such as the Schr\u00f6dinger equation)",
+      "failure_reason": null,
+      "id": "the-relative-l2-norm-prediction-error-fo-2",
+      "kind": "numeric",
+      "max_attempts": 5,
+      "report_location": null,
+      "source_location": "Section 2.2, Page 11, Figure 2 caption",
+      "status": "active"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 5e-05,
+        "expected": 0.00082,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the relative L2-norm final prediction error for the discrete time model of Burgers' equation using Nn = 250, q = 500 stages, and time-step delta_t = 0.8 equals 0.00082 (supports: Discrete-time physics informed neural networks leveraging Runge-Kutta time-stepping schemes can accurately predict solutions over large time steps)",
+      "failure_reason": null,
+      "id": "the-relative-l2-norm-final-prediction-er",
+      "kind": "numeric",
+      "max_attempts": 5,
+      "report_location": null,
+      "source_location": "Section 3.1, Page 15, Figure 3 caption",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0005,
+        "expected": 0.00699,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the relative L2-norm prediction error for the discrete time model of the Allen-Cahn equation using Nn = 200, q = 100 stages, and time-step delta_t = 0.8 equals 0.00699 (supports: Discrete-time physics informed neural networks accurately model complex reaction-diffusion systems such as the Allen-Cahn equation)",
+      "failure_reason": null,
+      "id": "the-relative-l2-norm-prediction-error-fo-3",
+      "kind": "numeric",
+      "max_attempts": 5,
+      "report_location": null,
+      "source_location": "Section 3.1.1, Page 19, Figure 4 caption",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-y-x-term-in-the-r"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:41:36Z"
+    },
+    {
+      "detail": {
+        "head": "64df517b4fa4b9fe93318a63574cdb0bcdc9a91e9d081bd1b735aec6af3bc67d",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:41:53Z"
+    },
+    {
+      "detail": {
+        "head": "9348a714456527fca0e2ae903ca48378a1ba3a16188c9e6b975bdf9a0d36d976",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:41:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-y-x-term-in-the-r"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:41:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-x-term-in-the-rec"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:42:08Z"
+    },
+    {
+      "detail": {
+        "head": "e79fa82f408084dcc7622329353e1040ecc21584cb4afc3d5b3439abd333eb19",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:42:11Z"
+    },
+    {
+      "detail": {
+        "head": "93d1de7b6d2c5436e9c50c8bf246c8aab35fe8c1ef26c9728fd30b6c0036ce76",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:42:21Z"
+    },
+    {
+      "detail": {
+        "head": "380dc71cc84168d507efcf23ee4cb4b028215e619f78434f05a02c0a29c1b966",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:42:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-x-term-in-the-rec"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:42:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-y-term-in-the-rec"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:42:37Z"
+    },
+    {
+      "detail": {
+        "head": "49255b809f81032678b9d25b487f56e73543ba9ab3e0a670f6ae8e014a03fe8e",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:42:43Z"
+    },
+    {
+      "detail": {
+        "head": "a95462c3f1f6f4d9682c00c82ad377667073169c52fc13b6c653dfb1e4420fa1",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:42:52Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-y-term-in-the-rec"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:42:52Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-xy-term-in-the-re"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:43:02Z"
+    },
+    {
+      "detail": {
+        "head": "67c56d2cec7860a12bb749305eb5aa8331d33c3fea46b2e89dcbf702dd59a556",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:43:07Z"
+    },
+    {
+      "detail": {
+        "head": "18a35fb8e0b4e3940c97bef7d621fcbf8b8c204c07b807f2b9bdf462ca158136",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:43:16Z"
+    },
+    {
+      "detail": {
+        "head": "c3a650771e30d1269f9dce5df2258808257c466bbb0a50bf299960bc993a1c86",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:43:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-xy-term-in-the-re"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:43:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-xy-term-in-the-re-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:47:22Z"
+    },
+    {
+      "detail": {
+        "head": "ff6c0cd60eaba7e1edf23870d1656e4bfa811f41c38a32affb7d9d0aee3676aa",
+        "seq": 10
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:47:28Z"
+    },
+    {
+      "detail": {
+        "head": "442b95cbe87f2d22670735fb6364d99603e91f7c19f1612f0bb3598073327795",
+        "seq": 11
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:47:38Z"
+    },
+    {
+      "detail": {
+        "head": "2bebd7d022873e0eaf0cef960da4a544b746cfc3f88e07d40a672dc784ec9f2b",
+        "seq": 12
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:47:43Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-xy-term-in-the-re-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:47:43Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-z-term-in-the-rec"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:47:48Z"
+    },
+    {
+      "detail": {
+        "head": "596215c328afef150b0ab5f1c4923e7691d30deb616563df54fe6296c7a3262c",
+        "seq": 13
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:47:54Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-z-term-in-the-rec"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:48:02Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:54:41Z"
+    },
+    {
+      "detail": {
+        "head": "13cf5a1569d36c6ddb36527ce6e3db678a35259f00b1928c03ecaa2213f83054",
+        "seq": 14
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:54:45Z"
+    },
+    {
+      "detail": {
+        "head": "4f07aa68b79273e7aef31f01eb9960d833b60ede4143943b96a08fdb569e11e1",
+        "seq": 15
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:54:48Z"
+    },
+    {
+      "detail": {
+        "head": "7e1090a558e56431edb89f053ce1733daf716e3d94cb461268430c8bcde76d57",
+        "seq": 16
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:55:14Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-dyna"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:55:14Z"
+    },
+    {
+      "detail": {
+        "reason": "infrastructure failure: Gemini returned HTTP 503 during codegen, recorded as orchestrator internal error; not a generation result",
+        "target_id": "the-coefficient-of-the-z-term-in-the-rec"
+      },
+      "event": "reset_failed_target_for_rerun",
+      "ts": "2026-12-08T11:55:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-z-term-in-the-rec"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T11:55:24Z"
+    },
+    {
+      "detail": {
+        "head": "088c0785d19f7ce42314378ef87e5c9c7efd19066c3856a2383a67b53a3a3ac8",
+        "seq": 17
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:55:45Z"
+    },
+    {
+      "detail": {
+        "head": "0a131c398eaa861580456cf9d3402ad455a3ff79c8ef192f5e43cc665166dff3",
+        "seq": 18
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T11:56:00Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-z-term-in-the-rec"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T11:56:00Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

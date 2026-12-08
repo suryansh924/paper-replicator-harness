@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-xz-in-the-recovered-d-attempt1-t1lcg792",
+  "elapsed_seconds": 0.388,
+  "end": "2026-11-29T11:31:43Z",
+  "output_file_hashes": {
+    "candidate.json": "c69ab3be12095da3462e60b2e517579ee175682a640c4f6706be07d62f7936dc"
+  },
+  "returncode": 0,
+  "run_id": "f273a6ee2fd44cf78763b3788be508c5",
+  "start": "2026-11-29T11:31:42Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+  "timed_out": false
+}

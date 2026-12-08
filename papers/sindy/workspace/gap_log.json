@@ -1,0 +1,121 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A standard simulation of the Lorenz attractor with dt = 0.01 over a sufficiently long time window (e.g., t \\in [0, 100] or similar) yielding thousands of points is used.",
+      "how_tested": "Check sensitivity of the recovered coefficient of y to variations in dt and trajectory length m.",
+      "id": "3ea1b4139322",
+      "question": "What are the exact integration time span, time step dt, and total sample count m used to generate the Lorenz trajectory data?",
+      "supporting_evidence": "Standard numerical practices for the Lorenz system in dynamical systems literature reliably yield stable SINDy recovery across a wide range of integration resolutions.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-08-25T13:12:24Z"
+    },
+    {
+      "assumption_made": "Simulated using a 4th-order Runge-Kutta integrator with dt = 0.01 from t = 0 to t = 20 (2000 points).",
+      "how_tested": "Check sensitivity of the recovered coefficient of x to variations in dt (e.g., dt = 0.001 vs 0.01) and total time span.",
+      "id": "222321859ca1",
+      "question": "What exact time span, time step dt, and total number of sample points m were used for the Lorenz trajectory simulation?",
+      "supporting_evidence": "Standard practices in dynamical systems simulation and SINDy tutorials where dt = 0.01 provides sufficient resolution for Lorenz dynamics.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-08-25T13:18:17Z"
+    },
+    {
+      "assumption_made": "A threshold value of lambda = 0.05 is used iteratively during least-squares regression to zero out small coefficients.",
+      "how_tested": "Scan a range of threshold values (e.g., 0.01 to 0.1) and observe the stability of the active terms and coefficient values.",
+      "id": "172ffa803d29",
+      "question": "What is the exact sparsification threshold parameter (lambda) used in the sequential thresholded least-squares algorithm?",
+      "supporting_evidence": "Standard implementation default for SINDy on clean or low-noise Lorenz data found in open-source SINDy repositories.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-08-25T13:18:17Z"
+    },
+    {
+      "assumption_made": "Simulated from $t = 0$ to $t = 20$ with a time step of $\\Delta t = 0.01$ using an ODE solver (e.g., scipy.integrate.solve_ivp with default tolerances).",
+      "how_tested": "Varying the time span and sample density to ensure the recovered coefficients stabilize and fall well within the 0.03% relative accuracy tolerance.",
+      "id": "df02ebbc39dd",
+      "question": "What exact simulation time span, number of sample points $m$, and time-stepping scheme were used to generate the Lorenz training data trajectory?",
+      "supporting_evidence": "Standard chaotic attractor sampling for the Lorenz system in dynamical systems literature reliably captures true vector field terms when evaluated over several characteristic turnover times.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-08-25T13:18:32Z"
+    },
+    {
+      "assumption_made": "A threshold of $\\lambda = 0.1$ (or tuned via cross-validation/iterative thresholding) was used in the sequential least-squares algorithm to isolate integer-valued coefficients.",
+      "how_tested": "Checking the sensitivity of the identified coefficients to a range of threshold values (e.g., $\\lambda \\in [0.01, 0.5]$) to confirm robustness of the $-1.0$ coefficient recovery.",
+      "id": "76de7ce47373",
+      "question": "What exact sparsification threshold (lambda in sequential thresholded least-squares) was used to zero out small coefficients?",
+      "supporting_evidence": "Sequential thresholded least-squares is standard in SINDy implementations for recovering sparse coefficients when noise-free or low-noise derivative data are available.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-08-25T13:18:32Z"
+    },
+    {
+      "assumption_made": "Simulate the Lorenz system for $t \\in [0, 20]$ with a time step of $\\Delta t = 0.01$ using a standard numerical ODE solver (e.g., `ode45` or equivalent Runge-Kutta method).",
+      "how_tested": "Check the sensitivity of the recovered coefficient of $z$ to variations in $\\Delta t$ (e.g., $0.001$ to $0.02$) and total duration $T$.",
+      "id": "6c8cb4c7b729",
+      "question": "The paper does not state the exact time span, number of sample points $m$, or time step $\\Delta t$ used for the numerical integration of the Lorenz attractor.",
+      "supporting_evidence": "Standard implementations of SINDy on the Lorenz system in open-source companion code use trajectories generated over a few typical chaotic attractor timescales with a small integration step to ensure accurate derivative approximation and regression.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-08-25T13:18:43Z"
+    },
+    {
+      "assumption_made": "Use sequential thresholded least-squares with a threshold parameter $\\lambda_{thresh} = 0.1$ (or tuned via cross-validation/grid search) to eliminate coefficients below the noise/fitting floor.",
+      "how_tested": "Verify that the identified support (nonzero terms) matches exactly the true Lorenz equations and that the resulting coefficient for $\\beta$ achieves the target value within the required tolerance.",
+      "id": "ca6e40705c24",
+      "question": "The paper specifies sparse regression via $\\ell_1$-regularization or sequential thresholded least-squares but does not explicitly state the exact sparsity threshold or regularization parameter $\\lambda$ used for the Lorenz system recovery.",
+      "supporting_evidence": "Sequential thresholded least-squares with small thresholds is the standard solver highlighted in Code 1 of the paper's SI Appendix for exact sparse recovery.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-08-25T13:18:43Z"
+    },
+    {
+      "assumption_made": "Zero-mean Gaussian noise with a standard deviation small enough to not obscure the 0.1% parameter identification accuracy (e.g., $\\sigma_{\\eta} = 10^{-4}$ or similar low noise floor).",
+      "how_tested": "Sweep the noise magnitude $\\sigma_{\\eta}$ from $10^{-6}$ to $10^{-2}$ and measure the relative error in the identified parameters to find the stability basin.",
+      "id": "387dccde5fae",
+      "question": "What is the exact noise magnitude, variance, and random seed used for the stochastic forcing $\\eta_k$ in the logistic map simulation?",
+      "supporting_evidence": "The paper notes that parameters are identified to within 0.1% of true values, implying that noise levels must be sufficiently low or the regression sufficiently regularized to preserve this precision.",
+      "target_id": "the-parameters-for-the-logistic-map-dyna",
+      "ts": "2026-08-25T15:24:53Z"
+    },
+    {
+      "assumption_made": "A linearly spaced grid of 10 values spanning the bifurcation regime of the logistic map (e.g., between $\\mu = 2.5$ and $\\mu = 4.0$).",
+      "how_tested": "Verify that different selections of 10 parameter values across the chaotic/bifurcating regime yield parameter recovery within the 0.1% tolerance.",
+      "id": "5a701334de58",
+      "question": "What are the exact 10 discrete values of the parameter $\\mu$ used to sample the logistic map training data?",
+      "supporting_evidence": "The paper states the trajectory is sampled at 10 discrete parameter values shown in red in Fig. 3, which span the bifurcation cascade.",
+      "target_id": "the-parameters-for-the-logistic-map-dyna",
+      "ts": "2026-08-25T15:24:53Z"
+    },
+    {
+      "assumption_made": "A small noise variance (e.g., standard deviation $\\sim 10^{-3}$ to $10^{-4}$) and uniformly spaced $\\mu$ values spanning the active bifurcation range (e.g., between 2.5 and 4.0) were used.",
+      "how_tested": "Check robustness of the identified coefficient against variations in noise magnitude and slight perturbations in the sampled $\\mu$ grid.",
+      "id": "d3d24810cb62",
+      "question": "The paper does not state the exact noise variance for the stochastic forcing term $\\eta_k$ nor the exact 10 discrete values of $\\mu$ sampled for the logistic map training data.",
+      "supporting_evidence": "Standard practices in SINDy demonstrations for noisy data ensure that noise is small enough not to obscure the underlying deterministic bifurcation structure while testing robustness.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-08-26T13:21:04Z"
+    },
+    {
+      "assumption_made": "A small zero-mean Gaussian noise with a standard deviation (magnitude) of $10^{-3}$ is added to the logistic map simulation.",
+      "how_tested": "Check sensitivity of the recovered $\\mu x^2$ coefficient across various noise magnitudes ranging from $10^{-5}$ to $10^{-2}$ to ensure robustness within the 0.1% tolerance.",
+      "id": "d6ad3b860b6a",
+      "question": "The paper does not specify the exact distribution, variance, or magnitude of the stochastic forcing term $\\eta_k$ used during the generation of the training data for the logistic map.",
+      "supporting_evidence": "The paper reports that parameters are identified to within 0.1% of true values and notes general robustness to measurement and process noise across examples.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-08-26T13:21:41Z"
+    },
+    {
+      "assumption_made": "10 equally spaced values of $\\mu$ spanning the bifurcation regime (e.g., between 3.5 and 4.0) with 100 iterations per parameter value are used.",
+      "how_tested": "Verify that altering the precise distribution of sampled $\\mu$ values within the interval does not shift the recovered $\\mu x^2$ coefficient beyond the 0.1% tolerance.",
+      "id": "3bdf79a54c50",
+      "question": "The paper does not list the exact set of 10 discrete parameter values of $\\mu$ sampled in red in Fig. 3, nor the precise number of initial conditions or iterations per parameter value.",
+      "supporting_evidence": "Fig. 3 shows training data collected across a continuous range of $\\mu$ represented by red parameter lines, covering the cascade of bifurcations.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-08-26T13:21:41Z"
+    },
+    {
+      "assumption_made": "A threshold of $0.05$ is used in the sequential thresholded least-squares regression to eliminate coefficients below statistical significance.",
+      "how_tested": "Perform a sweep of threshold values to confirm a stable plateau where the correct active terms are retained and their estimated coefficients stabilize near $-1.0$.",
+      "id": "fbb471c92dc8",
+      "question": "The paper does not state the exact sparsification threshold ($\\lambda$ or threshold parameter in sequential thresholded least-squares) used to zero out inactive coefficients.",
+      "supporting_evidence": "Sequential thresholded least-squares with a tuning threshold is standard in SINDy implementations to recover sparse coefficient vectors robust to noise.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-08-26T13:21:41Z"
+    }
+  ]
+}

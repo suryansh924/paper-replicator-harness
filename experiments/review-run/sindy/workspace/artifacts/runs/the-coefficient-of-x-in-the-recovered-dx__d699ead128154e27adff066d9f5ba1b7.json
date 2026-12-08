@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-x-in-the-recovered-dx-attempt1-z3i9887t",
+  "elapsed_seconds": 0.633,
+  "end": "2026-12-08T19:58:55Z",
+  "output_file_hashes": {
+    "candidate.json": "67fe23a6c2220601fc6f7c4d251c132ff3135b155da5e417e70e8b516bfd1238"
+  },
+  "returncode": 0,
+  "run_id": "d699ead128154e27adff066d9f5ba1b7",
+  "start": "2026-12-08T19:58:54Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+  "timed_out": false
+}

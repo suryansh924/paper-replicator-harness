@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x2-coefficient-attempt3-orkfk0j6",
+  "elapsed_seconds": 0.151,
+  "end": "2026-08-26T13:22:09Z",
+  "output_file_hashes": {
+    "candidate.json": "df60773c2a0816cc68f8b41ae2d149cc2cb8c99e91d218ed006a4e51640317bc"
+  },
+  "returncode": 0,
+  "run_id": "f20a895d138a467ca3ece2017b3765bf",
+  "start": "2026-08-26T13:22:09Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "logistic-map-mu-x2-coefficient",
+  "timed_out": false
+}

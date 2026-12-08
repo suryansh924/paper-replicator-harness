@@ -1,0 +1,19 @@
+{
+  "candidate_result": 0.9999986605156356,
+  "comparison": {
+    "acceptance_rule": {
+      "atol": 0.001,
+      "expected": 1.0,
+      "type": "tolerance"
+    },
+    "discrepancy": 1.3394843644265464e-06,
+    "passed": true
+  },
+  "provenance": {
+    "config_hash": "7070187f052f977586bc540103345e6a946405793480d04f0567e98950b0bf1f",
+    "impl_file": "attempt2_run.py",
+    "impl_file_hash": "bbee8c99074ee5527a326a62451dc69d91734dc96de593f7c1ff4d62dd7d9bb8",
+    "paper_passage": "Page 5, right column",
+    "seed": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-y-in-the-recovered-dx-attempt2-mugxkxj_",
+  "elapsed_seconds": 0.634,
+  "end": "2026-08-25T13:12:35Z",
+  "output_file_hashes": {
+    "candidate.json": "b67644d8cf3e118f8a917f94db230e9f3584e06379b55602fef894811141ae6b"
+  },
+  "returncode": 0,
+  "run_id": "5089109cae6042faa5e08493bcff5e65",
+  "start": "2026-08-25T13:12:34Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+  "timed_out": false
+}

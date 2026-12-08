@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-3-attempt1-dbf0f3qs",
+  "elapsed_seconds": 0.043,
+  "end": "2026-08-25T22:07:47Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "61367de63ead43268904d91e8a94bf34",
+  "start": "2026-08-25T22:07:47Z",
+  "stderr": "  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-3-attempt1-dbf0f3qs/run.py\", line 272\n    json.dump(output_data, f)\n    ^\nIndentationError: expected an indented block after 'with' statement on line 271\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+  "timed_out": false
+}

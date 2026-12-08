@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-attempt5-0bctutil",
+  "elapsed_seconds": 1.953,
+  "end": "2026-08-26T10:21:17Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "4bc62d7a1da64379b6847456ed669d70",
+  "start": "2026-08-26T10:21:15Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-attempt5-0bctutil/run.py\", line 54, in <module>\n    T_ref, X_ref, U_ref, t_eval_ref, x_ref = generate_reference_solution(Nx=256, Nt_eval=128)\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-attempt5-0bctutil/run.py\", line 47, in generate_reference_solution\n    raise RuntimeError(f\"Reference solution failed: {sol.message}\")\nRuntimeError: Reference solution failed: Required step size is less than spacing between numbers.\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-relative-l2-norm-prediction-error-fo",
+  "timed_out": false
+}

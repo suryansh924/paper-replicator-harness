@@ -1,0 +1,116 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": 10.0,
+        "type": "tolerance"
+      },
+      "attempts": 2,
+      "claim_text": "the coefficient of the (y-x) term in the recovered dx/dt equation for the Lorenz system equals 10.0 (i.e. sigma), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations and coefficients of the chaotic Lorenz system)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-the-y-x-term-in-the-r",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-the-y-x-term-in-the-r",
+      "source_location": "Page 4, Section 'Chaotic Lorenz System'",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0084,
+        "expected": 28.0,
+        "type": "tolerance"
+      },
+      "attempts": 3,
+      "claim_text": "the coefficient of the x term in the recovered dy/dt equation for the Lorenz system equals 28.0 (i.e. rho), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations and coefficients of the chaotic Lorenz system)",
+      "failure_reason": "exhausted 3 attempts; last discrepancy=0.18905638598511487",
+      "id": "the-coefficient-of-the-x-term-in-the-rec",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section 'Chaotic Lorenz System'",
+      "status": "failed"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0003,
+        "expected": -1.0,
+        "type": "tolerance"
+      },
+      "attempts": 2,
+      "claim_text": "the coefficient of the y term in the recovered dy/dt equation for the Lorenz system equals -1.0, matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations and coefficients of the chaotic Lorenz system)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-the-y-term-in-the-rec",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-the-y-term-in-the-rec",
+      "source_location": "Page 4, Section 'Chaotic Lorenz System'",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0003,
+        "expected": -1.0,
+        "type": "tolerance"
+      },
+      "attempts": 3,
+      "claim_text": "the coefficient of the xy term in the recovered dy/dt equation for the Lorenz system equals -1.0, matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations and coefficients of the chaotic Lorenz system)",
+      "failure_reason": "exhausted 3 attempts; last discrepancy=1.0",
+      "id": "the-coefficient-of-the-xy-term-in-the-re",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section 'Chaotic Lorenz System'",
+      "status": "failed"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0003,
+        "expected": 1.0,
+        "type": "tolerance"
+      },
+      "attempts": 1,
+      "claim_text": "the coefficient of the xy term in the recovered dz/dt equation for the Lorenz system equals 1.0, matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations and coefficients of the chaotic Lorenz system)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-the-xy-term-in-the-re-2",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section 'Chaotic Lorenz System'",
+      "status": "active"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0008,
+        "expected": -2.6666666666666665,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of the z term in the recovered dz/dt equation for the Lorenz system equals -2.6666666666666665 (i.e. -beta where beta = 8/3), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations and coefficients of the chaotic Lorenz system)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-the-z-term-in-the-rec",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section 'Chaotic Lorenz System'",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.001,
+        "expected": 1.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the parameters for the logistic map dynamics are identified to within 0.1% of true values, specifically tested on the mu coefficient (supports: SINDy correctly identifies parameterized dynamics for the 1D logistic map with stochastic forcing)",
+      "failure_reason": null,
+      "id": "the-parameters-for-the-logistic-map-dyna",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 5, Section 'Normal Forms, Bifurcations, and Parameterized Systems'",
+      "status": "pending"
+    }
+  ]
+}

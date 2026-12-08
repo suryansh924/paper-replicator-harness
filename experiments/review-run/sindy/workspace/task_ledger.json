@@ -1,0 +1,195 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "reason": "The paper states that the coefficient of x in the dy/dt equation equals rho (28), but the term multiplying rho in the paper's equation is (rho - z), so the coefficient of x is rho - z rather than a single scalar rho.",
+        "subject": "the coefficient of x in the recovered dy/dt equation equals 28 (the true value of rho), within the reported 0.03% accuracy"
+      },
+      "event": "review_rejected",
+      "ts": "2026-12-08T19:56:34Z"
+    },
+    {
+      "detail": {
+        "reason": "The paper's dy/dt equation does not contain an xz term.",
+        "subject": "the coefficient of xz in the recovered dy/dt equation equals -1, within the reported 0.03% accuracy"
+      },
+      "event": "review_rejected",
+      "ts": "2026-12-08T19:56:34Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T19:57:03Z"
+    },
+    {
+      "detail": {
+        "head": "2b1c4ec9fa81b10f96fe8c0141f489c294a9e7d1d68a3a1014db31917f922cd4",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T19:57:07Z"
+    },
+    {
+      "detail": {
+        "head": "45d887d531fbab608085e96536ba10afe8a3bb201fab64f8c41b1dd3705096eb",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T19:57:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T19:57:11Z"
+    },
+    {
+      "detail": {
+        "reason": "spec: Step 4 of the spec instructs code to extract the coefficient of the y term in the recovered equation for $\\dot{x}$, whereas the claim discusses the coefficient of $x$ in the recovered $\\dot{x}$ equation (corresponding to $-\\sigma$). These refer to different terms/coefficients in the equation $\\dot{x} = \\sigma(y - x) = -\\sigma x + \\sigma y$.",
+        "subject": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "review_rejected",
+      "ts": "2026-12-08T19:57:27Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T19:58:24Z"
+    },
+    {
+      "detail": {
+        "head": "106c52bea9a1405cdc398dcfd30696c4b7366d4edbcfc35f70b03ca727df4a19",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T19:58:55Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T19:58:55Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dy"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T19:59:46Z"
+    },
+    {
+      "detail": {
+        "head": "b464c1acd9be836e60f9871af6461aabd392c1505b079ff4624be90df8653713",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T19:59:52Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dy"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T19:59:52Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xy-in-the-recovered-d"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T20:01:25Z"
+    },
+    {
+      "detail": {
+        "head": "fede3eecf2509221fdc4d9510c695b1742fcf1b7f529cb85395119e0bc857500",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T20:01:31Z"
+    },
+    {
+      "detail": {
+        "head": "96468b9e27efa24779fc2f0256ce32d95de4125e73da0c97275225104bf5a3d7",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T20:01:46Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xy-in-the-recovered-d"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T20:01:46Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T20:02:35Z"
+    },
+    {
+      "detail": {
+        "head": "5059743b5b854fc8411f101318d79f15800ca4ae95c6800ea90208b1a106d7fa",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T20:02:42Z"
+    },
+    {
+      "detail": {
+        "head": "068d81dbda3d0fed5d9f19a0edfb3f86426a7589433d5cfffe09018aafa33be7",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T20:02:51Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T20:02:51Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-are"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T20:03:02Z"
+    },
+    {
+      "detail": {
+        "head": "40c53be97103f5ae7a21ab041b6a019c1fa47a3dfb4c897777c3da05492dac41",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T20:03:12Z"
+    },
+    {
+      "detail": {
+        "head": "62ea418309221c75d2bb468ac0c3c6d12ae43815b01fd648e8bda419dfb79544",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T20:03:15Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-parameters-for-the-logistic-map-are"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T20:03:15Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

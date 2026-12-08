@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python3",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-final-prediction-er-attempt2-706hkjnq",
+  "elapsed_seconds": 10.77,
+  "end": "2026-08-25T15:41:19Z",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "2baa5bf4a4b141ef867fdaba526cc328",
+  "start": "2026-08-25T15:41:08Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-final-prediction-er-attempt2-706hkjnq/run.py\", line 123, in <module>\n    candidate_result = train_and_evaluate()\n                       ^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-final-prediction-er-attempt2-706hkjnq/run.py\", line 118, in train_and_evaluate\n    u_exact = np.interp(x_test, x_high, u_high[:, 1])\n                                        ~~~~~~^^^^^^\nIndexError: index 1 is out of bounds for axis 1 with size 1\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-relative-l2-norm-final-prediction-er",
+  "timed_out": false
+}

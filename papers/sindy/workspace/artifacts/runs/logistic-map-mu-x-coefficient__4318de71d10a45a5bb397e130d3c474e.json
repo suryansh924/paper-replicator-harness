@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x-coefficient-attempt3-lvkxyxi6",
+  "elapsed_seconds": 0.299,
+  "end": "2026-08-26T13:21:30Z",
+  "output_file_hashes": {
+    "candidate.json": "6debd266477a49c6b521e141389bbbcd398c1c59922e56f7e7e46c80fc6f7f13"
+  },
+  "returncode": 0,
+  "run_id": "4318de71d10a45a5bb397e130d3c474e",
+  "start": "2026-08-26T13:21:30Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "logistic-map-mu-x-coefficient",
+  "timed_out": false
+}

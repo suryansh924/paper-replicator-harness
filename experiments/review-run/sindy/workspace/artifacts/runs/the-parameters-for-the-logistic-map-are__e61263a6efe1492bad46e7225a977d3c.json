@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-parameters-for-the-logistic-map-are-attempt1-7w58xtkc",
+  "elapsed_seconds": 0.193,
+  "end": "2026-12-08T20:03:12Z",
+  "output_file_hashes": {
+    "candidate.json": "e6c075a0c835414cc5fbb13a129111de80278fa6172392a6051a9fb4c1d2d76c"
+  },
+  "returncode": 0,
+  "run_id": "e61263a6efe1492bad46e7225a977d3c",
+  "start": "2026-12-08T20:03:12Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-parameters-for-the-logistic-map-are",
+  "timed_out": false
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/Users/suryanshdubey/Code/paper-replicator/.venv/bin/python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-relative-l2-norm-prediction-error-fo-3-attempt2-n4_cn9he",
+  "elapsed_seconds": 32.321,
+  "end": "2026-08-26T10:58:26Z",
+  "output_file_hashes": {
+    "candidate.json": "7301adc73d0f35bfb10d91d436bf33bffbe22a7bc999594e9302ba695ce4e1af"
+  },
+  "returncode": 0,
+  "run_id": "d56531a50dbe4c1d84872ef18092adeb",
+  "start": "2026-08-26T10:57:53Z",
+  "stderr": "",
+  "stdout": "Step 1 done (0.5s): reference solutions computed\nStep 2 done: sampled 200 training points\nStep 3 done (0.5s): RK tableau for q=100\nStep 4 done: 141301 parameters\nStep 5 done: loss function defined\n  Adam 0, loss=3.8580e+06, t=1s\n  Adam 500, loss=1.4264e+03, t=6s\n  Adam 1000, loss=1.0798e+03, t=10s\n  Adam 1500, loss=9.1747e+02, t=14s\n  Adam 2000, loss=8.1404e+02, t=19s\n  Adam 2500, loss=7.3549e+02, t=23s\nAdam done (26.8s)\n  L-BFGS round 0, loss=6.7570e+02, t=27s\n  L-BFGS round 1, loss=6.2755e+02, t=27s\n  L-BFGS round 2, loss=6.1658e+02, t=28s\n  L-BFGS round 3, loss=6.0371e+02, t=28s\n  L-BFGS round 4, loss=5.8662e+02, t=28s\n  L-BFGS round 5, loss=5.7726e+02, t=29s\n  L-BFGS round 6, loss=5.7322e+02, t=29s\n  L-BFGS round 7, loss=5.6009e+02, t=29s\n  L-BFGS round 8, loss=5.4453e+02, t=30s\n  L-BFGS round 9, loss=5.3812e+02, t=30s\nStep 6 done (30.2s)\nStep 7: relative L2 error = 1.000000\nWritten candidate.json: 0.9999999045493829\n",
+  "success": true,
+  "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+  "timed_out": false
+}
