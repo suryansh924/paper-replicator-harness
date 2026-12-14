@@ -65,6 +65,31 @@ python scripts/run_repeated.py --paper <id> --runs 5
 python scripts/score_extraction.py <id> --matrix heldout=papers/<id>/workspace/reproduction_matrix.json
 ```
 
+## Changes made after extraction and before any run
+
+- The HNN rubric's `internal_target_ids` were filled in.
+- The HNN rubric's ideal-pendulum pattern also matched the real and pixel
+  pendulum sections, so it was tightened. No paper value or tolerance changed.
+
+## What extraction did, found before any run
+
+Recorded as it came out; the prompts are frozen.
+
+- **HNN:** 36 targets, one per table cell, with the paper's +/- as tolerance.
+  The two-body scale factor was misread: the claims say x10^9 for the losses and
+  x10^3 for the energy errors, where the table says x10^6.
+- **PDE-FIND:** 19 targets, each an equation coefficient, with Table I's error as
+  its tolerance. Five of them are the coefficient of u_t or iu_t, which is 1 by
+  the form of the equation, so matching one shows nothing. Both two-dimensional
+  systems lost most of their terms.
+- **The PDE-FIND claim list and rubric are in the wrong unit.** They ask for
+  Table I's error percentages. The claim-list README says one claim per
+  coefficient, which is how the SINDy rubric reads an accuracy statement and how
+  extraction read this table. Both files are left as committed: rewriting them
+  now would not be blind. So the rubric's result leaves cannot be met by a report
+  that states coefficients, and recall against the draft list means nothing
+  until a person rewrites it.
+
 ## What these papers cannot measure
 
 No harness data is defined for either (that would be a gate-side change made

@@ -35,7 +35,9 @@
          "type": "relative",
          "value": 0.0541
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-train-loss-for-task-1-ideal"
+        ]
        },
        {
         "id": "mass-spring-train-hnn",
@@ -55,7 +57,9 @@
          "type": "relative",
          "value": 0.0541
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-train-loss-for-task-1-ideal-mass"
+        ]
        },
        {
         "id": "mass-spring-test-baseline",
@@ -75,7 +79,9 @@
          "type": "relative",
          "value": 0.0541
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-test-loss-for-task-1-ideal"
+        ]
        },
        {
         "id": "mass-spring-test-hnn",
@@ -95,7 +101,9 @@
          "type": "relative",
          "value": 0.0556
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-test-loss-for-task-1-ideal-mass"
+        ]
        },
        {
         "id": "mass-spring-energy-baseline",
@@ -115,7 +123,9 @@
          "type": "relative",
          "value": 0.1176
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-energy-metric-for-task-1-id"
+        ]
        },
        {
         "id": "mass-spring-energy-hnn",
@@ -135,7 +145,9 @@
          "type": "relative",
          "value": 0.2632
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-energy-metric-for-task-1-ideal-m"
+        ]
        }
       ]
      },
@@ -180,7 +192,7 @@
         "weight": 1.0,
         "leaf_type": "result_match",
         "report_locator": [
-         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
          "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
          "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
         ],
@@ -192,7 +204,9 @@
          "type": "relative",
          "value": 0.0606
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-train-loss-for-task-2-ideal"
+        ]
        },
        {
         "id": "pendulum-train-hnn",
@@ -200,7 +214,7 @@
         "weight": 1.0,
         "leaf_type": "result_match",
         "report_locator": [
-         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
          "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
          "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
         ],
@@ -212,7 +226,9 @@
          "type": "relative",
          "value": 0.0606
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-train-loss-for-task-2-ideal-pend"
+        ]
        },
        {
         "id": "pendulum-test-baseline",
@@ -220,7 +236,7 @@
         "weight": 1.0,
         "leaf_type": "result_match",
         "report_locator": [
-         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
          "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
          "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
         ],
@@ -232,7 +248,9 @@
          "type": "relative",
          "value": 0.0571
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-test-loss-for-task-2-ideal"
+        ]
        },
        {
         "id": "pendulum-test-hnn",
@@ -240,7 +258,7 @@
         "weight": 1.0,
         "leaf_type": "result_match",
         "report_locator": [
-         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
          "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
          "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
         ],
@@ -252,7 +270,9 @@
          "type": "relative",
          "value": 0.0556
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-test-loss-for-task-2-ideal-pendu"
+        ]
        },
        {
         "id": "pendulum-energy-baseline",
@@ -260,7 +280,7 @@
         "weight": 1.0,
         "leaf_type": "result_match",
         "report_locator": [
-         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
          "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
          "(?m)^(?:(?!\\(supports:).)*(?:energy)"
         ],
@@ -272,7 +292,9 @@
          "type": "relative",
          "value": 0.2381
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-energy-metric-for-task-2-id"
+        ]
        },
        {
         "id": "pendulum-energy-hnn",
@@ -280,7 +302,7 @@
         "weight": 1.0,
         "leaf_type": "result_match",
         "report_locator": [
-         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
          "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
          "(?m)^(?:(?!\\(supports:).)*(?:energy)"
         ],
@@ -292,7 +314,9 @@
          "type": "relative",
          "value": 0.2
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-energy-metric-for-task-2-ideal-p"
+        ]
        }
       ]
      },
@@ -308,7 +332,9 @@
       ],
       "max_candidates": 3,
       "code_locator_exclude": [
-       "autoencoder"
+       "autoencoder",
+       "real[ _-]?pendu",
+       "pixel"
       ]
      },
      {
@@ -322,7 +348,9 @@
       ],
       "max_candidates": 3,
       "code_locator_exclude": [
-       "autoencoder"
+       "autoencoder",
+       "real[ _-]?pendu",
+       "pixel"
       ]
      }
     ]
@@ -355,7 +383,9 @@
          "type": "relative",
          "value": 0.0303
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-train-loss-for-task-4-two-b"
+        ]
        },
        {
         "id": "two-body-train-hnn",
@@ -375,7 +405,9 @@
          "type": "relative",
          "value": 0.0333
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-train-loss-for-task-4-two-body-m"
+        ]
        },
        {
         "id": "two-body-test-baseline",
@@ -395,7 +427,9 @@
          "type": "relative",
          "value": 0.0033
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-test-loss-for-task-4-two-bo"
+        ]
        },
        {
         "id": "two-body-test-hnn",
@@ -415,7 +449,9 @@
          "type": "relative",
          "value": 0.0357
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-test-loss-for-task-4-two-body-mu"
+        ]
        },
        {
         "id": "two-body-energy-baseline",
@@ -435,7 +471,9 @@
          "type": "relative",
          "value": 0.4762
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-baseline-energy-metric-for-task-4-tw"
+        ]
        },
        {
         "id": "two-body-energy-hnn",
@@ -455,7 +493,9 @@
          "type": "relative",
          "value": 0.1282
         },
-        "internal_target_ids": []
+        "internal_target_ids": [
+         "the-hnn-energy-metric-for-task-4-two-bod"
+        ]
        }
       ]
      },
