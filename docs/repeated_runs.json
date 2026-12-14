@@ -1,0 +1,168 @@
+{
+ "runs": {
+  "run1": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "seconds": 157,
+   "usage": {
+    "calls": 24,
+    "prompt_tokens": 83345,
+    "completion_tokens": 20058
+   },
+   "targets": {
+    "the-coefficient-of-y-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-x-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-xz-in-the-recovered-d": {
+     "status": "failed",
+     "attempts": 3,
+     "reason": "exhausted 3 attempts; last run failed: Traceback (most recent call last):\n  File \"/work/run.py\", line 23, in <module>\n    sol = solve_ivp(\n          ^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py\", line 609, in solve_ivp\n    raise ValueError(\"Values in `t_eval` are not within `t_span`.\")\nValueError"
+    },
+    "the-coefficient-of-z-in-the-recovered-dz": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "logistic-map-mu-x-coefficient": {
+     "status": "matched",
+     "attempts": 2,
+     "reason": ""
+    },
+    "logistic-map-mu-x2-coefficient": {
+     "status": "matched",
+     "attempts": 2,
+     "reason": ""
+    }
+   }
+  },
+  "run2": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "seconds": 144,
+   "usage": {
+    "calls": 23,
+    "prompt_tokens": 75982,
+    "completion_tokens": 17889
+   },
+   "targets": {
+    "the-coefficient-of-y-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 2,
+     "reason": ""
+    },
+    "the-coefficient-of-x-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-xz-in-the-recovered-d": {
+     "status": "matched",
+     "attempts": 2,
+     "reason": ""
+    },
+    "the-coefficient-of-z-in-the-recovered-dz": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "logistic-map-mu-x-coefficient": {
+     "status": "failed",
+     "attempts": 3,
+     "reason": "exhausted 3 attempts; last discrepancy=1.023943673601415"
+    },
+    "logistic-map-mu-x2-coefficient": {
+     "status": "matched",
+     "attempts": 2,
+     "reason": ""
+    }
+   }
+  },
+  "run3": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "seconds": 131,
+   "usage": {
+    "calls": 29,
+    "prompt_tokens": 95305,
+    "completion_tokens": 23594
+   },
+   "targets": {
+    "the-coefficient-of-y-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 3,
+     "reason": ""
+    },
+    "the-coefficient-of-x-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-xz-in-the-recovered-d": {
+     "status": "failed",
+     "attempts": 3,
+     "reason": "exhausted 3 attempts; last discrepancy=0.005418990465410167"
+    },
+    "the-coefficient-of-z-in-the-recovered-dz": {
+     "status": "matched",
+     "attempts": 3,
+     "reason": ""
+    },
+    "logistic-map-mu-x-coefficient": {
+     "status": "failed",
+     "attempts": 3,
+     "reason": "exhausted 3 attempts; last discrepancy=0.8922048043961965"
+    },
+    "logistic-map-mu-x2-coefficient": {
+     "status": "matched",
+     "attempts": 2,
+     "reason": ""
+    }
+   }
+  },
+  "run4": {
+   "model": "gemini/gemini-3.5-flash-lite",
+   "seconds": 94,
+   "usage": {
+    "calls": 24,
+    "prompt_tokens": 80921,
+    "completion_tokens": 18424
+   },
+   "targets": {
+    "the-coefficient-of-y-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-x-in-the-recovered-dx": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-xz-in-the-recovered-d": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    },
+    "the-coefficient-of-z-in-the-recovered-dz": {
+     "status": "matched",
+     "attempts": 3,
+     "reason": ""
+    },
+    "logistic-map-mu-x-coefficient": {
+     "status": "failed",
+     "attempts": 3,
+     "reason": "exhausted 3 attempts; last discrepancy=0.003819460939080699"
+    },
+    "logistic-map-mu-x2-coefficient": {
+     "status": "matched",
+     "attempts": 1,
+     "reason": ""
+    }
+   }
+  }
+ }
+}

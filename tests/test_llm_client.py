@@ -128,3 +128,25 @@ def test_server_errors_are_retried_as_infrastructure(monkeypatch):
     client, _ = _make_client(monkeypatch, [err] * 4)
     with pytest.raises(RateLimitExhaustedError):
         client.complete([{"role": "user", "content": "hi"}])
+
+
+@pytest.mark.parametrize("status", [401, 402, 403])
+def test_account_errors_are_infrastructure_and_not_retried(monkeypatch, status):
+    import httpx2
+    from openai import APIStatusError
+
+    from harness.llm_client import ProviderAccountError
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    llm = LLMClient()
+    calls = []
+
+    def refuse(**kwargs):
+        calls.append(1)
+        response = httpx2.Response(status, request=httpx2.Request("POST", "https://example.invalid"))
+        raise APIStatusError("refused", response=response, body=None)
+
+    monkeypatch.setattr(llm._client.chat.completions, "create", refuse)
+    with pytest.raises(ProviderAccountError) as excinfo:
+        llm.complete([{"role": "user", "content": "hi"}])
+    assert isinstance(excinfo.value, RateLimitExhaustedError) and len(calls) == 1

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-z-in-the-recovered-dz-attempt1-ne5jniyq",
+  "elapsed_seconds": 0.466,
+  "end": "2026-12-08T23:57:56Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "51290f031d864d72b9bb4e5fbc900789",
+  "start": "2026-12-08T23:57:56Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/run.py\", line 23, in <module>\n    sol = solve_ivp(\n          ^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py\", line 609, in solve_ivp\n    raise ValueError(\"Values in `t_eval` are not within `t_span`.\")\nValueError: Values in `t_eval` are not within `t_span`.\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+  "timed_out": false
+}

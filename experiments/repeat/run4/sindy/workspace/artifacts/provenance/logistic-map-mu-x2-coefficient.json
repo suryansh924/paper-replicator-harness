@@ -1,0 +1,19 @@
+{
+  "candidate_result": -1.000002794176273,
+  "comparison": {
+    "acceptance_rule": {
+      "atol": 0.001,
+      "expected": -1.0,
+      "type": "tolerance"
+    },
+    "discrepancy": 2.7941762730243624e-06,
+    "passed": true
+  },
+  "provenance": {
+    "config_hash": "402d8c6ec2a14a27233e6f4e7b326aec2402dbb464b007ec5481c70910cb1aec",
+    "impl_file": "attempt1_run.py",
+    "impl_file_hash": "ca0ecefc22ed3c28406428846c0902104f08df163f387be91963c70ed8ad5870",
+    "paper_passage": "Page 5, Section Normal Forms, Bifurcations, and Parameterized Systems",
+    "seed": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": 10.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of y in the recovered dx/dt equation for the Lorenz system equals 10 (i.e. sigma, the canonical Lorenz parameter), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations of the chaotic Lorenz system from noisy data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-y-in-the-recovered-dx",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section Chaotic Lorenz System",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": -10.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of x in the recovered dx/dt equation for the Lorenz system equals -10 (i.e. -sigma, the canonical Lorenz parameter), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations of the chaotic Lorenz system from noisy data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-x-in-the-recovered-dx",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section Chaotic Lorenz System",
+      "status": "pending"
+    }
+  ]
+}

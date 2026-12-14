@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-y-in-the-recovered-dx-attempt2-yp0fs_3k",
+  "elapsed_seconds": 0.699,
+  "end": "2026-12-08T23:52:46Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "b011ca7d014978554140d54187dcf83f08eb6b082e26fe2b6202198e4b0da008"
+  },
+  "returncode": 0,
+  "run_id": "b37e4c80f1ac4bd59d19b4d3e61218a4",
+  "start": "2026-12-08T23:52:46Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+  "timed_out": false
+}

@@ -1,0 +1,100 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": 10.0,
+        "type": "tolerance"
+      },
+      "attempts": 1,
+      "claim_text": "the coefficient of y in the recovered dx/dt equation for the Lorenz system equals 10 (i.e. sigma, the canonical Lorenz parameter), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations of the chaotic Lorenz system from noisy data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-y-in-the-recovered-dx",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": "report/main.md#the-coefficient-of-y-in-the-recovered-dx",
+      "source_location": "Page 4, Section Chaotic Lorenz System",
+      "status": "matched"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.003,
+        "expected": -10.0,
+        "type": "tolerance"
+      },
+      "attempts": 2,
+      "claim_text": "the coefficient of x in the recovered dx/dt equation for the Lorenz system equals -10 (i.e. -sigma, the canonical Lorenz parameter), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations of the chaotic Lorenz system from noisy data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-x-in-the-recovered-dx",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section Chaotic Lorenz System",
+      "status": "active"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0003,
+        "expected": -1.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of xz in the recovered dy/dt equation for the Lorenz system equals -1 (representing term p-z where rho=28, but specifically the coefficient of the xz term is -1), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations of the chaotic Lorenz system from noisy data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-xz-in-the-recovered-d",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section Chaotic Lorenz System",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.0008,
+        "expected": -2.6666666666666665,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of z in the recovered dz/dt equation for the Lorenz system equals -2.6665 (i.e. -beta where beta=8/3), matching within the paper's reported 0.03% relative accuracy (supports: SINDy correctly recovers the governing equations of the chaotic Lorenz system from noisy data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-z-in-the-recovered-dz",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 4, Section Chaotic Lorenz System",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.001,
+        "expected": 1.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of the mu*x term in the recovered logistic map equation equals 1.0, to within the paper's reported 0.1% accuracy (supports: SINDy correctly identifies parameterized dynamics for the 1D logistic map with stochastic forcing)",
+      "failure_reason": null,
+      "id": "logistic-map-mu-x-coefficient",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 5, Section Normal Forms, Bifurcations, and Parameterized Systems",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.001,
+        "expected": -1.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of the mu*x^2 term in the recovered logistic map equation equals -1.0, to within the paper's reported 0.1% accuracy (supports: SINDy correctly identifies parameterized dynamics for the 1D logistic map with stochastic forcing)",
+      "failure_reason": null,
+      "id": "logistic-map-mu-x2-coefficient",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Page 5, Section Normal Forms, Bifurcations, and Parameterized Systems",
+      "status": "pending"
+    }
+  ]
+}

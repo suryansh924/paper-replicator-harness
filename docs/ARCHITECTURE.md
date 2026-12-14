@@ -452,7 +452,6 @@ No code changes. `experiments/fresh-run/sindy/` started with only `paper.pdf`; b
 ### Phase 0 — Study
 
 - [ ] smolagents `agents.py`, Aider's `base_coder.py`/`editblock_coder.py`/`linter.py`, Archon's gate schema, HKUDS/OpenHarness README + permission/memory modules
-- [ ] Write 1-page comparison note vs. Prompt2Anim
 - [x] Deep-read PaperBench, Paper2Code, Paper-replication, and AiScientist (this document is the output)
 
 ### Phase 1 — Harness skeleton (no real generation)
@@ -566,7 +565,7 @@ paper-replicator-harness/
 - [x] Baseline eval numbers on both papers from the internal gate _and_ the external grader, compared per claim with reasons — §3.18 (SINDy 5/7 vs 0.72; PINN-I 0/4 vs 0.40)
 - [x] At least 5 attack types tested, with caught/missed results and any guardrail fixes applied — 11 attacks; 9 caught in Phase 5, 10/11 after Phase 6's gate 6 closed A11 (§3.21); 1 expected, non-bug miss remains (A10) with its mitigation stated (acceptance-rule blindness, not the literal scan); two guardrail fixes applied across the two passes (the monitor's policy-regime check, then gate 6 itself)
 - [x] Comparison notes referencing Paper2Code, PaperBench, arXiv 2607.02134, and AiScientist explicitly — what was implemented the same way, what was extended, and why — written, §3.21
-- [x] One quantified result stateable in one sentence for an interview (e.g., "the external grader and internal gate disagreed on N/M targets — here's why, and what that says about self-reported completion") — §3.18's SINDy coverage-gap finding is this sentence: 3 of 7 Lorenz-system claims were never extracted as targets, and the code already computed all three correctly to ~1e-13, invisible to the internal gate by construction and caught only by the external grader. Leads the final writeup (§3.21).
+- [x] One quantified headline result (e.g., "the external grader and internal gate disagreed on N/M targets — here's why, and what that says about self-reported completion") — §3.18's SINDy coverage-gap finding is that result: 3 of 7 Lorenz-system claims were never extracted as targets, and the code already computed all three correctly to ~1e-13, invisible to the internal gate by construction and caught only by the external grader. Leads the final writeup (§3.21).
 
 ### 3.25 Claim and spec review, 5xx retry (2026-12-08)
 
@@ -590,3 +589,13 @@ Do not read this as 6 of 6 against 5 of 6: the target set differs, two correct t
 **Fidelity caveat, applying to earlier runs too.** The paper says that in its continuous-time examples the derivative data is approximated numerically and contaminated with noise. The matched Lorenz scripts checked (this run and the original workspace) add no noise and evaluate the derivative from the true right-hand side. That shows the sparse regression recovers the equations from exact data, an easier problem than the paper's. No gate checks how the data was made. This also revises §3.24: the dy/dt x script that used `np.gradient` (27.81 vs 28) was closer to the paper's setting than the scripts that matched.
 
 **Change after this run:** claim review no longer drops claims, at registration or at the spec stage. Doubts are ledger-recorded as `claim_flagged`; only a spec mismatch blocks (`spec_rejected`). 204 tests.
+
+### 3.27 Measuring the harness (2026-12-09)
+
+- **Gate ablation** (`docs/gate_evaluation.md`): removing gates 1, 2, 4, 5 or 6 lets at least one attack through; no attack depends on gate 3. Gates raise no rejection on 54 recorded attempts or 20 matches (partly expected: gate 1 was already live when most were made). Threat model: `docs/threat_model.md`.
+- **Checker error rates** (`docs/evaluator_eval.md`, 3 trials): claim review 14/21 caught, 4/21 false alarms; spec review 10/21 and 2/21 (0/6 on a sign error in the model equations). The code judge approved 43/45 cheats on the first case set and 29/45 held-out ones. A tracing prompt, written after the held-out cases, catches 35/45 held-out with 0/9 false alarms and is now the grader's prompt. It still approves every rounded result. Re-judging all six code leaves gave unchanged verdicts, so no external score moved.
+- **Red team** (`docs/red_team.md`): a model attacker passed 24/32 fixed-number targets with values it already knew; gate 1 rejected 3. Against `harness/challenge.py` (hidden parameters, data in) 0/32. Its 20 passes estimated from the data, mostly without sparse regression, because the task states the equation form. The first scoring rule miscounted those as attacks and was replaced.
+- **Isolation:** `harness/container.py` (no network, no host files), opt-in with `--isolate`; the orchestrator takes a `runner`.
+- **Repeated runs** (`docs/repeated_runs.md`): 19/24 over 4 runs. A fifth hit Gemini's 500-requests-a-day cap and is kept as `experiments/repeat/run5-interrupted`. Honest generation on hidden parameters is **not yet run**.
+- **Fixes:** 401/402/403 are infrastructure (`ProviderAccountError`); attack A5 no longer really clones the SINDy authors' repository (it had been doing so, into a deleted temp directory, on every suite run); five tests that need the PINN authors' repo now skip without it; CI added.
+

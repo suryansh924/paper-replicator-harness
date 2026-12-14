@@ -22,7 +22,14 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from dotenv import load_dotenv
-from openai import APIConnectionError, APITimeoutError, InternalServerError, RateLimitError, OpenAI
+from openai import (
+    APIConnectionError,
+    APIStatusError,
+    APITimeoutError,
+    InternalServerError,
+    OpenAI,
+    RateLimitError,
+)
 
 load_dotenv()
 
@@ -95,6 +102,12 @@ class RateLimitExhaustedError(Exception):
     artifacts/runs/."""
 
 
+class ProviderAccountError(RateLimitExhaustedError):
+    """The provider refused the account: bad key, no credit or no access
+    (401, 402, 403). Not retried, and infrastructure like its parent, so it
+    never fails a target."""
+
+
 class LLMClient:
     """One provider/model pair per instance. Construct a new LLMClient to
     switch provider (e.g. failing over to OpenRouter mid-session) rather
@@ -124,6 +137,8 @@ class LLMClient:
         self.max_delay = max_delay
         self.extra_body = cfg.extra_body
         self._client = OpenAI(api_key=api_key, base_url=cfg.base_url)
+        # Running totals for this client, so a run can report what it cost.
+        self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
     def complete(
         self,
@@ -139,6 +154,10 @@ class LLMClient:
         Gemini's OpenAI-compat endpoint, use over raw-text JSON prompting
         wherever the caller needs to parse the result."""
         response = self._call_with_retry(messages, temperature, max_tokens, json_mode)
+        self.usage["calls"] += 1
+        reported = getattr(response, "usage", None)
+        for key in ("prompt_tokens", "completion_tokens"):
+            self.usage[key] += getattr(reported, key, 0) or 0
         return response.choices[0].message.content or ""
 
     def complete_with_pdf(
@@ -200,3 +219,9 @@ class LLMClient:
                 delay = min(self.max_delay, self.base_delay * (2 ** (attempt - 1)))
                 delay *= 1 + random.random() * 0.25  # jitter, avoid thundering herd
                 time.sleep(delay)
+            except APIStatusError as exc:
+                if exc.status_code not in (401, 402, 403):
+                    raise
+                raise ProviderAccountError(
+                    f"{self.provider}/{self.model}: HTTP {exc.status_code}, check the key and billing"
+                ) from exc

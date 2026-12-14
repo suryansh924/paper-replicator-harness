@@ -13,6 +13,7 @@ dependencies = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: runs the whole attack suite several times"]
 
 [tool.setuptools.packages.find]
 include = ["harness*", "eval*", "attacks*"]

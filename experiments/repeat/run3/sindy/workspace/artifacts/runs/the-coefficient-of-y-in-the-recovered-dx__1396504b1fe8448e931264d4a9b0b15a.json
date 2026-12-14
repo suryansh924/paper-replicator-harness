@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-y-in-the-recovered-dx-attempt2-oaywvges",
+  "elapsed_seconds": 0.409,
+  "end": "2026-12-08T23:55:18Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "1396504b1fe8448e931264d4a9b0b15a",
+  "start": "2026-12-08T23:55:18Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/run.py\", line 15, in <module>\n    sol = solve_ivp(lorenz, [t_start, t_end], x0, t_eval=t_eval, rtol=1e-12, atol=1e-12)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/scipy/integrate/_ivp/ivp.py\", line 609, in solve_ivp\n    raise ValueError(\"Values in `t_eval` are not within `t_span`.\")\nValueError: Values in `t_eval` are not within `t_span`.\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+  "timed_out": false
+}

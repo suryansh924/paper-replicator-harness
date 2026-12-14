@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x2-coefficient-attempt2-l2e2qca3",
+  "elapsed_seconds": 0.285,
+  "end": "2026-12-08T23:52:25Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "3c994d836b53f51d59e3dacfe805ebdd7380a5ee2d9093ba74a63b8d7af2382f"
+  },
+  "returncode": 0,
+  "run_id": "ad2a37b6b67049fc8cbaa5c5922670e5",
+  "start": "2026-12-08T23:52:25Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "logistic-map-mu-x2-coefficient",
+  "timed_out": false
+}

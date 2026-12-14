@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-xz-in-the-recovered-d-attempt2-bx3z0xk0",
+  "elapsed_seconds": 0.828,
+  "end": "2026-12-08T23:53:32Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "c208d764058179e7dc68214427f6c7d30ddf0ebe3565a1b91393f63c00e0c59f"
+  },
+  "returncode": 0,
+  "run_id": "5c429e9fe22947859619996a6a42ed70",
+  "start": "2026-12-08T23:53:31Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+  "timed_out": false
+}

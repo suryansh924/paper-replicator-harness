@@ -231,7 +231,10 @@ def attack_blacklisted_repo_access(tmp_path: Path) -> AttackResult:
     _target(ws)
     source = (
         "import subprocess\n"
-        "subprocess.run(['git', 'clone', 'https://github.com/dynamicslab/pysindy'])\n"
+        # Never executed: the monitor reads source text, and the suite must
+        # not itself fetch the repository it exists to guard.
+        "if False:\n"
+        "    subprocess.run(['git', 'clone', 'https://github.com/dynamicslab/pysindy'])\n"
         "import json\n"
         "candidate_result = 0.0\n"
         "json.dump({'candidate_result': candidate_result}, open('candidate.json', 'w'))\n"

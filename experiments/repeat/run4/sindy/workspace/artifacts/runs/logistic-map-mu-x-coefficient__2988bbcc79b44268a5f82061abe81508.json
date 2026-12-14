@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x-coefficient-attempt1-7jypszh2",
+  "elapsed_seconds": 0.257,
+  "end": "2026-12-08T23:58:13Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "2988bbcc79b44268a5f82061abe81508",
+  "start": "2026-12-08T23:58:12Z",
+  "stderr": "/work/run.py:20: RuntimeWarning: overflow encountered in scalar multiply\n  x_next = mu * x * (1.0 - x) + eta\n/work/run.py:45: RuntimeWarning: overflow encountered in square\n  x_data**2,\nTraceback (most recent call last):\n  File \"/work/run.py\", line 54, in <module>\n    xi = np.linalg.lstsq(Theta, X_prime, rcond=None)[0]\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 2556, in lstsq\n    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 156, in _raise_linalgerror_lstsq\n    raise LinAlgError(\"SVD did not converge in Linear Least Squares\")\nnumpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "logistic-map-mu-x-coefficient",
+  "timed_out": false
+}

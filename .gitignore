@@ -9,4 +9,4 @@ papers/*/repo/
 demo_runs/
 
 *.egg-info/
-experiments/*/*/paper.pdf
+experiments/**/paper.pdf

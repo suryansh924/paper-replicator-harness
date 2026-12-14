@@ -1,0 +1,103 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Simulate using a 4th-order Runge-Kutta integrator with $\\Delta t = 0.01$ for a total duration of $t \\in [0, 20]$ (2000 snapshots).",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in $\\Delta t$ (e.g., $0.001$ to $0.05$) and sample size.",
+      "id": "6802fe295f9c",
+      "question": "What specific numerical integration time step $\\Delta t$, total time span, and number of trajectory snapshots were used to generate the Lorenz system training data $X$ and $\\dot{X}$?",
+      "supporting_evidence": "Standard dynamical systems simulation practices for the Lorenz attractor reliably capture clean dynamics within this resolution.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T23:50:01Z"
+    },
+    {
+      "assumption_made": "Use a sequential thresholding sparsification parameter $\\lambda = 0.1$ with least-squares ridge/standard regression backing.",
+      "how_tested": "Verify that exactly the true active terms remain non-zero and spurious terms are driven to zero.",
+      "id": "e07b829f6625",
+      "question": "What is the exact sparsification threshold $\\lambda$ or regularization parameter used in the sequential thresholded least-squares algorithm to eliminate terms?",
+      "supporting_evidence": "Typical threshold values for SINDy on clean or low-noise canonical systems fall in the range of $0.05$ to $0.1$.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T23:50:01Z"
+    },
+    {
+      "assumption_made": "Simulate from $t = 0$ to $t = 20$ with a fixed output sampling step of $\\Delta t = 0.01$ (yielding 2001 samples), discarding transient initial behavior if necessary or starting directly from $(x_0, y_0, z_0)^T = (-8, 7, 27)^T$ on the attractor.",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in total time span ($t \\in [0, 50]$) and sampling density ($\\Delta t = 0.001$ to $0.02$).",
+      "id": "a7357f8b5912",
+      "question": "What exact time span, total sample count, and integration time step are used to generate the training trajectory for the Lorenz system?",
+      "supporting_evidence": "Standard configurations for Lorenz attractor identification in dynamical systems literature and reproducibility code associated with SINDy repositories.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-08T23:50:31Z"
+    },
+    {
+      "assumption_made": "Use sequential thresholding with a threshold $\\lambda = 0.1$ applied iteratively to coefficients below the threshold until the support set stabilizes.",
+      "how_tested": "Sweep threshold $\\lambda$ across a logarithmic range (e.g., $10^{-3}$ to $10^0$) and verify that the correct sparse terms remain active while incorrect terms are driven exactly to zero.",
+      "id": "8a2a1a9b1dbb",
+      "question": "What specific sparsification threshold parameter (lambda) or convergence tolerance is used in the sequential thresholded least-squares algorithm to determine active terms?",
+      "supporting_evidence": "Standard implementation practice for SINDy on low-noise canonical systems as provided in open-source SINDy codebase examples.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-08T23:50:31Z"
+    },
+    {
+      "assumption_made": "Simulated from $t = 0$ to $t = 20$ with $\\Delta t = 0.01$ (2000 steps total).",
+      "how_tested": "Check sensitivity of the recovered $xz$ coefficient to variations in sample size and time horizon.",
+      "id": "2e893f606ba7",
+      "question": "What exact time span, total number of samples $m$, and integration time step $\\Delta t$ were used for generating the Lorenz trajectory data?",
+      "supporting_evidence": "Standard practices for Lorenz attractor reconstruction in dynamical systems literature adequately capture the chaotic attractor within this window.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-08T23:50:52Z"
+    },
+    {
+      "assumption_made": "A threshold of $\\lambda = 0.1$ with iterative least-squares pruning.",
+      "how_tested": "Verify that exactly the correct non-zero terms are recovered and that small spurious terms are successfully zeroed out.",
+      "id": "6e75d6462efc",
+      "question": "What specific sparsification threshold $\\lambda$ was used in the sequential thresholded least-squares algorithm to recover the sparse coefficient vector $\\xi_2$?",
+      "supporting_evidence": "Sequential thresholded least-squares with $\\lambda \\approx 0.1$ is the canonical implementation published in the companion codebase referenced by the paper.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-08T23:50:52Z"
+    },
+    {
+      "assumption_made": "Simulate from t = 0 to t = 20 with a time step of dt = 0.01 using a standard 4th/5th order Runge-Kutta solver (e.g., scipy's solve_ivp or ode45), discarding an initial transient.",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in total sample size m and time step dt.",
+      "id": "62881435df9f",
+      "question": "What exact integration time span, time step dt, and total number of sample snapshots m were used to simulate the Lorenz trajectory data?",
+      "supporting_evidence": "Standard practice for continuous-time dynamical system identification via SINDy where dense temporal sampling over the attractor ensures overdetermined linear systems.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T23:51:29Z"
+    },
+    {
+      "assumption_made": "Use sequential thresholded least-squares (STLSQ) with a sparsification threshold of $\\lambda = 0.1$ applied iteratively until active coefficients stabilize.",
+      "how_tested": "Verify that the identified active terms match the true Lorenz system structure and that coefficients remain stable across a range of threshold values around 0.1.",
+      "id": "8a25bf3f0afa",
+      "question": "What specific sparse regression algorithm variant (e.g., sequential thresholded least-squares with a specific sparsification threshold $\\lambda$, or LASSO with a specific regularization parameter $\\lambda$) and numeric threshold value were used to obtain the sparse coefficients?",
+      "supporting_evidence": "Sequential thresholded least-squares is the primary algorithm detailed in Code 1 of the paper's supporting information for SINDy implementation.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T23:51:29Z"
+    },
+    {
+      "assumption_made": "Assumed standard Gaussian white noise with a small variance (e.g., $\\sigma^2 = 10^{-4}$) and 1000 time steps per discrete $\\mu$ value.",
+      "how_tested": "Check robustness of the identified coefficient against variations in noise variance and trajectory length.",
+      "id": "b8601fc74a44",
+      "question": "What is the exact probability distribution, variance, and seed for the stochastic forcing term $\\eta_k$, and what is the exact number of time steps per parameter value $\\mu$?",
+      "supporting_evidence": "The paper specifies that the stochastically forced trajectory is sampled at 10 discrete parameter values but omits the exact noise variance and sample count per parameter.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-08T23:51:48Z"
+    },
+    {
+      "assumption_made": "A standard uniform or Gaussian stochastic forcing with small variance is applied across 10 discrete values of \\mu spanning the dynamic range.",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in the number of trajectories and noise variance.",
+      "id": "70957ea886c6",
+      "question": "What are the exact noise magnitude, distribution, number of trajectories, and specific discrete parameter values of \\mu used to generate the logistic map training data?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values, but does not list the exact numerical array of \\mu or the noise variance.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-08T23:52:16Z"
+    },
+    {
+      "assumption_made": "A polynomial library up to second or third degree including cross-terms with \\mu is used, with a sparsity threshold set between 0.01 and 0.1.",
+      "how_tested": "Verify that the sparsity pattern correctly recovers the active terms without extraneous coefficients.",
+      "id": "44bbc513b881",
+      "question": "What is the exact polynomial library structure and threshold parameter used in the sequential thresholded least-squares algorithm for the logistic map?",
+      "supporting_evidence": "Standard practice for SINDy on polynomial dynamical systems as described in the methodology section and SI Appendix.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-08T23:52:16Z"
+    }
+  ]
+}

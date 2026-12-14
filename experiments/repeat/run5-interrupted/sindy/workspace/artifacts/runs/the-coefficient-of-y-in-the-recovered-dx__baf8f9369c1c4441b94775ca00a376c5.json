@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-y-in-the-recovered-dx-attempt1-qlk_zosa",
+  "elapsed_seconds": 2.49,
+  "end": "2026-12-08T23:58:48Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "e7ea80ebb027efa645ce0117bd6369ca6597a6f13e837156cb25a2ef7848f833"
+  },
+  "returncode": 0,
+  "run_id": "baf8f9369c1c4441b94775ca00a376c5",
+  "start": "2026-12-08T23:58:46Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+  "timed_out": false
+}

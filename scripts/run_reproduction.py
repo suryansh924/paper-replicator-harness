@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from harness import container
 from harness.generation.codegen import make_generator
 from harness.generation.method_reconstruction import SpecRejectedError, reconstruct_and_write
 from harness.llm_client import LLMClient
@@ -47,6 +48,7 @@ def main(
     max_retries: int,
     base_delay: float,
     papers_root: Path = PAPERS_ROOT,
+    isolate: bool = False,
 ) -> None:
     paper_dir = papers_root / paper_id
     pdf_path = paper_dir / "paper.pdf"
@@ -73,6 +75,7 @@ def main(
         generate=generate,
         sandbox_timeout=profile["sandbox_timeout"],
         sandbox_limits=limits,
+        runner=container.run if isolate else None,
     )
 
     matrix = ws.read_matrix()
@@ -96,6 +99,7 @@ def main(
 
     print()
     print("V_complete:", orch.is_complete())
+    print(f"llm usage: {llm.usage}")
 
 
 if __name__ == "__main__":
@@ -107,8 +111,11 @@ if __name__ == "__main__":
     parser.add_argument("--max-retries", type=int, default=6)
     parser.add_argument("--base-delay", type=float, default=2.0)
     parser.add_argument("--papers-root", type=Path, default=PAPERS_ROOT)
+    parser.add_argument("--isolate", action="store_true", help="run generated code in a container")
     args = parser.parse_args()
+    if args.isolate and not container.available():
+        sys.exit("build the image first: docker build -t replicator-sandbox sandbox_image")
     main(
         args.paper_id, args.reset_failed, args.provider, args.model,
-        args.max_retries, args.base_delay, args.papers_root,
+        args.max_retries, args.base_delay, args.papers_root, args.isolate,
     )

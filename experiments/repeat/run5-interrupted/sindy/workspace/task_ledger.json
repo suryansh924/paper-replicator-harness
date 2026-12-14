@@ -1,0 +1,149 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T23:58:42Z"
+    },
+    {
+      "detail": {
+        "head": "835232e24746b5c1261eb51eabd98fea89103a30cf13a135c7fa8e16e8451656",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T23:58:48Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T23:58:48Z"
+    },
+    {
+      "detail": {
+        "reason": "Step 5 of the spec instructs code to extract the coefficient corresponding to the y term in the x-dot equation. However, the claim refers specifically to the coefficient of x in the recovered dx/dt equation (which corresponds to -sigma, or -10).",
+        "subject": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "spec_rejected",
+      "ts": "2026-12-08T23:59:03Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T23:59:15Z"
+    },
+    {
+      "detail": {
+        "head": "05d405463223c2a5c459c7c3793ebe04253d119ea648fc2e022f3876b142aa2e",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T23:59:18Z"
+    },
+    {
+      "detail": {
+        "head": "0af795a0e0d2c3e6fde972793cc122e76c83565e996fcae5a181b2b4935fd63a",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T23:59:22Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T23:59:22Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T23:59:35Z"
+    },
+    {
+      "detail": {
+        "head": "90fc4fd06a374a6911c94ed8d8980313acfd848cf46217fdff7d5142375842dd",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T23:59:40Z"
+    },
+    {
+      "detail": {
+        "head": "4aff97c734639b31461cff911fef67ded78021d8cbc529ffbfa4cfb58a0abbfa",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T23:59:44Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T23:59:44Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-08T23:59:52Z"
+    },
+    {
+      "detail": {
+        "head": "d83a24c9e9e61ae1ccce8b05d16597daae4bb4f32a76c69dd3f51a3a7daca8e8",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-08T23:59:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-08T23:59:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x-coefficient"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-09T00:00:11Z"
+    },
+    {
+      "detail": {
+        "head": "5e095139f7a00b10948a09e0c8ffc0bdaf8c87acf3dace1c1db5f3b3f2c222e0",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-09T00:00:14Z"
+    },
+    {
+      "detail": {
+        "head": "4cb07acc035f7e86c2fa5b053c9888c6d67b3884e4e806f85c4d83b2f0f4b8e6",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-09T00:00:17Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x-coefficient"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-09T00:00:17Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

@@ -1,0 +1,67 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Simulate for $t \\in [0, 20]$ with a fixed time step $\\Delta t = 0.01$ (or adaptive solver with dense output sampled at $\\Delta t = 0.01$), yielding $m = 2000$ snapshot rows in $X$ and $\\dot{X}$.",
+      "how_tested": "Check that the identified coefficients are invariant to doubling the sample count or changing the time step by a factor of two.",
+      "id": "0e397cdd1982",
+      "question": "What specific time span, integration time step, and number of sample snapshots $m$ are used for simulating the Lorenz trajectory data?",
+      "supporting_evidence": "Standard practice in dynamical systems identification for low-dimensional attractors where thousands of points suffice to densely cover the attractor.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T23:58:42Z"
+    },
+    {
+      "assumption_made": "A sequential thresholded least-squares algorithm with a threshold $\\lambda = 0.05$ applied iteratively alongside least-squares regression.",
+      "how_tested": "Verify that varying the threshold within an order of magnitude yields the exact same discrete set of active non-zero terms and stable coefficient values.",
+      "id": "5f275c6a2503",
+      "question": "What is the exact sparsity-promoting threshold or regularization parameter used in the sequential thresholded least-squares or LASSO algorithm?",
+      "supporting_evidence": "Standard implementation choice described in Code 1 of the paper's supporting information for recovering parsimonious dynamics from clean or moderately noisy data.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T23:58:42Z"
+    },
+    {
+      "assumption_made": "Simulated from $t = 0$ to $t = 20$ with $\\Delta t = 0.01$ using a fourth-order Runge-Kutta method.",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in $m$ and $\\Delta t$ (e.g., $\\Delta t = 0.001$ vs $0.01$).",
+      "id": "75d48a8f4af7",
+      "question": "What exact time span, total sample count $m$, and integration time step $\\Delta t$ were used to generate the trajectory data for the Lorenz system?",
+      "supporting_evidence": "Standard practices in dynamical systems reconstruction and SINDy implementations use similar trajectory lengths and sample densities to resolve chaotic attractors.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-08T23:59:35Z"
+    },
+    {
+      "assumption_made": "A sparsity threshold of $\\lambda = 0.05$ is used during sequential least-squares iterations.",
+      "how_tested": "Verify that the identified support set (nonzero terms) matches the true Lorenz equations across a range of thresholds $\\lambda \\in [0.01, 0.1]$.",
+      "id": "7a86f2b07b4e",
+      "question": "What specific threshold value $\\lambda$ was used in the sequential thresholded least-squares algorithm to achieve the reported coefficient accuracy?",
+      "supporting_evidence": "Standard open-source reference implementations of SINDy for the Lorenz system by the authors use threshold values in this neighborhood.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-08T23:59:35Z"
+    },
+    {
+      "assumption_made": "Simulated from $t = 0$ to $t = 20$ with a constant time step of $\\Delta t = 0.01$ (yielding 2001 sample points).",
+      "how_tested": "Check the sensitivity of the recovered coefficient by varying the time step (e.g., $\\Delta t = 0.001$ to $0.02$) and total duration to ensure the identified coefficient stabilizes to within the target accuracy.",
+      "id": "9a53c50bef34",
+      "question": "What specific time span, total number of sample points, and integration time step $\\Delta t$ were used to simulate the Lorenz trajectory data for the SINDy identification?",
+      "supporting_evidence": "Standard practice for continuous-time dynamical system identification via SINDy where dense sampling over a chaotic attractor is required to populate regression matrices adequately.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T23:59:51Z"
+    },
+    {
+      "assumption_made": "A set of 10 uniformly or representatively spaced parameter values $\\mu$ within the active bifurcation range of the logistic map (e.g., between 0 and 4) with sufficient time-series length per parameter value is used.",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in the number of sampled $\\mu$ values and trajectory lengths.",
+      "id": "bb2ec0f28308",
+      "question": "What specific numerical values of the parameter $\\mu$ and what sample size/number of trajectories per parameter value were used for the logistic map simulation?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values, which provides the necessary constraint on the parameter sweep granularity.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-09T00:00:11Z"
+    },
+    {
+      "assumption_made": "A polynomial library up to degree 2 containing cross-terms of $x$ and $\\mu$, combined with a small sequential thresholding parameter (e.g., $\\lambda = 0.05$), is used to recover the sparse coefficient vector.",
+      "how_tested": "Verify that the identified model structure matches the expected active terms ($\\mu x$ and $-\\mu x^2$) across a range of nearby threshold values.",
+      "id": "a236b1aa8fd7",
+      "question": "What exact sparsification threshold value ($\\lambda$) and polynomial library degree were used in the sequential thresholded least-squares algorithm for the logistic map?",
+      "supporting_evidence": "Standard implementation practice for SINDy on low-dimensional canonical systems where noise levels are low and terms are polynomials.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-09T00:00:11Z"
+    }
+  ]
+}

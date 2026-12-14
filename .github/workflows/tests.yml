@@ -1,0 +1,16 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # torch is only needed by generated PINN scripts, not by the tests.
+      - run: pip install openai pypdf python-dotenv numpy scipy pytest
+      - run: python -m pytest -q
+      - run: python scripts/run_attack_suite.py

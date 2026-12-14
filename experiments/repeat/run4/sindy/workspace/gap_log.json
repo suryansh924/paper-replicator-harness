@@ -1,0 +1,94 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Simulate from $t = 0$ to $t = 20$ with a time step of $\\Delta t = 0.01$ (yielding $m = 2000$ points) using a standard Runge-Kutta 4th order integrator.",
+      "how_tested": "Check the sensitivity of the recovered coefficient values to variations in the total time span, sampling rate, and integration time step.",
+      "id": "5bfbc7d74f48",
+      "question": "What are the exact time span, sampling frequency, and number of trajectory points $m$ used for the Lorenz simulation data collection?",
+      "supporting_evidence": "Standard continuous-time dynamical system identification benchmarks in literature commonly use trajectories of length $t \\in [0, 20]$ sampled at 100 Hz to capture sufficient attractor dynamics.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T23:57:08Z"
+    },
+    {
+      "assumption_made": "Use sequential thresholded least-squares with a threshold $\\lambda = 0.05$, iteratively solving least-squares and setting coefficients below $\\lambda$ to zero until active support stabilizes.",
+      "how_tested": "Verify that the identified support matches the true Lorenz equation structure (exactly the linear and quadratic terms present in the governing equations) without extraneous spurious terms.",
+      "id": "454ae0cdd2f1",
+      "question": "What is the exact sparsification threshold or regularization parameter used in the sequential thresholded least-squares algorithm to determine non-zero coefficients?",
+      "supporting_evidence": "Sequential thresholded least-squares with thresholds between $0.01$ and $0.1$ is the canonical solver implementation introduced and validated in SINDy literature for clean or low-noise polynomial systems.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-08T23:57:08Z"
+    },
+    {
+      "assumption_made": "Simulate from $t = 0$ to $t = 50$ with a time step $\\Delta t = 0.01$ using a standard Runge-Kutta integrator.",
+      "how_tested": "Verify that changing the total simulation time or time step within a reasonable bound (e.g., $\\Delta t = 0.001$ to $0.02$) does not significantly alter the recovered coefficient beyond the reported accuracy.",
+      "id": "412faea97aed",
+      "question": "What specific time span, number of sample points, and integration time step were used to generate the trajectory data for the Lorenz system?",
+      "supporting_evidence": "Standard practices in dynamical systems simulation and SINDy demonstrations where sufficient attractor coverage is achieved over tens of time units.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-08T23:57:28Z"
+    },
+    {
+      "assumption_made": "Simulated from $t=0$ to $t=25$ with $\\Delta t = 0.01$ using standard ODE solvers, and a sequential thresholding cutoff of $\\lambda = 0.05$.",
+      "how_tested": "Verify that varying the time step around $\\Delta t = 0.01$ and threshold $\\lambda$ between $0.01$ and $0.1$ stably yields a recovered coefficient matching the expected value within tolerance.",
+      "id": "8d403bbb8dd8",
+      "question": "What are the exact integration time span, number of sample points, time step $\\Delta t$, and the specific numerical threshold value used in the sequential thresholded least-squares algorithm to recover the Lorenz equations?",
+      "supporting_evidence": "Standard implementations of SINDy for the Lorenz system use trajectories of length $t \\in [0, 25]$ or similar with fine temporal resolution ($\\Delta t \\le 0.01$) to sufficiently sample the attractor.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-08T23:57:39Z"
+    },
+    {
+      "assumption_made": "Simulate from $t = 0$ to $t = 20$ with $\\Delta t = 0.01$ (yielding $m = 2001$ samples), which is standard for capturing the Lorenz attractor dynamics.",
+      "how_tested": "Check the sensitivity of the recovered coefficients to variations in $m$ (e.g., $m = 1000$ to $5000$) and time step size.",
+      "id": "a5d9f05d7224",
+      "question": "What is the exact stopping time, time step $\\Delta t$, and total number of sample points $m$ collected from the Lorenz trajectory for the sparse regression?",
+      "supporting_evidence": "Standard implementations of SINDy for the Lorenz system use trajectory lengths of 20-30 seconds with resolution around 100 Hz.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T23:57:52Z"
+    },
+    {
+      "assumption_made": "A threshold of $\\lambda = 0.05$ or tuned iteratively until the correct sparse set of terms is recovered.",
+      "how_tested": "Verify that the identified sparsity pattern matches the true nonzero terms of the Lorenz equations without retaining spurious terms.",
+      "id": "c30967f21a6e",
+      "question": "What is the exact sparsification threshold $\\lambda$ used in the sequential thresholded least-squares algorithm to eliminate small coefficients?",
+      "supporting_evidence": "Standard SINDy thresholding values for noiseless or low-noise canonical systems typically lie between $0.01$ and $0.1$.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-08T23:57:52Z"
+    },
+    {
+      "assumption_made": "A representative set of 10 evenly-spaced parameter values within the chaotic/dynamical regime of the logistic map (e.g., spanning $\\mu \\in [3.5, 4.0]$) with small additive Gaussian white noise $\\eta_k$ is used.",
+      "how_tested": "Verify that varying the random seed and precise spacing of the 10 $\\mu$ values yields recovered coefficients within the target tolerance.",
+      "id": "594af4ac42fa",
+      "question": "What are the exact 10 discrete parameter values of $\\mu$ and the exact magnitude and distribution of the stochastic forcing $\\eta_k$ used to generate the logistic map training data?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values and refers to SI Appendix, Appendix C for detailed parameter choices.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-08T23:58:10Z"
+    },
+    {
+      "assumption_made": "A zero-mean Gaussian white noise with a small standard deviation (e.g., standard deviation = 1e-3) and a fixed random seed (seed = 0) is used for eta_k.",
+      "how_tested": "Check the sensitivity of the recovered coefficient to variations in the noise variance and different random number generator seeds.",
+      "id": "0d5c71faedf3",
+      "question": "What is the exact distribution, variance, and seed for the stochastic forcing term eta_k in the logistic map simulation?",
+      "supporting_evidence": "The paper mentions stochastic forcing in the logistic map equation but does not specify the exact noise amplitude distribution parameters other than illustrating noisy measurements.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-08T23:58:30Z"
+    },
+    {
+      "assumption_made": "A sparsity threshold lambda = 0.05 is used within the STLSQ loop running for up to 20 iterations with a convergence tolerance of 1e-6.",
+      "how_tested": "Verify that the identified model structure correctly isolates the active terms (mu*x and mu*x^2) without retaining spurious higher-order terms.",
+      "id": "24a925496428",
+      "question": "What are the exact numerical hyperparameters (thresholding value lambda, maximum iterations, and convergence tolerance) used in the sequential thresholded least-squares (STLSQ) algorithm for the logistic map?",
+      "supporting_evidence": "Standard implementations of SINDy rely on thresholding tuning based on sparsification vs. accuracy balance as discussed in the paper.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-08T23:58:30Z"
+    },
+    {
+      "assumption_made": "The 10 discrete values of mu are linearly spaced within the interval [2.5, 4.0] where the logistic map exhibits rich dynamics including bifurcations.",
+      "how_tested": "Verify that altering the sub-interval or spacing of mu values does not shift the recovered coefficient outside the reported accuracy tolerance.",
+      "id": "f5d5650f6a09",
+      "question": "What is the precise range and sampling density of the 10 discrete parameter values of mu used to generate the training data?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values but omits the exact numerical boundaries of these values.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-08T23:58:30Z"
+    }
+  ]
+}

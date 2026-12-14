@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x-coefficient-attempt1-ksifuebr",
+  "elapsed_seconds": 0.281,
+  "end": "2026-12-09T00:00:14Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "c6e79bc532aa48aaaa31e9e458148c4c",
+  "start": "2026-12-09T00:00:14Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/run.py\", line 55, in <module>\n    Xi[big_inds, j] = Xi_sub if Xi.ndim > 1 else Xi_sub\n    ~~^^^^^^^^^^^^^\nIndexError: too many indices for array: array is 1-dimensional, but 2 were indexed\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "logistic-map-mu-x-coefficient",
+  "timed_out": false
+}

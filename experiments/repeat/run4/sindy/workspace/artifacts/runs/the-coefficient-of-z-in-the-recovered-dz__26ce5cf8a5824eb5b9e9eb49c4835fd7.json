@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-z-in-the-recovered-dz-attempt3-62s4x8uk",
+  "elapsed_seconds": 0.573,
+  "end": "2026-12-08T23:58:04Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "696b85341c0c4839d46d5ddf5d226b9331326285893b1ba191cb21349b4b28b8"
+  },
+  "returncode": 0,
+  "run_id": "26ce5cf8a5824eb5b9e9eb49c4835fd7",
+  "start": "2026-12-08T23:58:03Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+  "timed_out": false
+}

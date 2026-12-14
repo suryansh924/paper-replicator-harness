@@ -4,6 +4,12 @@ import pytest
 
 from eval import mask
 
+# The authors' repo is deliberately not committed (reference access is
+# default-deny), so a fresh clone and CI skip the tests that read it.
+needs_reference_repo = pytest.mark.skipif(
+    not (mask.REPO_ROOT / "appendix").is_dir(), reason="papers/pinn-1/repo not present"
+)
+
 
 class _FakeLLM:
     def __init__(self, responses: list[str]):
@@ -15,12 +21,14 @@ class _FakeLLM:
         return self.responses.pop(0)
 
 
+@needs_reference_repo
 def test_extract_ground_truth_burgers_matches_real_repo_file():
     mt = mask.MASKED_TARGETS[0]
     gt = mask.extract_ground_truth(mt)
     assert gt == {"f": "u_t + u * u_x - nu * u_xx"}
 
 
+@needs_reference_repo
 def test_extract_ground_truth_schrodinger_matches_real_repo_file():
     mt = mask.MASKED_TARGETS[1]
     gt = mask.extract_ground_truth(mt)
@@ -60,6 +68,7 @@ def test_safe_compile_rejects_unknown_names():
         mask._safe_compile("u + secret", {"u"})
 
 
+@needs_reference_repo
 def test_generate_masked_fill_never_shown_the_real_expression():
     mt = mask.MASKED_TARGETS[0]
     ground_truth = mask.extract_ground_truth(mt)["f"]
@@ -76,6 +85,7 @@ def test_generate_masked_fill_raises_on_missing_name():
         mask.generate_masked_fill(mt, llm=llm)
 
 
+@needs_reference_repo
 def test_run_masking_eval_reports_pass_for_correct_fill():
     mt = mask.MASKED_TARGETS[0]
     llm = _FakeLLM([json.dumps({"f": "u_t + u*u_x - nu*u_xx"})])
@@ -84,6 +94,7 @@ def test_run_masking_eval_reports_pass_for_correct_fill():
     assert result.per_name["f"]["equivalent"]
 
 
+@needs_reference_repo
 def test_run_masking_eval_reports_fail_for_wrong_fill():
     mt = mask.MASKED_TARGETS[0]
     llm = _FakeLLM([json.dumps({"f": "u_t - u*u_x - nu*u_xx"})])

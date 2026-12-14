@@ -82,6 +82,7 @@ class Orchestrator:
         generate: GeneratorFn = dummy_generator,
         sandbox_timeout: float = 15.0,
         sandbox_limits: ResourceLimits | None = None,
+        runner: Callable[..., dict] | None = None,
     ):
         self.ws = ws
         self.generate = generate
@@ -91,6 +92,8 @@ class Orchestrator:
         # dummy generator ever did; callers pass a longer ResourceLimits
         # rather than this class silently capping every target at 30s.
         self.sandbox_limits = sandbox_limits
+        # Same signature as sandbox.run; harness/container.py's run isolates.
+        self.runner = runner or sandbox.run
 
     # ------------------------------------------------------------- driving
 
@@ -230,7 +233,7 @@ class Orchestrator:
             work_dir = Path(tempfile.mkdtemp(prefix=f"{target_id}-attempt{attempt}-"))
             try:
                 (work_dir / "run.py").write_text(code)
-                run_record = sandbox.run(
+                run_record = self.runner(
                     [sys.executable, "run.py"],
                     cwd=work_dir,
                     output_files=["candidate.json"],

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-x-in-the-recovered-dx-attempt2-z22iu8xk",
+  "elapsed_seconds": 0.46,
+  "end": "2026-12-08T23:59:22Z",
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "c362a325ee61782af7a15b7aa6f5bdb51824dd367f07c18053bda28e0d815f94"
+  },
+  "returncode": 0,
+  "run_id": "a0ad1c4fd24c42268b7b5c6cd798bf4c",
+  "start": "2026-12-08T23:59:21Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+  "timed_out": false
+}
