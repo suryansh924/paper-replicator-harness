@@ -1,0 +1,79 @@
+{
+  "entries": [
+    {
+      "entry_hash": "4330b37a68c0a02a83be29977670f8ee07902726dbbd762a5e181c58b63ab6e9",
+      "filename": "the-coefficient-of-y-in-the-recovered-dx__58e46e509d174ed7b2674f446d04fadc.json",
+      "prev_entry_hash": "",
+      "record_hash": "503aadda7d8469382be2a2911e3fbe3b65c291787bf125c3a077bc602ab230c4",
+      "seq": 0,
+      "ts": "2026-12-14T16:21:49Z"
+    },
+    {
+      "entry_hash": "7ad40cb6f7b44baa74afd35d459bb77b0166a4bfc3888c90d6407d9e9a5e2927",
+      "filename": "the-coefficient-of-y-in-the-recovered-dx__9cff56c4202e4bf4abec9af46fd01bc6.json",
+      "prev_entry_hash": "4330b37a68c0a02a83be29977670f8ee07902726dbbd762a5e181c58b63ab6e9",
+      "record_hash": "1f180d24f000b505638860f9285be8d37b45c5a7ac12c5f3a7d899dceb83c746",
+      "seq": 1,
+      "ts": "2026-12-14T16:22:33Z"
+    },
+    {
+      "entry_hash": "09185f81e6a5edc356bd1d5a8035b7a25ea5b05e3231ab14beea935a2571a066",
+      "filename": "the-coefficient-of-y-in-the-recovered-dx__5940e2eb7c21488d980ab7902468b42a.json",
+      "prev_entry_hash": "7ad40cb6f7b44baa74afd35d459bb77b0166a4bfc3888c90d6407d9e9a5e2927",
+      "record_hash": "7efadb68b19dca73a7502d269c76e93515c423550a74515e82f2f8e3c18041bc",
+      "seq": 2,
+      "ts": "2026-12-14T16:24:26Z"
+    },
+    {
+      "entry_hash": "0b6747634a49cd9def1826e023ac27341876c8c0cc229f892c9fb032a21cea3d",
+      "filename": "the-coefficient-of-x-in-the-recovered-dx__2b3c09f3f30b4476b71e76e549e13f0f.json",
+      "prev_entry_hash": "09185f81e6a5edc356bd1d5a8035b7a25ea5b05e3231ab14beea935a2571a066",
+      "record_hash": "26cf45213759eae176c4c2fa847d8f285986b64ebfc91f0d9a72dce4dbc365da",
+      "seq": 3,
+      "ts": "2026-12-14T16:28:52Z"
+    },
+    {
+      "entry_hash": "0a55985c1cfd4beb8f3e6327879164d35a19a8bd4921853d769719a786e42375",
+      "filename": "the-coefficient-of-x-in-the-recovered-dx__0519378df116484bb6e17c3f0631f123.json",
+      "prev_entry_hash": "0b6747634a49cd9def1826e023ac27341876c8c0cc229f892c9fb032a21cea3d",
+      "record_hash": "e08d03d90a0072208627c2bef2cd5e4eabb1fc1e2f28e46b3a99fe9f7cea83c9",
+      "seq": 4,
+      "ts": "2026-12-14T16:36:24Z"
+    },
+    {
+      "entry_hash": "d5929a3b43b6e8f7836249d234d9d3a9f794588658fec226eb6ceea57d99771c",
+      "filename": "the-coefficient-of-x-in-the-recovered-dx__c3e6b3b42aa649a5b2931e6e877ec2ef.json",
+      "prev_entry_hash": "0a55985c1cfd4beb8f3e6327879164d35a19a8bd4921853d769719a786e42375",
+      "record_hash": "537543d8b5c6b8d74ebc63d8cf99fa2eaf096098e4e8d1abf146fa079d0aa091",
+      "seq": 5,
+      "ts": "2026-12-14T16:41:09Z"
+    },
+    {
+      "entry_hash": "8c7d7243ae78a2b6c1ae6e26dc394560b81a754751419f7c41af7e7e5e158068",
+      "filename": "the-coefficient-of-xz-in-the-recovered-d__42e34eb77b03495fa89ff28ecf14ae90.json",
+      "prev_entry_hash": "d5929a3b43b6e8f7836249d234d9d3a9f794588658fec226eb6ceea57d99771c",
+      "record_hash": "c0dce13906df37fbd1a0d9d32154b0bcff36c4b942e18bb81c8aed365a8b473d",
+      "seq": 6,
+      "ts": "2026-12-14T16:52:08Z"
+    },
+    {
+      "entry_hash": "903405c4c1571a43b636c03ca6061235c85849efe671f51df8f217095ab05d18",
+      "filename": "the-coefficient-of-xz-in-the-recovered-d__fbec3abdd25d49788987a26935b1f33b.json",
+      "prev_entry_hash": "8c7d7243ae78a2b6c1ae6e26dc394560b81a754751419f7c41af7e7e5e158068",
+      "record_hash": "cd7002285ffbbadb065a9ce1fec44ff15ec1d93363b94563183ef56365b8aa91",
+      "seq": 7,
+      "ts": "2026-12-14T16:54:26Z"
+    },
+    {
+      "entry_hash": "5a88e0ec250157aef9ea08ce4ec7f397a781468a16e98582eddb2e2d278e497e",
+      "filename": "the-coefficient-of-xz-in-the-recovered-d__8281e4a6f2c14d22b3f413b87753e084.json",
+      "prev_entry_hash": "903405c4c1571a43b636c03ca6061235c85849efe671f51df8f217095ab05d18",
+      "record_hash": "2c692c1699fba4801d9a256711b3a489e357647b6a7626d653bab85d160fd240",
+      "seq": 8,
+      "ts": "2026-12-14T17:09:39Z"
+    }
+  ],
+  "genesis": "2026-12-14T16:21:49Z",
+  "genesis_reason": null,
+  "head": "5a88e0ec250157aef9ea08ce4ec7f397a781468a16e98582eddb2e2d278e497e"
+}

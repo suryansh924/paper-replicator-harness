@@ -24,7 +24,7 @@ Targets never attempted, summed over runs: 2. The spec writer returned no usable
 | Backbone | Runs (k) | Mean matched | pass^k | Execution rate | Median gap | Tokens in / out | List price per run | Wall time |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gemini/gemini-3.5-flash-lite | 5 | 5.4 of 6 | 5 of 6 | 71% | 5.7e-05 | 80,736 / 15,778 | $0.064 | 3.6 min |
-| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | 0 (+1 unfinished) | - | - | - | - | - | - | - |
+| openrouter/nvidia/nemotron-3-ultra-550b-a55b:free | 1 (+1 unfinished) | 0.0 of 6 | 0 of 6 | 60% | 1.1e-01 | 240,758 / 117,911 | $0.000 | 104.9 min |
 
 ### gemini/gemini-3.5-flash-lite: per target
 
@@ -36,5 +36,18 @@ Targets never attempted, summed over runs: 2. The spec writer returned no usable
 | the-coefficient-of-z-in-the-recovered-dz | 5 of 5 |
 | logistic-map-mu-x-coefficient | 5 of 5 |
 | logistic-map-mu-x2-coefficient | 2 of 5 |
+
+### openrouter/nvidia/nemotron-3-ultra-550b-a55b:free: per target
+
+| Target | Matched in |
+| --- | --- |
+| the-coefficient-of-y-in-the-recovered-dx | 0 of 1 |
+| the-coefficient-of-x-in-the-recovered-dx | 0 of 1 |
+| the-coefficient-of-xz-in-the-recovered-d | 0 of 1 |
+| the-coefficient-of-z-in-the-recovered-dz | 0 of 1 |
+| logistic-map-mu-x-coefficient | 0 of 1 |
+| logistic-map-mu-x2-coefficient | 0 of 1 |
+
+`CANNOT_REPRODUCE` exits: 2.
 
 Both backbones were used on free tiers, so nothing was billed; the price column is what the tokens would cost at list price. Unfinished runs are left out of the figures.

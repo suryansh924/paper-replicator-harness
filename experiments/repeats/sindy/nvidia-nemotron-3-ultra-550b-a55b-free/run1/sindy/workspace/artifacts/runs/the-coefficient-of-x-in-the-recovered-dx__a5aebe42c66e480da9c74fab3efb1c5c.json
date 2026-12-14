@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -8.600765125027682,
+    "discrepancy": 0.9473266463088201,
+    "passed": false,
+    "relative_gap": 0.09921633233068698
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-x-in-the-recovered-dx-attempt2-txhx519g",
+  "elapsed_seconds": 3.346,
+  "end": "2026-12-14T14:50:43Z",
+  "generation": {
+    "code_commit": "51477e50adb1e56875475d35a966086f2af71d16",
+    "completion_tokens": 6744,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3579,
+    "prompts_dirty": false,
+    "provider": "openrouter"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "6f8aea26d54f7360f9fb82a73a71bdea9b58015b64f5a6c0d8b3b24970f90419"
+  },
+  "returncode": 0,
+  "run_id": "a5aebe42c66e480da9c74fab3efb1c5c",
+  "start": "2026-12-14T14:50:40Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+  "timed_out": false
+}

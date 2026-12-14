@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -1.163322074103617,
+    "discrepancy": 0.163322074103617,
+    "passed": false,
+    "relative_gap": 0.163322074103617
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-xz-in-the-recovered-d-attempt2-99wt82c2",
+  "elapsed_seconds": 1.457,
+  "end": "2026-12-14T15:28:42Z",
+  "generation": {
+    "code_commit": "3bd72875f9bd97fc03b10f4a157d8a8529dbb8a4",
+    "completion_tokens": 8997,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3880,
+    "prompts_dirty": false,
+    "provider": "openrouter"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "e715573f4daf883c6ae37cd07142648f55a11d460d7264769e2dd099ea19916e"
+  },
+  "returncode": 0,
+  "run_id": "82b60f3286c6496b9c4f6b9314faed46",
+  "start": "2026-12-14T15:28:41Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+  "timed_out": false
+}

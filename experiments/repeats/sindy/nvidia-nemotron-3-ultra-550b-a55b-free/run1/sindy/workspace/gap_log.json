@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Linearly spaced values in [3.5, 4.0] covering the period-doubling cascade to chaos, as this range produces the bifurcation diagram shown in Fig. 3.",
+      "how_tested": "Vary the \u03bc range (e.g., [3.0, 4.0], [3.5, 3.9]) and check sensitivity of recovered \u03bc\u00b7x coefficient. Plot bifurcation diagram from identified model vs. Fig. 3.",
+      "id": "4897e33f480c",
+      "question": "What are the 10 specific \u03bc values used for sampling the logistic map?",
+      "supporting_evidence": "Paper Fig. 3 shows bifurcation diagram with \u03bc spanning approximately 3.5 to 4.0. Standard logistic map bifurcation analysis uses this range. The paper says \"cascade of bifurcations as \u03bc is increased\" which occurs in this interval.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "\u03c3_noise = 0.01 (1% of state scale), as a small but non-trivial noise level consistent with \"stochastically forced trajectory\" and the paper's claim of robustness to noise.",
+      "how_tested": "Sweep \u03c3_noise \u2208 [0.001, 0.1] and measure coefficient error. The paper claims parameters identified to within 0.1% for this example; find noise level where error exceeds 0.1%.",
+      "id": "e0a871c138e9",
+      "question": "What is the noise magnitude \u03c3_noise for the stochastic forcing \u03b7_k?",
+      "supporting_evidence": "Paper states \"robustness ... to measurement noise\" and \"parameters are identified to within .1% of true values\" for logistic map (SI Appendix C). No explicit noise magnitude given in main text.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "N_transient = 1000, M = 500 per \u03bc, giving 5000 total samples. This ensures m \u226b p (5000 \u226b 10) as paper requires.",
+      "how_tested": "Vary M \u2208 [100, 2000] and check coefficient stability. Verify m/p > 100 as rule of thumb for sparse regression.",
+      "id": "1ad94b5838d5",
+      "question": "How many samples per \u03bc value (M) and transient discard (N_transient)?",
+      "supporting_evidence": "Paper: \"m \u226b p because there are more data samples than functions\". No specific counts given. Typical SINDy examples use hundreds to thousands of samples.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "Polynomials in (x, \u03bc) up to total degree 3: [1, x, \u03bc, x^2, x\u03bc, \u03bc^2, x^3, x^2\u03bc, x\u03bc^2, \u03bc^3]. This includes the true terms \u03bc\u00b7x (degree 2) and \u03bc\u00b7x^2 (degree 3).",
+      "how_tested": "Test degree 2, 3, 4 libraries. Check if \u03bc\u00b7x coefficient converges and if spurious terms appear. Verify true dynamics are in library span.",
+      "id": "a3b0eb72dd9a",
+      "question": "What is the exact library of candidate functions (max polynomial order, included terms)?",
+      "supporting_evidence": "Paper Eq. 2 shows polynomial basis up to fifth order for Lorenz. For logistic map, true dynamics are quadratic in x, linear in \u03bc. Degree 3 is minimal to capture \u03bc\u00b7x^2. Paper says \"restricted basis, such as the polynomial basis in Eq. 2\".",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "Sequential thresholded least-squares (STLSQ) with threshold=0.05, max_iter=20. This is the method from \"Code 1 in SI Appendix\" referenced by the paper as the scalable alternative to LASSO.",
+      "how_tested": "Compare STLSQ (threshold \u2208 [0.01, 0.1]) vs LASSO (\u03bb \u2208 [0.001, 0.1]). Check which recovers correct support (\u03bc\u00b7x and \u03bc\u00b7x^2 non-zero, others zero) and coefficient accuracy.",
+      "id": "f2140d0df12b",
+      "question": "Which sparse regression algorithm and hyperparameters (LASSO \u03bb or STLSQ threshold)?",
+      "supporting_evidence": "Paper: \"An alternative based on sequential thresholded least-squares is presented in Code 1 in the SI Appendix.\" Since SI Appendix Code 1 is not in main text, STLSQ with standard threshold is the defensible default used in subsequent SINDy literature (e.g., PySINDy).",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "Yes, columns normalized to unit L2 norm, with coefficients rescaled after. Paper explicitly says \"it may be helpful to normalize the columns of \u0398(X), especially when entries of X are small\".",
+      "how_tested": "Run with and without normalization. Check coefficient magnitude stability and support recovery. Normalization should not change support but improves conditioning.",
+      "id": "6d5b7a673b8d",
+      "question": "Are library columns normalized before regression?",
+      "supporting_evidence": "Direct quote from paper Section 2: \"In practice, it may be helpful to normalize the columns of \u0398(X), especially when entries of X are small, as discussed in the SI Appendix.\"",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "Seed = 42 for both noise \u03b7_k and initial x_0 (fixed x_0=0.1). Ensures reproducibility.",
+      "how_tested": "Run with 10 different seeds. Compute mean and std of recovered \u03bc\u00b7x coefficient. Std should be << 0.001 (0.1% tolerance).",
+      "id": "f8fd0c2fedba",
+      "question": "What random seed for noise generation and initial condition?",
+      "supporting_evidence": "Paper does not specify seed. Standard practice to fix seed for reproducibility. Tolerance (0.1%) is tight enough that seed sensitivity would be problematic if large.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T15:53:32Z"
+    },
+    {
+      "assumption_made": "10 values linearly spaced in [3.5, 4.0].",
+      "how_tested": "Vary the range (e.g., [3.0, 4.0], [3.5, 3.9]) and spacing (log-spaced) and verify the recovered \u03bc x^2 coefficient remains within 0.1% of -1.0. Also compare the bifurcation diagram generated from the identified model to the true one.",
+      "id": "47b6571eef7d",
+      "question": "What are the 10 discrete parameter values \u03bc used for sampling the logistic map trajectories?",
+      "supporting_evidence": "The paper states \"sampled at 10 discrete parameter values, shown in red\" in Fig. 3 (logistic map bifurcation diagram). The logistic map's period-doubling cascade occurs roughly in \u03bc \u2208 [3, 4], with chaos above ~3.57. A range of [3.5, 4.0] captures the chaotic regime and bifurcations. Linear spacing is the simplest default.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "1000 samples per \u03bc after discarding 100 transient iterations.",
+      "how_tested": "Run with N \u2208 {500, 1000, 2000} and transient \u2208 {50, 100, 200}; check sensitivity of the target coefficient. Plot the coefficient vs. N to confirm convergence.",
+      "id": "8e426152ac03",
+      "question": "How many time steps per parameter value, and how many transient steps are discarded?",
+      "supporting_evidence": "The paper does not specify sample count. For sparse regression, m \u226b p is needed (here p=10 library terms). M\u00b7N = 10,000 gives m/p = 1000, which is ample. 100 transients is standard for the logistic map to reach the attractor.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "\u03b7_k ~ N(0, 0.01^2) i.i.d. Gaussian.",
+      "how_tested": "Test \u03c3_\u03b7 \u2208 {0.001, 0.01, 0.05, 0.1} and verify the coefficient stays within 0.1% of -1.0 for the reported noise levels. The paper claims robustness to \"surprisingly large noise values\" for Lorenz; check if similar holds here.",
+      "id": "9c240022449f",
+      "question": "What is the distribution and magnitude of the stochastic forcing \u03b7_k?",
+      "supporting_evidence": "The paper says \"stochastic forcing\" and \"noisy measurements\" but gives no magnitude for the logistic map. \u03c3_\u03b7 = 0.01 is small relative to the state range x \u2208 [0,1], consistent with \"noisy measurements\" in Fig. 3 where trajectories appear clean.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "x_0 = 0.5 for all trajectories.",
+      "how_tested": "Test x_0 \u2208 {0.1, 0.3, 0.5, 0.7, 0.9} and verify the identified coefficient is invariant (after transients).",
+      "id": "e3b9bf2aa442",
+      "question": "What initial condition x_0 is used for each trajectory?",
+      "supporting_evidence": "The paper does not specify initial conditions. For the logistic map, almost all initial conditions in (0,1) converge to the same attractor (except unstable fixed points). 0.5 is the symmetric midpoint and a common default.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "Polynomials in x and \u03bc up to total degree 3 (10 terms: 1, x, \u03bc, x^2, x\u03bc, \u03bc^2, x^3, x^2\u03bc, x\u03bc^2, \u03bc^3).",
+      "how_tested": "Expand to degree 4 or 5 and verify the \u03bc x^2 coefficient is unchanged and extra terms are correctly zeroed out. Also test with only polynomials in x (no \u03bc) to confirm parameterization fails.",
+      "id": "c88d36613824",
+      "question": "What library of candidate functions \u0398(x, \u03bc) is used for the logistic map?",
+      "supporting_evidence": "The true dynamics contain \u03bc x and \u03bc x^2 (total degree 2 in x, degree 1 in \u03bc). The paper uses polynomial bases for other examples (Lorenz up to 5th order). Degree 3 includes the true terms and allows spurious higher-order terms to be sparsified away.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "Yes, each column normalized to unit \u21132 norm.",
+      "how_tested": "Run with and without normalization; compare the recovered coefficient and the sparsity pattern. The paper says normalization \"may be helpful, especially when entries of X are small\".",
+      "id": "51a115e6f15a",
+      "question": "Are the columns of \u0398 normalized before sparse regression?",
+      "supporting_evidence": "The paper explicitly states: \"In practice, it may be helpful to normalize the columns of \u0398(X), especially when entries of X are small, as discussed in the SI Appendix.\" Here x \u2208 [0,1], \u03bc \u2208 [3.5,4], so columns have different scales (e.g., \u03bc^3 ~ 64 vs x^3 ~ 1). Normalization is standard practice.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "Sequential thresholded least-squares with threshold \u03bb = 0.1 and max 20 iterations.",
+      "how_tested": "Sweep \u03bb \u2208 {0.01, 0.05, 0.1, 0.2, 0.5} and check which values recover the correct sparse support (non-zero only at \u03bc x and \u03bc x^2) and coefficient within 0.1%. Also verify convergence before 20 iterations.",
+      "id": "15dc6038de1d",
+      "question": "What sparse regression algorithm and hyperparameters are used? The paper references \"sequential thresholded least-squares\" from Code 1 in SI Appendix but does not give the threshold \u03bb or iteration limit.",
+      "supporting_evidence": "The paper says: \"An alternative based on sequential thresholded least-squares is presented in Code 1 in the SI Appendix.\" Without the SI Appendix, the threshold is unknown. \u03bb = 0.1 is a common default for normalized libraries (coefficients of order 1). The 0.1% accuracy target suggests a well-tuned threshold.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "Seed = 42 for reproducibility.",
+      "how_tested": "Run with multiple seeds (e.g., 0..9) and compute the standard deviation of the recovered coefficient across seeds. It should be \u226a 0.1% of 1.0.",
+      "id": "04440388b61f",
+      "question": "What random seed is used for the stochastic forcing \u03b7_k?",
+      "supporting_evidence": "The paper does not specify a seed. Fixing a seed ensures the spec is deterministic and the code generator produces a reproducible candidate_result. The tolerance (0.1%) should accommodate seed-to-seed variation.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    },
+    {
+      "assumption_made": "The library includes an explicit \u03bc x^2 term (denoted x^2\u03bc) at a known index (7 in 0-based ordering: 1, x, \u03bc, x^2, x\u03bc, \u03bc^2, x^3, x^2\u03bc, x\u03bc^2, \u03bc^3).",
+      "how_tested": "Print the library column names and the full \u039e_orig vector to confirm the non-zero entries are at the expected indices (\u03bc x and \u03bc x^2) with values \u2248 1.0 and -1.0 respectively.",
+      "id": "d8ff55a16629",
+      "question": "Which library term corresponds to the \"coefficient of the \u03bc x^2 term\"? The paper does not specify the column ordering of \u0398.",
+      "supporting_evidence": "The true equation is x_{k+1} = \u03bc x - \u03bc x^2 + \u03b7. The SINDy library must contain \u03bc x^2 as a candidate for the coefficient to be identifiable. The paper states \"the correct parameterized dynamics are identified\", implying the true terms are in the library.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T16:11:01Z"
+    }
+  ]
+}

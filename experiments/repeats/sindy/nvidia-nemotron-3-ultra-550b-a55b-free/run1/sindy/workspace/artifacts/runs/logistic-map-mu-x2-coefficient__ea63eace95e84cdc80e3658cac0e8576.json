@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x2-coefficient-attempt1-y6mm61_7",
+  "elapsed_seconds": 0.345,
+  "end": "2026-12-14T16:11:44Z",
+  "generation": {
+    "code_commit": "3bd72875f9bd97fc03b10f4a157d8a8529dbb8a4",
+    "completion_tokens": 1017,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2732,
+    "prompts_dirty": false,
+    "provider": "openrouter"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "ea63eace95e84cdc80e3658cac0e8576",
+  "start": "2026-12-14T16:11:43Z",
+  "stderr": "/work/run.py:25: RuntimeWarning: overflow encountered in scalar multiply\n  x_next = mu * x * (1 - x) + eta\n/work/run.py:44: RuntimeWarning: overflow encountered in square\n  x**2,                     # x^2\n/work/run.py:47: RuntimeWarning: overflow encountered in power\n  x**3,                     # x^3\n/work/run.py:48: RuntimeWarning: overflow encountered in square\n  x**2 * mu,                # x^2*mu\n/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2820: RuntimeWarning: overflow encountered in multiply\n  s = (x.conj() * x).real\n/work/run.py:55: RuntimeWarning: invalid value encountered in divide\n  Theta = Theta_raw / col_norms\nTraceback (most recent call last):\n  File \"/work/run.py\", line 62, in <module>\n    Xi = np.linalg.lstsq(Theta, X_next, rcond=None)[0]\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 2556, in lstsq\n    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 156, in _raise_linalgerror_lstsq\n    raise LinAlgError(\"SVD did not converge in Linear Least Squares\")\nnumpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "logistic-map-mu-x2-coefficient",
+  "timed_out": false
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 1.081963467341878,
+    "discrepancy": 0.0819634673418781,
+    "passed": false,
+    "relative_gap": 0.0819634673418781
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x-coefficient-attempt2-_wdo66be",
+  "elapsed_seconds": 0.474,
+  "end": "2026-12-14T15:55:29Z",
+  "generation": {
+    "code_commit": "3bd72875f9bd97fc03b10f4a157d8a8529dbb8a4",
+    "completion_tokens": 1557,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 4001,
+    "prompts_dirty": false,
+    "provider": "openrouter"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "868c208b74b571d766d5b168d3a669b09e12cafd8b1404aad89f614fe3a4ff2f"
+  },
+  "returncode": 0,
+  "run_id": "05686d658ad84cbf81fd5c4bc41d8706",
+  "start": "2026-12-14T15:55:29Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "logistic-map-mu-x-coefficient",
+  "timed_out": false
+}

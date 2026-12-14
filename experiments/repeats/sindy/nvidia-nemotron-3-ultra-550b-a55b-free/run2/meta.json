@@ -1,0 +1,12 @@
+{
+ "paper": "sindy",
+ "provider": "openrouter",
+ "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+ "seconds": 4010,
+ "finished": false,
+ "usage": {
+  "calls": 20,
+  "prompt_tokens": 176665,
+  "completion_tokens": 91554
+ }
+}

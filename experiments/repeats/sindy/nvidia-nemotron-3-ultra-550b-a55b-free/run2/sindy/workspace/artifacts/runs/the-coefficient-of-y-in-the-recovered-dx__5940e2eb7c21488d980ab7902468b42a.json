@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 10.895553957697084,
+    "discrepancy": 0.7824873319654433,
+    "passed": false,
+    "relative_gap": 0.07737389269981532
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-y-in-the-recovered-dx-attempt3-mnsu8zcy",
+  "elapsed_seconds": 0.931,
+  "end": "2026-12-14T16:24:26Z",
+  "generation": {
+    "code_commit": "3bd72875f9bd97fc03b10f4a157d8a8529dbb8a4",
+    "completion_tokens": 3325,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3542,
+    "prompts_dirty": false,
+    "provider": "openrouter"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "322b790e00a5f8ac4641a336ed369bc81c34fa7ad86525aab05ec407ecb56989"
+  },
+  "returncode": 0,
+  "run_id": "5940e2eb7c21488d980ab7902468b42a",
+  "start": "2026-12-14T16:24:25Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+  "timed_out": false
+}

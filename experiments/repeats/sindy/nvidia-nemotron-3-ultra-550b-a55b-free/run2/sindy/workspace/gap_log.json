@@ -1,0 +1,148 @@
+{
+  "entries": [
+    {
+      "assumption_made": "\u03bb = 0.1",
+      "how_tested": "Vary \u03bb over [0.01, 0.05, 0.1, 0.2, 0.5] and check stability of the recovered y-coefficient; also verify that the correct sparse support (only x and y terms non-zero for dx/dt) is selected.",
+      "id": "0b50f743fa16",
+      "question": "What threshold value \u03bb should be used for the sequential thresholded least-squares (STLSQ) sparse regression?",
+      "supporting_evidence": "The paper references \"Code 1 in the SI Appendix\" for STLSQ but does not give \u03bb. In the SINDy literature (e.g., PySINDy defaults, follow-up papers), \u03bb = 0.1 is a common default for polynomial libraries with normalized columns. The 0.03% accuracy claim implies a threshold that selects the true two-term support.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T16:20:17Z"
+    },
+    {
+      "assumption_made": "Yes, normalize each column of \u0398(X) to unit L2 norm, then rescale coefficients after regression.",
+      "how_tested": "Run with and without normalization; compare the recovered y-coefficient and the sparsity pattern. The paper says normalization \"may be helpful, especially when entries of X are small\"; Lorenz states are O(10-20), so the effect may be modest but normalization is standard practice in SINDy codebases.",
+      "id": "fafff652e87e",
+      "question": "Were the columns of \u0398(X) normalized before regression?",
+      "supporting_evidence": "Paper Section 2: \"it may be helpful to normalize the columns of \u0398(X), especially when entries of X are small\". Most SINDy implementations (including the authors' PySINDy) normalize by default.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T16:20:17Z"
+    },
+    {
+      "assumption_made": "Lexicographic ordering by total degree then x-exponent, y-exponent, z-exponent. The 'y' column is index 2 (0-indexed) after [1, x, y, z].",
+      "how_tested": "Print the library column names with indices; verify that the recovered non-zero coefficients for dx/dt are at indices for x and y (and not, e.g., x*y).",
+      "id": "9aad0a05a274",
+      "question": "What is the exact monomial ordering in the polynomial library up to 5th order, and which column index corresponds to 'y'?",
+      "supporting_evidence": "The paper writes \u0398(X) = [1 | X | X^P2 | X^P3 | ...] with X = [x, y, z], implying the linear terms appear in order x, y, z. Lexicographic ordering is the standard convention in polynomial chaos and SINDy literature.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T16:20:17Z"
+    },
+    {
+      "assumption_made": "STLSQ (sequential thresholded least squares) as per \"Code 1 in the SI Appendix\".",
+      "how_tested": "Implement both; check which yields the reported 0.03% coefficient accuracy on clean/noisy Lorenz data. STLSQ is explicitly referenced in the paper as the alternative to LASSO with code provided.",
+      "id": "fdc91216748b",
+      "question": "Which sparse regression algorithm was used for the Lorenz example: LASSO or STLSQ?",
+      "supporting_evidence": "Paper: \"An alternative based on sequential thresholded least-squares is presented in Code 1 in the SI Appendix.\" The main text describes LASSO but the SI code (which the authors point to) implements STLSQ.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T16:20:17Z"
+    },
+    {
+      "assumption_made": "Maximum 20 iterations; stop early if the support (set of non-zero coefficients) does not change between iterations.",
+      "how_tested": "Monitor support changes per iteration; confirm convergence well before 20 iterations. Test with max_iter=50 to ensure no further changes.",
+      "id": "dcabce5ad50a",
+      "question": "What are the STLSQ convergence criteria (max iterations, tolerance)?",
+      "supporting_evidence": "The paper does not specify convergence details. STLSQ typically converges in a few iterations for small problems; 20 is a safe upper bound used in reference implementations.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T16:20:17Z"
+    },
+    {
+      "assumption_made": "\u03bb = 0.1",
+      "how_tested": "Vary \u03bb in [0.05, 0.2] and verify that the recovered coefficient of x remains stable (changes < 0.1%) and that the sparsity pattern (which terms are non-zero) matches the known Lorenz equations (x, y terms active in dx/dt).",
+      "id": "56f26d99563a",
+      "question": "What threshold value \u03bb should be used in the sequential thresholded least-squares (STLSQ) algorithm for the Lorenz example?",
+      "supporting_evidence": "The paper references 'Code 1 in the SI Appendix' for STLSQ but does not provide the threshold value. In the SINDy reference implementation (faculty.washington.edu/sbrunton/sparsedynamics.zip) and subsequent literature, a threshold of 0.1\u20130.5 on normalized libraries is typical. The 0.03% accuracy claim suggests the threshold is low enough to retain the true terms.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "assumption_made": "max_iter = 20",
+      "how_tested": "Monitor the active set size and coefficient values across iterations; confirm convergence (no change in active set) well before 20 iterations. If not converged, increase max_iter and verify stability.",
+      "id": "bba6a68582e3",
+      "question": "What is the maximum number of iterations for the STLSQ loop?",
+      "supporting_evidence": "The paper does not specify max_iter. For a 56-column library, STLSQ typically converges in <10 iterations. Setting 20 provides a safe margin.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "assumption_made": "\u2113\u2082 norm (Euclidean norm of each column)",
+      "how_tested": "Compare results using \u2113\u2081 and \u2113\u221e normalization; verify that \u2113\u2082 yields the reported 0.03% accuracy on the coefficient of x when tested against a clean Lorenz simulation.",
+      "id": "2eb0e584bf8a",
+      "question": "Which norm is used for column normalization of \u0398(X)?",
+      "supporting_evidence": "The paper states 'we may normalize the columns of \u0398(X), especially when entries of X are small, as discussed in the SI Appendix' but does not specify the norm. \u2113\u2082 normalization is standard in linear regression to put all features on equal scale.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "assumption_made": "All monomials in (x, y, z) with total degree \u2264 5, including a constant term (degree 0). Total 56 terms.",
+      "how_tested": "Verify that the library contains the true Lorenz terms for dx/dt: x (degree 1) and y (degree 1). Confirm no higher-degree terms are spuriously selected when threshold is appropriate.",
+      "id": "124b6303b582",
+      "question": "Exactly which polynomial monomials are included in 'up to fifth order'?",
+      "supporting_evidence": "The paper says 'the right-hand-side dynamics are identified in the space of polynomials \u0398(X) in (x, y, z) up to fifth order' and shows a schematic with 'x(t), y(t), z(t), x(t)\u00b2, x(t)y(t), \u2026 z(t)\u2075'. The full polynomial basis up to degree 5 is the standard interpretation.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "assumption_made": "No additional filtering; use the supplied dx column directly as the target vector.",
+      "how_tested": "Apply total variation denoising to dx with a range of regularization parameters and compare the recovered x coefficient; if results are insensitive, the assumption holds.",
+      "id": "94e35115f6ba",
+      "question": "Should the pre-computed derivatives in data.csv (dx, dy, dz) be further filtered (e.g., total variation regularization) before regression?",
+      "supporting_evidence": "The paper mentions total variation regularization 'when only state data X are available' (SI Appendix, Fig. S7). The harness explicitly supplies derivatives, so the TV step is not required.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "assumption_made": "Lexicographic by total degree then variable order (x, y, z): constant, x, y, z, x\u00b2, xy, xz, y\u00b2, yz, z\u00b2, \u2026 The 'x' term is column index 1 (0-based).",
+      "how_tested": "Print the first 10 column names/monomials during library construction to verify ordering. Confirm that the recovered coefficient for the 'y' term (index 2) is approximately +10 (\u03c3), providing a cross-check.",
+      "id": "d0d2f3b0237b",
+      "question": "What is the column ordering in \u0398(X) to locate the 'x' term?",
+      "supporting_evidence": "The paper does not specify column ordering. Lexicographic ordering is the conventional default in polynomial regression libraries (e.g., sklearn's PolynomialFeatures). The schematic in Fig. 1 lists 'x(t), y(t), z(t), x(t)\u00b2, x(t)y(t), \u2026' suggesting x before y before z.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "assumption_made": "\u03bb = 0.05 (a commonly used default in SINDy implementations).",
+      "how_tested": "Sweep \u03bb over [0.01, 0.02, 0.05, 0.1, 0.2] and observe the stability of the recovered xz coefficient; the correct term should appear consistently across a range of \u03bb values. Also compare the sparsity pattern (number of non-zero terms) to the known 3-term structure of each Lorenz equation.",
+      "id": "898dc9d709a2",
+      "question": "What is the exact threshold value \u03bb used in the sequential thresholded least-squares (STLSQ) algorithm for the Lorenz example?",
+      "supporting_evidence": "The paper references \"Code 1 in the SI Appendix\" for STLSQ but does not provide the threshold. In the SINDy literature (e.g., Brunton et al. 2016 SI, and subsequent PySINDy defaults), thresholds between 0.01 and 0.1 are typical. The 0.03% accuracy claim implies a threshold that correctly selects the true terms without over-shrinking coefficients.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T16:50:45Z"
+    },
+    {
+      "assumption_made": "Yes, normalize each column to unit \u2113\u2082 norm before STLSQ, then rescale coefficients back.",
+      "how_tested": "Run with and without normalization; check if the xz coefficient changes significantly. The paper states normalization \"may be helpful, especially when entries of X are small\" (p. 2), and the Lorenz attractor coordinates are O(10\u201330), so polynomial columns up to degree 5 span many orders of magnitude, making normalization important for thresholding to work uniformly.",
+      "id": "86dc899a8144",
+      "question": "Were the columns of \u0398(X) normalized before sparse regression for the Lorenz example?",
+      "supporting_evidence": "The paper explicitly mentions column normalization as a recommended step (p. 2). Without it, the threshold \u03bb would affect high-degree terms differently than low-degree terms, likely preventing correct identification of the xz term (degree 2) alongside linear terms.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T16:50:45Z"
+    },
+    {
+      "assumption_made": "Yes, include a constant column of ones as the first column of \u0398.",
+      "how_tested": "Verify that the recovered equations for dx/dt and dz/dt do not require a constant term (their true equations have none), so the constant coefficient should be driven to zero by STLSQ. If the constant term is omitted, the linear terms may absorb a bias; compare coefficient accuracy with/without constant column.",
+      "id": "49d62c4b324b",
+      "question": "Does the library \u0398(X) include a constant (degree-0) term?",
+      "supporting_evidence": "The library definition on p. 2 shows \u0398(X) = [1 | X | X^P2 | X^P3 | ...], explicitly starting with a column of 1s. This is standard for SINDy to allow for constant forcing terms.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T16:50:45Z"
+    },
+    {
+      "assumption_made": "No additional filtering; use the derivatives directly as provided in data.csv.",
+      "how_tested": "Apply total variation denoising (e.g., using the method of Chartrand 2011) to dy before STLSQ and compare the xz coefficient. The paper uses TV regularization when derivatives are not available (SI Appendix Fig. S7), but here derivatives are supplied (albeit noisy). If the harness already provides derivatives computed with a specific method, further filtering may distort them.",
+      "id": "bfb222202b65",
+      "question": "Should the provided noisy derivatives (dx, dy, dz) be further filtered (e.g., total variation denoising) before regression?",
+      "supporting_evidence": "The paper states: \"In many of the examples below, only the data X are available, and \u1e8a are obtained by differentiation. To counteract differentiation error, we use the total variation regularization...\" (p. 2). For the Lorenz example in the main text (Fig. 1), they appear to use clean derivatives from the simulation (since they report 0.03% accuracy). The harness provides noisy derivatives; the paper does not specify whether they were pre-filtered.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T16:50:45Z"
+    },
+    {
+      "assumption_made": "Lexicographic by total degree (0 to 5), then by x exponent (descending), then y exponent (descending), then z exponent. The xz term (x\u00b9z\u00b9) is at 0-indexed column 6 (after 1, x, y, z, x\u00b2, xy).",
+      "how_tested": "Print the library column names and indices; verify that the STLSQ coefficient at the xz index matches the expected term. Also check that the recovered dx/dt equation has non-zero coefficients at x and y indices (for \u03c3(y\u2212x)) and dz/dt at xy and z indices.",
+      "id": "6f97045252df",
+      "question": "What is the exact monomial ordering in \u0398(X) for polynomials up to 5th order?",
+      "supporting_evidence": "The paper does not specify the column ordering. The described library on p. 2\u20133 lists terms as \"1, X, X^P2, X^P3, ...\" with X^P2 shown as [x\u2081\u00b2, x\u2081x\u2082, ..., x\u2082\u00b2, ...], suggesting degree-wise grouping. Lexicographic within degree is a standard convention (e.g., in PySINDy).",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T16:50:45Z"
+    }
+  ]
+}

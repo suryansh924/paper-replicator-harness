@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x-coefficient-attempt1-jqoqz0b8",
+  "elapsed_seconds": 0.461,
+  "end": "2026-12-14T15:54:49Z",
+  "generation": {
+    "code_commit": "3bd72875f9bd97fc03b10f4a157d8a8529dbb8a4",
+    "completion_tokens": 2168,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2284,
+    "prompts_dirty": false,
+    "provider": "openrouter"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "438da1f89603499faf3f63e872a97cda",
+  "start": "2026-12-14T15:54:48Z",
+  "stderr": "/work/run.py:23: RuntimeWarning: overflow encountered in scalar multiply\n  x = mu * x * (1 - x) + rng.normal(0, sigma_noise)\n/work/run.py:61: RuntimeWarning: invalid value encountered in divide\n  Theta_norm = Theta / col_norms  # broadcasting\nTraceback (most recent call last):\n  File \"/work/run.py\", line 66, in <module>\n    xi = np.linalg.lstsq(Theta_norm, X_next, rcond=None)[0].flatten()  # shape (10,)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 2556, in lstsq\n    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 156, in _raise_linalgerror_lstsq\n    raise LinAlgError(\"SVD did not converge in Linear Least Squares\")\nnumpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "logistic-map-mu-x-coefficient",
+  "timed_out": false
+}

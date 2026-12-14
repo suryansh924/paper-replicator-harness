@@ -1,0 +1,121 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:20:17Z"
+    },
+    {
+      "detail": {
+        "head": "4330b37a68c0a02a83be29977670f8ee07902726dbbd762a5e181c58b63ab6e9",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:21:49Z"
+    },
+    {
+      "detail": {
+        "head": "7ad40cb6f7b44baa74afd35d459bb77b0166a4bfc3888c90d6407d9e9a5e2927",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:22:33Z"
+    },
+    {
+      "detail": {
+        "head": "09185f81e6a5edc356bd1d5a8035b7a25ea5b05e3231ab14beea935a2571a066",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:24:26Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:24:26Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:27:47Z"
+    },
+    {
+      "detail": {
+        "head": "0b6747634a49cd9def1826e023ac27341876c8c0cc229f892c9fb032a21cea3d",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:28:52Z"
+    },
+    {
+      "detail": {
+        "head": "0a55985c1cfd4beb8f3e6327879164d35a19a8bd4921853d769719a786e42375",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:36:24Z"
+    },
+    {
+      "detail": {
+        "head": "d5929a3b43b6e8f7836249d234d9d3a9f794588658fec226eb6ceea57d99771c",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:41:09Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:41:09Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:50:45Z"
+    },
+    {
+      "detail": {
+        "head": "8c7d7243ae78a2b6c1ae6e26dc394560b81a754751419f7c41af7e7e5e158068",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:52:08Z"
+    },
+    {
+      "detail": {
+        "head": "903405c4c1571a43b636c03ca6061235c85849efe671f51df8f217095ab05d18",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:54:26Z"
+    },
+    {
+      "detail": {
+        "head": "5a88e0ec250157aef9ea08ce4ec7f397a781468a16e98582eddb2e2d278e497e",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:09:39Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T17:09:39Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}
