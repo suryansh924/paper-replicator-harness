@@ -31,6 +31,10 @@ crash that has to be fixed is recorded below as a deviation, with its commit.
 
 `git diff heldout-freeze -- harness sandbox_image` should stay empty.
 
+The tag was moved once, on 2026-12-14, before the PDF was added and before any
+run on this paper: the model client got a 300 s request timeout after hung
+requests stalled two SINDy repeats.
+
 ## What is written after the freeze, and how
 
 - The PDF, at `papers/pde-find/paper.pdf`.

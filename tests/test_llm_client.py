@@ -178,3 +178,9 @@ def test_each_provider_gets_the_pdf_in_the_shape_it_reads(monkeypatch, tmp_path,
     assert llm.complete_with_pdf(pdf, "read it") == "ok"
     assert sent["messages"][0]["content"][1]["type"] == part
     assert ("plugins" in sent.get("extra_body", {})) == (provider == "openrouter")
+
+
+def test_a_hung_request_times_out_and_only_our_loop_retries(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    client = LLMClient()._client
+    assert client.timeout == llm_client.REQUEST_TIMEOUT and client.max_retries == 0

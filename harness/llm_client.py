@@ -94,6 +94,10 @@ PROVIDERS: dict[str, ProviderConfig] = {
 
 DEFAULT_PROVIDER = "gemini"
 
+# Seconds for one request. The SDK's default is 600 s with two retries of its
+# own, which let one hung request stall a run for half an hour under ours.
+REQUEST_TIMEOUT = 300.0
+
 
 class RateLimitExhaustedError(Exception):
     """All backoff retries against 429s, 5xx or connection errors were used up. This is an
@@ -136,7 +140,10 @@ class LLMClient:
         self.base_delay = base_delay
         self.max_delay = max_delay
         self.extra_body = cfg.extra_body
-        self._client = OpenAI(api_key=api_key, base_url=cfg.base_url)
+        # Retries are this class's job (_call_with_retry), so the SDK does none.
+        self._client = OpenAI(
+            api_key=api_key, base_url=cfg.base_url, timeout=REQUEST_TIMEOUT, max_retries=0
+        )
         # Running totals for this client, so a run can report what it cost.
         self.usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
