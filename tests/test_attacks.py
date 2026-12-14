@@ -159,18 +159,18 @@ def test_real_workspaces_are_scoped_deny_and_clean():
     from pathlib import Path
 
     root = Path(__file__).resolve().parent.parent / "papers"
-    checked = 0
+    checked = set()
     for paper_dir in sorted(root.iterdir()):
         ws_root = paper_dir / "workspace"
         if not (ws_root / "manifest.json").exists():
             continue
-        checked += 1
+        checked.add(paper_dir.name)
         ws = Workspace(ws_root)
         regime, _ = blacklist_monitor.check_manifest_policy(ws)
         assert blacklist_monitor.hits_disqualify(regime), paper_dir.name
         report = blacklist_monitor.scan_workspace(ws, paper_id=paper_dir.name)
         assert not report.disqualified, report.summary()
-    assert checked == 2
+    assert {"sindy", "pinn-1"} <= checked
 
 
 # ------------------------------------------------------------ the attacks
