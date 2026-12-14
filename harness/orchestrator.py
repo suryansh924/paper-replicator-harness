@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from harness import compare, gates, sandbox
+from harness import compare, gates, provenance, sandbox
 from harness.llm_client import RateLimitExhaustedError
 from harness.sandbox import ResourceLimits
 from harness.workspace import TargetStatus, Workspace, hash_bytes
@@ -201,6 +201,14 @@ class Orchestrator:
             env[var] = "1"
         return env
 
+    def _generation_provenance(self) -> dict:
+        """Model and token use are None for a generator that calls no model."""
+        call = getattr(self.generate, "last_call", None) or {}
+        return {
+            **{k: call.get(k) for k in ("provider", "model", "prompt_tokens", "completion_tokens")},
+            **provenance.code_state(),
+        }
+
     def _row(self, target_id: str) -> dict:
         return next(r for r in self.ws.read_matrix()["targets"] if r["id"] == target_id)
 
@@ -241,6 +249,7 @@ class Orchestrator:
                     limits=self.sandbox_limits,
                     env=self._sandbox_env(),
                 )
+                run_record["generation"] = self._generation_provenance()
                 self.ws.record_run(target_id, run_record)
                 last_run = run_record
                 # Persisted for every attempt, not just matches: the temp

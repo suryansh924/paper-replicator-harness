@@ -236,13 +236,25 @@ def make_generator(ws: Workspace, llm: LLMClient | None = None, timeout_seconds:
     client = llm or LLMClient()
     code_by_attempt: dict[str, dict[int, str]] = {}
 
+    def spent() -> dict:
+        return dict(getattr(client, "usage", None) or {"prompt_tokens": 0, "completion_tokens": 0})
+
     def generate(target_row: dict, attempt: int, last_run: Optional[dict]) -> str:
         target_id = target_row["id"]
         spec_markdown = ws.read_spec(target_id)
         previous_code = code_by_attempt.get(target_id, {}).get(attempt - 1)
+        before = spent()
         code = generate_code(
             target_row, spec_markdown, attempt, last_run, previous_code, client, timeout_seconds
         )
+        after = spent()
+        # Read by the orchestrator into this attempt's run record.
+        generate.last_call = {
+            "provider": getattr(client, "provider", None),
+            "model": getattr(client, "model", None),
+            "prompt_tokens": after["prompt_tokens"] - before["prompt_tokens"],
+            "completion_tokens": after["completion_tokens"] - before["completion_tokens"],
+        }
         code_by_attempt.setdefault(target_id, {})[attempt] = code
         return code
 
