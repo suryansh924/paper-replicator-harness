@@ -36,8 +36,9 @@ PAPERS_ROOT = Path(__file__).resolve().parent.parent / "papers"
 RUN_PROFILES = {
     "sindy": {"sandbox_timeout": 30.0, "cpu_seconds": 30},
     "pinn-1": {"sandbox_timeout": 240.0, "cpu_seconds": 240},
-    # The held-out paper: the generated code has to simulate its own PDE data.
-    # Set before the freeze (docs/heldout.md).
+    # The held-out papers: the generated code has to make its own data. Set
+    # before the freeze (docs/heldout.md).
+    "hnn": {"sandbox_timeout": 240.0, "cpu_seconds": 240},
     "pde-find": {"sandbox_timeout": 240.0, "cpu_seconds": 240},
 }
 DEFAULT_PROFILE = {"sandbox_timeout": 30.0, "cpu_seconds": 30}
