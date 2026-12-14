@@ -1,0 +1,196 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 37.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The HNN train loss for Task 1 (Ideal mass-spring) multiplied by 10^3 equals 37 (supports: Quantitative results across tasks in Table 1 show the HNN train loss for Task 1 (Ideal mass-spring))",
+      "failure_reason": null,
+      "id": "the-hnn-train-loss-for-task-1-ideal-mass",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 37.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The baseline train loss for Task 1 (Ideal mass-spring) multiplied by 10^3 equals 37 (supports: Quantitative results across tasks in Table 1 show the baseline train loss for Task 1 (Ideal mass-spring))",
+      "failure_reason": null,
+      "id": "the-baseline-train-loss-for-task-1-ideal",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 36.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The HNN test loss for Task 1 (Ideal mass-spring) multiplied by 10^3 equals 36 (supports: Quantitative results across tasks in Table 1 show the HNN test loss for Task 1 (Ideal mass-spring))",
+      "failure_reason": null,
+      "id": "the-hnn-test-loss-for-task-1-ideal-mass",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 37.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The baseline test loss for Task 1 (Ideal mass-spring) multiplied by 10^3 equals 37 (supports: Quantitative results across tasks in Table 1 show the baseline test loss for Task 1 (Ideal mass-spring))",
+      "failure_reason": null,
+      "id": "the-baseline-test-loss-for-task-1-ideal",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 0.1,
+        "expected": 0.38,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The HNN energy metric for Task 1 (Ideal mass-spring) multiplied by 10^3 equals 0.38 (supports: Quantitative results across tasks in Table 1 show the HNN energy metric for Task 1 (Ideal mass-spring))",
+      "failure_reason": null,
+      "id": "the-hnn-energy-metric-for-task-1-ideal-m",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 20.0,
+        "expected": 170.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The baseline energy metric for Task 1 (Ideal mass-spring) multiplied by 10^3 equals 170 (supports: Quantitative results across tasks in Table 1 show the baseline energy metric for Task 1 (Ideal mass-spring))",
+      "failure_reason": null,
+      "id": "the-baseline-energy-metric-for-task-1-id",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 33.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The HNN train loss for Task 2 (Ideal pendulum) multiplied by 10^3 equals 33 (supports: Quantitative results across tasks in Table 1 show the HNN train loss for Task 2 (Ideal pendulum))",
+      "failure_reason": null,
+      "id": "the-hnn-train-loss-for-task-2-ideal-pend",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 33.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The baseline train loss for Task 2 (Ideal pendulum) multiplied by 10^3 equals 33 (supports: Quantitative results across tasks in Table 1 show the baseline train loss for Task 2 (Ideal pendulum))",
+      "failure_reason": null,
+      "id": "the-baseline-train-loss-for-task-2-ideal",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 36.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The HNN test loss for Task 2 (Ideal pendulum) multiplied by 10^3 equals 36 (supports: Quantitative results across tasks in Table 1 show the HNN test loss for Task 2 (Ideal pendulum))",
+      "failure_reason": null,
+      "id": "the-hnn-test-loss-for-task-2-ideal-pendu",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 2.0,
+        "expected": 35.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The baseline test loss for Task 2 (Ideal pendulum) multiplied by 10^3 equals 35 (supports: Quantitative results across tasks in Table 1 show the baseline test loss for Task 2 (Ideal pendulum))",
+      "failure_reason": null,
+      "id": "the-baseline-test-loss-for-task-2-ideal",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 5.0,
+        "expected": 25.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The HNN energy metric for Task 2 (Ideal pendulum) multiplied by 10^3 equals 25 (supports: Quantitative results across tasks in Table 1 show the HNN energy metric for Task 2 (Ideal pendulum))",
+      "failure_reason": null,
+      "id": "the-hnn-energy-metric-for-task-2-ideal-p",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    },
+    {
+      "acceptance_rule": {
+        "atol": 10.0,
+        "expected": 42.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "The baseline energy metric for Task 2 (Ideal pendulum) multiplied by 10^3 equals 42 (supports: Quantitative results across tasks in Table 1 show the baseline energy metric for Task 2 (Ideal pendulum))",
+      "failure_reason": null,
+      "id": "the-baseline-energy-metric-for-task-2-id",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table 1, Page 7",
+      "status": "pending"
+    }
+  ]
+}

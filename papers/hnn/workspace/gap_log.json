@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Interpreted \\sigma^2 = 0.1 as the variance, meaning standard deviation is sqrt(0.1), matching the literal text notation.",
+      "how_tested": "Check sensitivity of training loss and final results to setting standard deviation directly to 0.1 versus sqrt(0.1).",
+      "id": "67cfa07a5739",
+      "question": "Does the notation \\sigma^2 = 0.1 mean the variance is 0.1 or the standard deviation is 0.1?",
+      "supporting_evidence": "The paper explicitly writes \\sigma^2 = 0.1 in the text for Task 1.",
+      "target_id": "the-hnn-train-loss-for-task-1-ideal-mass",
+      "ts": "2026-12-14T17:29:51Z"
+    }
+  ]
+}

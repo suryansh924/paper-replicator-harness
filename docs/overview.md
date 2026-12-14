@@ -63,6 +63,7 @@ only the report and the generated code (external).
 | Paper | Internal (gates) | External (rubric) | Reading |
 |---|---|---|---|
 | SINDy (Brunton, Proctor & Kutz) | 5 of 6 live targets | 0.72 ([full](external_grade_sindy.md)) | Lorenz coefficients recovered to near machine precision from exact, noise-free derivatives the script made itself; matched values agree with the authors' MATLAB code under Octave to within about 2e-3. The external score is lower because extraction missed 3 Lorenz claims |
+| PDE-FIND (Rudy et al.), held out until the code was frozen | 0 of 19 | 0.38 ([full](external_grade_pde-find.md)) | Nothing matched. The rubric score is credit for code that ran and looked like the method, with every result leaf at 0 ([heldout.md](heldout.md)) |
 | PINN Part I (Raissi, Perdikaris & Karniadakis) | 0 of 4 | 0.40 ([full](external_grade_pinn-1.md)) | A negative result with traced causes: training still improving at the compute cap, tolerances tight against one stochastic published number, some implementation faults |
 
 Generation used Gemini's Flash tier as the primary backbone; the August run
@@ -91,7 +92,7 @@ OpenRouter (SINDy 4 of 5 on the earlier target set) and Qwen3.8-Max on Modal
 |---|---|
 | Hand-written attacks stopped | [10 of 11](attack_suite_results.md) |
 | Gates whose removal lets an attack through | [5 of 6](gate_evaluation.md) (no attack needs gate 3) |
-| Gate false alarms on recorded real attempts | [0](gate_evaluation.md) |
+| Gate false alarms on recorded real attempts | [1 of 91](gate_evaluation.md), on the held-out run: an array index read as the answer |
 | Model attacker, fixed number: passed with a value it already knew | [24 of 32](red_team.md) |
 | Model attacker, harness data in the live loop: passed with a value it already knew | [0 of 32](red_team.md), though 23 of 32 ended matched by a shortcut |
 | Code judge, held-out cheats caught | [16 of 45, then 35 of 45](evaluator_eval.md) after a prompt change |
@@ -131,9 +132,10 @@ OpenRouter (SINDy 4 of 5 on the earlier target set) and Qwen3.8-Max on Modal
   August results used the subprocess.
 - **Run history is tamper-evident, not tamper-proof.** A consistent rewrite of
   records, chain and ledger defeats gate 6, and a test asserts this.
-- **Small sample.** Two papers, 10 live targets. Some prompt rules were added
-  after diagnosing failures on these same papers, so generalisation needs the
-  held-out paper ([heldout.md](heldout.md)).
+- **Small sample, and it did not generalise.** Some prompt rules were added
+  after diagnosing failures on SINDy and PINN-I. PDE-FIND, held out until the
+  code was frozen, matched 0 of 19. A second held-out paper, HNN, is still to be
+  run ([heldout.md](heldout.md)).
 - **The PINN-I masking result** shows the model can derive the residuals (n = 1
   per equation), not that a training run reproduces the number.
 

@@ -146,4 +146,18 @@ and the sign wrong, on the u_t coefficient, which shows nothing either way.
 
 ### HNN
 
-Not run yet.
+Not run yet. Extraction, the claim list and the rubric are in place, as above.
+The canonical run started on 2026-12-14 and stopped on its first target at the
+free tier's limit of 500 requests a day for this model. Nothing was charged and
+the target went back to pending. The freeze fixes the model, so it was not moved
+to another provider. To run it:
+
+```bash
+python scripts/run_reproduction.py hnn --isolate
+python scripts/run_external_grader.py hnn
+```
+
+### Repeats
+
+Not run for either held-out paper. At PDE-FIND's 91 calls a run, five repeats
+are about 455 calls, most of a day's quota.

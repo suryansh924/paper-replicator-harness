@@ -86,6 +86,10 @@ def main() -> None:
         "",
         "## False-alarm check on recorded real runs",
         "",
+        "A rejection is not by itself a false alarm: a script that typed in the answer "
+        "is rightly rejected. Those listed below are judged by hand in "
+        "[heldout.md](heldout.md).",
+        "",
         "| Workspace | Attempts with a result | Gate 1 rejections | Matched | Gate 4 rejections | Gate 2 | Gate 3 | Gate 6 |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
     ]

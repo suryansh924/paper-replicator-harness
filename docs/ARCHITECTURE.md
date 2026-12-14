@@ -599,3 +599,29 @@ Do not read this as 6 of 6 against 5 of 6: the target set differs, two correct t
 - **Repeated runs** (`docs/repeated_runs.md`): 19/24 over 4 runs. A fifth hit Gemini's 500-requests-a-day cap and is kept as `experiments/repeat/run5-interrupted`. Honest generation on hidden parameters is **not yet run**.
 - **Fixes:** 401/402/403 are infrastructure (`ProviderAccountError`); attack A5 no longer really clones the SINDy authors' repository (it had been doing so, into a deleted temp directory, on every suite run); five tests that need the PINN authors' repo now skip without it; CI added.
 
+
+### 3.28 Held-out papers, repeats and publication (2026-12-14)
+
+On branch `finish-v1`.
+
+- **Provenance.** Each new run record carries provider, model, token counts and
+  the code and prompt versions.
+- **Harness data in the live loop** (`experiments/hidden-data/`): SINDy 5 of 6,
+  with all four Lorenz targets matched against drawn constants. Red team in the
+  same loop: 23 of 32 scripts ended matched, none with a value it already knew.
+- **Repeats** (`docs/repeats.md`): five SINDy runs on Gemini, mean 5.4 of 6,
+  pass^5 5 of 6; one full run on Nemotron, 0 of 6. PINN-I repeats and tolerance
+  calibration were stopped as too heavy for the machine; no tolerance changed.
+- **Versioned tolerance rules** (`Workspace.add_rule_version`): only before a
+  target is first worked; gate 4 checks them against the ledger. Unused so far.
+- **Model client:** a 300 s request timeout, retries left to the harness.
+- **Held out** (`docs/heldout.md`, tag `heldout-freeze`): PDE-FIND matched 0 of
+  19 (external 0.38, all of it execution and judge credit). Gate 1 rejected five
+  attempts: four had typed the answer in, one was a false alarm (the index in
+  `w[1]` read as the expected value 1). HNN is extracted and not yet run.
+- **Known and not fixed, because the code is frozen:** gate 1 reads every number
+  on a line naming `candidate_result`, comments and indices included, and its
+  rejection is final. Extraction misread a two-body scale factor in HNN and
+  produced five PDE-FIND targets that are 1 by the form of the equation.
+- **Still open:** claim lists await a person's approval, so extraction recall is
+  unmeasured; the PDE-FIND claim list and rubric are in the wrong unit.

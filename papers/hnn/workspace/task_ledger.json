@@ -1,0 +1,22 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-1-ideal-mass"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T17:29:51Z"
+    },
+    {
+      "detail": {
+        "reason": "LLM client exhausted its rate-limit backoff (RateLimitExhaustedError); releasing without charging an attempt or recording a failure",
+        "target_id": "the-hnn-train-loss-for-task-1-ideal-mass"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-12-14T17:32:04Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

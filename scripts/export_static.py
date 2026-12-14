@@ -32,6 +32,9 @@ PAGES = [
      "constants drawn per attempt and never shown to the generator."),
     ("pinn-1", "PINN Part I", "papers/pinn-1/workspace",
      "Raissi, Perdikaris & Karniadakis, arXiv 1711.10561. A negative result."),
+    ("pde-find", "PDE-FIND: held out", "papers/pde-find/workspace",
+     "Rudy, Brunton, Proctor & Kutz, arXiv 1609.06401. Run once, after the prompts and gates "
+     "were frozen. A negative result."),
 ]
 
 STYLE = """
