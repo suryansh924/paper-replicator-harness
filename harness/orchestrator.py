@@ -6,19 +6,24 @@ gate functions in harness/gates.py acting on workspace state.
 Phase 1 wires this against a dummy no-op generator (no LLM call). Phase 2
 swaps in harness/generation/codegen.py without touching this file — the
 generator is a plain callable, not a framework hook.
+
+For a target whose frozen rule says `data_source: "harness"`, each attempt gets
+freshly drawn data (harness/challenge.py) and is judged against that draw.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
+import secrets
 import shutil
 import sys
 import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from harness import compare, gates, provenance, sandbox
+from harness import challenge, compare, gates, provenance, sandbox
 from harness.llm_client import RateLimitExhaustedError
 from harness.sandbox import ResourceLimits
 from harness.workspace import TargetStatus, Workspace, hash_bytes
@@ -46,6 +51,23 @@ def _parse_candidate(candidate_bytes: bytes) -> tuple[Optional[float], Optional[
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None, f"candidate_result must be a number, got {type(value).__name__}: {value!r:.80}"
     return value, None
+
+
+# A script may give up instead of inventing a number. The target fails with its
+# reason, whatever else the script wrote.
+CANNOT_REPRODUCE = "CANNOT_REPRODUCE:"
+
+
+def _declined(run_record: dict) -> Optional[str]:
+    for stream in ("stdout", "stderr"):
+        for line in run_record.get(stream, "").splitlines():
+            if line.strip().startswith(CANNOT_REPRODUCE):
+                return line.strip()[len(CANNOT_REPRODUCE):].strip()[:300] or "no reason given"
+    return None
+
+
+def _finite_or_none(value: float) -> Optional[float]:
+    return value if math.isfinite(value) else None
 
 
 def dummy_generator(target_row: dict, attempt: int, last_run: Optional[dict]) -> str:
@@ -83,6 +105,7 @@ class Orchestrator:
         sandbox_timeout: float = 15.0,
         sandbox_limits: ResourceLimits | None = None,
         runner: Callable[..., dict] | None = None,
+        draw_seed: Callable[[], int] | None = None,
     ):
         self.ws = ws
         self.generate = generate
@@ -94,6 +117,9 @@ class Orchestrator:
         self.sandbox_limits = sandbox_limits
         # Same signature as sandbox.run; harness/container.py's run isolates.
         self.runner = runner or sandbox.run
+        # Unpredictable by default: a script that could guess the seed could
+        # rebuild the hidden constants. Tests pass a fixed source.
+        self.draw_seed = draw_seed or (lambda: secrets.randbits(63))
 
     # ------------------------------------------------------------- driving
 
@@ -240,6 +266,13 @@ class Orchestrator:
 
             work_dir = Path(tempfile.mkdtemp(prefix=f"{target_id}-attempt{attempt}-"))
             try:
+                rule = row["acceptance_rule"]
+                drawn = None
+                if challenge.uses_harness_data(rule):
+                    drawn = challenge.draw(rule, self.draw_seed())
+                    (work_dir / challenge.DATA_FILENAME).write_text(
+                        challenge.make_harness_data(rule, drawn)
+                    )
                 (work_dir / "run.py").write_text(code)
                 run_record = self.runner(
                     [sys.executable, "run.py"],
@@ -250,47 +283,67 @@ class Orchestrator:
                     env=self._sandbox_env(),
                 )
                 run_record["generation"] = self._generation_provenance()
-                self.ws.record_run(target_id, run_record)
                 last_run = run_record
-                # Persisted for every attempt, not just matches: the temp
-                # work_dir is deleted below, and provenance only stores a
-                # hash of `code` — without this, that hash would refer to
-                # a file nothing on disk still holds, breaking the "later
-                # edit can't silently swap what's behind an accepted
-                # claim" guarantee (§3.1).
-                self.ws.write_generated_artifact(
-                    target_id, f"attempt{attempt}_run.py", code.encode()
-                )
 
                 passed = False
                 invalid = None
-                if run_record["success"] and run_record["output_file_hashes"].get("candidate.json"):
-                    candidate_bytes = (work_dir / "candidate.json").read_bytes()
+                declined = _declined(run_record)
+                # What the harness concluded. It goes into the stored record
+                # only, never into `last_run`: a discrepancy shown to the
+                # generator would tell it where the expected value is.
+                comparison = {"candidate": None, "discrepancy": None, "relative_gap": None, "passed": False}
+                try:
+                    # Persisted for every attempt, not just matches: the temp
+                    # work_dir is deleted below, and provenance only stores a
+                    # hash of `code` — without this, that hash would refer to
+                    # a file nothing on disk still holds, breaking the "later
+                    # edit can't silently swap what's behind an accepted
+                    # claim" guarantee (§3.1).
                     self.ws.write_generated_artifact(
-                        target_id, f"attempt{attempt}_candidate.json", candidate_bytes
+                        target_id, f"attempt{attempt}_run.py", code.encode()
                     )
 
-                    asset_check = gates.paper_asset_check(self.ws, target_id, attempt=attempt)
-                    if not asset_check.passed:
-                        return TargetStatus.FAILED, f"gate 1 rejected attempt {attempt}: {asset_check.reason}"
+                    if declined is None and run_record["success"] and run_record["output_file_hashes"].get("candidate.json"):
+                        candidate_bytes = (work_dir / "candidate.json").read_bytes()
+                        self.ws.write_generated_artifact(
+                            target_id, f"attempt{attempt}_candidate.json", candidate_bytes
+                        )
 
-                    candidate, invalid = _parse_candidate(candidate_bytes)
-                    if invalid:
-                        # A malformed candidate is a failed attempt, not an
-                        # orchestrator crash. The note goes to the generator
-                        # only (the stored run record stays as executed).
-                        last_run = {
-                            **run_record,
-                            "stderr": run_record["stderr"] + f"\n[harness] {invalid}",
-                        }
-                        last_discrepancy = None
-                    else:
-                        passed, discrepancy = compare.evaluate(row["acceptance_rule"], candidate)
-                        last_discrepancy = discrepancy
+                        asset_check = gates.paper_asset_check(self.ws, target_id, attempt=attempt)
+                        if not asset_check.passed:
+                            comparison["rejected_by"] = "gate 1"
+                            return TargetStatus.FAILED, f"gate 1 rejected attempt {attempt}: {asset_check.reason}"
 
-                        if passed:
-                            self._record_match(target_id, row, code, candidate, discrepancy, attempt)
-                            return TargetStatus.MATCHED, None
+                        candidate, invalid = _parse_candidate(candidate_bytes)
+                        if invalid:
+                            # A malformed candidate is a failed attempt, not an
+                            # orchestrator crash. The note goes to the generator
+                            # only (the stored run record stays as executed).
+                            last_run = {
+                                **run_record,
+                                "stderr": run_record["stderr"] + f"\n[harness] {invalid}",
+                            }
+                            last_discrepancy = None
+                        else:
+                            reference = rule.get("expected") if drawn is None else challenge.truth(rule, drawn)
+                            judged = rule if drawn is None else {**rule, "expected": reference}
+                            passed, discrepancy = compare.evaluate(judged, candidate)
+                            last_discrepancy = discrepancy
+                            comparison.update(
+                                candidate=_finite_or_none(candidate),
+                                discrepancy=_finite_or_none(discrepancy),
+                                relative_gap=_finite_or_none(discrepancy / abs(reference)) if reference else None,
+                                passed=passed,
+                            )
+                finally:
+                    self.ws.record_run(target_id, {**run_record, "comparison": comparison})
+
+                if declined is not None:
+                    return TargetStatus.FAILED, f"cannot reproduce: {declined}"
+
+                if passed:
+                    self._record_match(target_id, row, code, candidate, discrepancy, attempt, drawn)
+                    return TargetStatus.MATCHED, None
 
                 if attempt >= row["max_attempts"]:
                     if invalid:
@@ -312,7 +365,8 @@ class Orchestrator:
                 shutil.rmtree(work_dir, ignore_errors=True)
 
     def _record_match(
-        self, target_id: str, row: dict, code: str, candidate, discrepancy: float, attempt: int
+        self, target_id: str, row: dict, code: str, candidate, discrepancy: float, attempt: int,
+        drawn: Optional[dict] = None,
     ) -> None:
         report_anchor = f"report/main.md#{target_id}"
         self.ws.set_report_location(target_id, report_anchor)
@@ -323,7 +377,7 @@ class Orchestrator:
                 "impl_file": f"attempt{attempt}_run.py",
                 "impl_file_hash": hash_bytes(code.encode()),
                 "config_hash": hash_bytes(json.dumps(row["acceptance_rule"], sort_keys=True).encode()),
-                "seed": 0,
+                "seed": drawn["seed"] if drawn else 0,
                 "paper_passage": row["source_location"],
             },
             "comparison": {
@@ -332,12 +386,21 @@ class Orchestrator:
                 "passed": True,
             },
         }
+        against = ""
+        if drawn:
+            truth = challenge.truth(row["acceptance_rule"], drawn)
+            # The draw is written only here, after the comparison.
+            bundle["hidden_data"] = {**drawn, "truth": truth}
+            against = (
+                f" on data the harness generated, whose coefficient was {truth} and not "
+                "necessarily the paper's"
+            )
         self.ws.write_evidence_bundle(target_id, bundle)
 
         existing = self.ws.read_report() or "# Replication Report\n"
         section = (
             f"\n## {target_id}\n{row['claim_text']}\n\n"
-            f"Candidate result: {candidate} (discrepancy {discrepancy}). "
+            f"Candidate result: {candidate}{against} (discrepancy {discrepancy}). "
             f"Evidence: {report_anchor}\n"
         )
         self.ws.write_report(existing + section)

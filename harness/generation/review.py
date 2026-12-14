@@ -17,6 +17,7 @@ import re
 from pathlib import Path
 from typing import Optional
 
+from harness import challenge
 from harness.llm_client import LLMClient
 
 _CLAIMS_PROMPT = """\
@@ -72,6 +73,14 @@ two sentences in the matching field.
 """
 
 
+_HARNESS_DATA_NOTE = """
+The code is handed data.csv (t,x,y,z,dx,dy,dz) by the harness, made with
+undisclosed constants. A spec that loads this file instead of simulating the
+paper's system, and does not use the paper's constants, is correct on that
+point.
+"""
+
+
 def _ask(llm: LLMClient, pdf_path: Path, prompt: str, max_tokens: int, valid, tries: int = 3) -> dict:
     """Retries a reply that is not JSON or lacks an explicit verdict, then
     raises: no verdict is never a pass."""
@@ -113,14 +122,17 @@ def review_spec(
 ) -> tuple[Optional[str], Optional[str]]:
     """Returns (why the spec is blocked or None, doubt about the claim or
     None). Only the first stops anything."""
+    prompt = _SPEC_PROMPT.format(
+        claim_text=target_row["claim_text"],
+        source_location=target_row["source_location"],
+        spec_markdown=spec_markdown,
+    )
+    if challenge.uses_harness_data(target_row.get("acceptance_rule", {})):
+        prompt += _HARNESS_DATA_NOTE
     reply = _ask(
         llm,
         pdf_path,
-        _SPEC_PROMPT.format(
-            claim_text=target_row["claim_text"],
-            source_location=target_row["source_location"],
-            spec_markdown=spec_markdown,
-        ),
+        prompt,
         4096,
         lambda r: isinstance(r.get("claim_ok"), bool) and isinstance(r.get("spec_ok"), bool),
     )

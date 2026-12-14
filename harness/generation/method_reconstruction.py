@@ -21,6 +21,7 @@ import json
 import re
 from pathlib import Path
 
+from harness import challenge
 from harness.generation.review import review_spec
 from harness.llm_client import LLMClient
 from harness.workspace import Workspace
@@ -118,6 +119,14 @@ explicit for this target, return an empty "gaps" list — do not invent
 gaps that aren't real.
 """
 
+_HARNESS_DATA_NOTE = """
+The code will NOT simulate the data for this target. The harness supplies
+data.csv (header t,x,y,z,dx,dy,dz; the derivatives are numerical and noisy),
+made with system constants drawn at random for each run and not disclosed.
+Write the build order to load data.csv and identify the system from it with the
+paper's method. Do not write the paper's constants into the spec as inputs.
+"""
+
 _REQUIRED_GAP_FIELDS = {"question", "assumption_made", "how_tested", "supporting_evidence"}
 
 
@@ -164,11 +173,14 @@ def reconstruct_method(
         claim_text=target_row["claim_text"],
         source_location=target_row["source_location"],
         # The spec writer needs to know WHICH quantity is graded (it reads the
-        # paper, so it can see the reported value anyway), never how tightly.
+        # paper, so it can see the reported value anyway), never how tightly,
+        # nor anything about how harness data is drawn.
         acceptance_rule=json.dumps(
-            {k: v for k, v in target_row["acceptance_rule"].items() if k != "atol"}
+            {k: v for k, v in target_row["acceptance_rule"].items() if k in ("type", "expected", "criterion")}
         ),
     )
+    if challenge.uses_harness_data(target_row["acceptance_rule"]):
+        prompt += _HARNESS_DATA_NOTE
     if feedback:
         prompt += (
             "\nA reviewer rejected your previous spec for this target:\n"

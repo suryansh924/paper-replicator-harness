@@ -22,6 +22,7 @@ import re
 from pathlib import Path
 from typing import Optional
 
+from harness import challenge
 from harness.llm_client import LLMClient
 from harness.workspace import Workspace
 
@@ -41,7 +42,7 @@ purely from your own implementation of the method described below.
 The Claim above defines WHICH quantity to report. If the spec names a
 different term, equation or quantity than the Claim does, follow the Claim.
 {spec_markdown}
-
+{data_section}
 ## Requirements
 - The script must be fully self-contained and runnable as `python3 run.py`
   with no arguments, no network access, and no reads of any file outside
@@ -77,6 +78,11 @@ different term, equation or quantity than the Claim does, follow the Claim.
   produces wrong values instead of raising an error, which is a common
   source of a candidate_result that looks plausible but is off by orders
   of magnitude.
+- If the number cannot be computed from what you have (data or information
+  the method needs is missing or contradicts itself), do not invent one.
+  Print a single line `CANNOT_REPRODUCE: <reason>` and write no
+  candidate.json. That is recorded as a failure, which is the right outcome
+  in that case.
 - Keep total runtime well under {timeout_seconds:.0f} seconds — this is
   the hard wall-clock limit the sandbox will kill your process at. Size
   the problem (sample count, network width, training iterations) to fit
@@ -85,6 +91,17 @@ different term, equation or quantity than the Claim does, follow the Claim.
 
 Return ONLY the raw Python source code. No markdown fences, no
 commentary, no explanation before or after the code.
+"""
+
+_HARNESS_DATA_SECTION = """
+## Data (supplied by the harness)
+A file `data.csv` is in the script's working directory, with the header row
+`t,x,y,z,dx,dy,dz`: 100000 samples of the state and of its time derivatives.
+The derivatives were approximated numerically and contain measurement noise.
+The constants of the system behind this file are drawn at random for this run
+and you are not told them. Load data.csv and compute the number from it. Do
+not simulate your own data and do not use constants quoted in the paper or the
+spec; where the spec says to simulate the system, skip that step.
 """
 
 _RETRY_SUFFIX_TEMPLATE = """
@@ -204,6 +221,7 @@ def generate_code(
         claim_text=redact_expected_value(target_row["claim_text"], target_row["acceptance_rule"]),
         acceptance_kind=target_row["acceptance_rule"].get("type", "numeric"),
         spec_markdown=spec_markdown,
+        data_section=_HARNESS_DATA_SECTION if challenge.uses_harness_data(target_row["acceptance_rule"]) else "",
         timeout_seconds=timeout_seconds,
     )
     if last_run is not None:

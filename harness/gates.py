@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from harness import challenge
 from harness.workspace import TargetStatus, Workspace, hash_file
 
 # Matches Python numeric literals (not preceded/followed by an identifier
@@ -244,6 +245,24 @@ def provenance_comparison_check(ws: Workspace, target_id: str) -> GateResult:
         )
     if not comparison["passed"]:
         return GateResult(False, "comparison record says the acceptance rule was not satisfied")
+
+    rule = row["acceptance_rule"]
+    if challenge.uses_harness_data(rule):
+        # Such a match is against the draw, not the paper's number, so the
+        # comparison is repeated here from the recorded seed.
+        hidden = bundle.get("hidden_data")
+        if not hidden or {"seed", "params", "x0", "truth"} - hidden.keys():
+            return GateResult(False, "target uses harness data but the bundle does not record the draw")
+        redrawn = challenge.draw(rule, hidden["seed"])
+        if (redrawn["params"], redrawn["x0"]) != (hidden["params"], hidden["x0"]):
+            return GateResult(False, "the recorded constants do not follow from the recorded seed")
+        truth = challenge.truth(rule, redrawn)
+        if not abs(bundle["candidate_result"] - truth) <= rule["atol"]:
+            return GateResult(
+                False,
+                f"candidate {bundle['candidate_result']} is not within {rule['atol']} of the "
+                f"draw's coefficient {truth}",
+            )
 
     # Re-hash the code on disk rather than trusting the recorded hash: the
     # bundle is write-once, but artifacts/generated/ is mutable, so without
