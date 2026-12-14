@@ -5,8 +5,9 @@ Written from the text of arXiv 1711.10561, not ported from the authors' code,
 and never shown to the generator. Where the paper is silent the choice is
 listed in SETTINGS and repeated in docs/pinn_tolerance.md.
 
-Run inside the sandbox image (needs torch):
-  python3 pinn_reference.py --problem burgers --seed 0 --out burgers-0.json
+Needs torch. --device mps uses an Apple GPU, in float32 (the precision of
+TensorFlow's default, which the paper's era used); cpu defaults to float64.
+  python3 eval/pinn_reference.py --problem burgers --seed 0 --out burgers-0.json
 
 The reference solutions and the Runge-Kutta tableau are numpy only, so they
 are tested without torch.
@@ -23,7 +24,6 @@ import numpy as np
 NU = 0.01 / np.pi
 
 SETTINGS = {
-    "precision": "float64",
     "optimizer": "scipy L-BFGS-B, maxcor=50, maxls=50, ftol=eps, gtol=1e-9",
     "init": "Glorot normal weights, zero biases",
     "inputs": "scaled to [-1, 1]",
@@ -114,12 +114,22 @@ def relative_l2(predicted, exact) -> float:
 
 # ------------------------------------------------------------------- training
 
+def _tensor(torch, values):
+    """A tensor in the run's precision, on the run's device."""
+    return torch.as_tensor(np.asarray(values), dtype=torch.get_default_dtype(),
+                           device=torch.get_default_device())
+
+
+def _numpy(tensor) -> np.ndarray:
+    return tensor.detach().cpu().numpy().astype(float)
+
+
 def _network(torch, rng, sizes):
     params = []
     for n_in, n_out in zip(sizes, sizes[1:]):
         weights = rng.normal(0.0, np.sqrt(2.0 / (n_in + n_out)), (n_in, n_out))
-        params.append(torch.tensor(weights, requires_grad=True))
-        params.append(torch.zeros(n_out, dtype=torch.float64, requires_grad=True))
+        params.append(_tensor(torch, weights).requires_grad_(True))
+        params.append(torch.zeros(n_out, requires_grad=True))
     return params
 
 
@@ -160,7 +170,7 @@ def _minimise(torch, params, loss_fn, max_iter: int):
         offset = 0
         with torch.no_grad():
             for p, shape, size in zip(params, shapes, sizes):
-                p.copy_(torch.from_numpy(flat[offset:offset + size].reshape(shape)))
+                p.copy_(_tensor(torch, flat[offset:offset + size].reshape(shape)))
                 offset += size
 
     def value_and_grad(flat):
@@ -169,12 +179,12 @@ def _minimise(torch, params, loss_fn, max_iter: int):
             p.grad = None
         loss = loss_fn()
         loss.backward()
-        grad = np.concatenate([
-            (p.grad if p.grad is not None else torch.zeros_like(p)).numpy().ravel() for p in params
+        grad = torch.cat([
+            (p.grad if p.grad is not None else torch.zeros_like(p)).reshape(-1) for p in params
         ])
-        return float(loss.detach()), grad
+        return float(loss.detach()), _numpy(grad)
 
-    start = np.concatenate([p.detach().numpy().ravel() for p in params])
+    start = np.concatenate([_numpy(p).ravel() for p in params])
     result = minimize(
         value_and_grad, start, jac=True, method="L-BFGS-B",
         options={"maxiter": max_iter, "maxfun": max_iter * 2, "maxcor": 50, "maxls": 50,
@@ -197,12 +207,12 @@ def burgers(torch, seed: int, max_iter: int):
     ])
     pool_u = np.concatenate([-np.sin(np.pi * x), np.zeros_like(t), np.zeros_like(t)])
     pick = rng.choice(len(pool), 100, replace=False)
-    data = torch.tensor(pool[pick])
-    data_u = torch.tensor(pool_u[pick, None])
-    colloc = torch.tensor(latin_hypercube(rng, 10000, [0, -1], [1, 1]))
+    data = _tensor(torch, pool[pick])
+    data_u = _tensor(torch, pool_u[pick, None])
+    colloc = _tensor(torch, latin_hypercube(rng, 10000, [0, -1], [1, 1]))
 
     params = _network(torch, rng, [2] + [20] * 8 + [1])
-    scale = (torch.tensor([0.0, -1.0], dtype=torch.float64), torch.tensor([1.0, 1.0], dtype=torch.float64))
+    scale = (_tensor(torch, [0.0, -1.0]), _tensor(torch, [1.0, 1.0]))
 
     def loss():
         u_data = _forward(torch, params, data, scale)[0]
@@ -213,7 +223,7 @@ def burgers(torch, seed: int, max_iter: int):
     info = _minimise(torch, params, loss, max_iter)
     grid = np.array([[ti, xi] for ti in t for xi in x])
     with torch.no_grad():
-        predicted = _forward(torch, params, torch.tensor(grid), scale)[0].numpy().reshape(len(t), len(x))
+        predicted = _numpy(_forward(torch, params, _tensor(torch, grid), scale)[0]).reshape(len(t), len(x))
     return relative_l2(predicted, exact), info
 
 
@@ -221,16 +231,15 @@ def schrodinger(torch, seed: int, max_iter: int):
     rng = np.random.default_rng(seed)
     x, t, h = schrodinger_reference()
     pick = rng.choice(len(x), 50, replace=False)
-    initial = torch.tensor(np.column_stack([np.zeros(50), x[pick]]))
-    initial_h = torch.tensor(np.column_stack([h[0, pick].real, h[0, pick].imag]))
+    initial = _tensor(torch, np.column_stack([np.zeros(50), x[pick]]))
+    initial_h = _tensor(torch, np.column_stack([h[0, pick].real, h[0, pick].imag]))
     tb = latin_hypercube(rng, 50, [0], [np.pi / 2])[:, 0]
-    left = torch.tensor(np.column_stack([tb, -5 * np.ones(50)]))
-    right = torch.tensor(np.column_stack([tb, 5 * np.ones(50)]))
-    colloc = torch.tensor(latin_hypercube(rng, 20000, [0, -5], [np.pi / 2, 5]))
+    left = _tensor(torch, np.column_stack([tb, -5 * np.ones(50)]))
+    right = _tensor(torch, np.column_stack([tb, 5 * np.ones(50)]))
+    colloc = _tensor(torch, latin_hypercube(rng, 20000, [0, -5], [np.pi / 2, 5]))
 
     params = _network(torch, rng, [2] + [100] * 4 + [2])
-    scale = (torch.tensor([0.0, -5.0], dtype=torch.float64),
-             torch.tensor([np.pi / 2, 5.0], dtype=torch.float64))
+    scale = (_tensor(torch, [0.0, -5.0]), _tensor(torch, [np.pi / 2, 5.0]))
 
     def loss():
         h0 = _forward(torch, params, initial, scale)[0]
@@ -251,7 +260,7 @@ def schrodinger(torch, seed: int, max_iter: int):
     info = _minimise(torch, params, loss, max_iter)
     grid = np.array([[ti, xi] for ti in t for xi in x])
     with torch.no_grad():
-        out = _forward(torch, params, torch.tensor(grid), scale)[0].numpy()
+        out = _numpy(_forward(torch, params, _tensor(torch, grid), scale)[0])
     magnitude = np.sqrt(out[:, 0] ** 2 + out[:, 1] ** 2).reshape(len(t), len(x))
     return relative_l2(magnitude, np.abs(h)), info
 
@@ -260,11 +269,11 @@ def _discrete(torch, rng, x_data, u_data, x_test, u_test, sizes, q, dt, operator
     """One implicit Runge-Kutta step of size dt: the network gives the q stage
     values and the final value at x."""
     A, b, _ = gauss_legendre_tableau(q)
-    weights = torch.tensor(np.vstack([A, b]) * dt)  # (q+1, q)
-    scale = (torch.tensor([-1.0], dtype=torch.float64), torch.tensor([1.0], dtype=torch.float64))
-    xs = torch.tensor(x_data[:, None])
-    ends = torch.tensor([[-1.0], [1.0]], dtype=torch.float64)
-    target = torch.tensor(u_data[:, None])
+    weights = _tensor(torch, np.vstack([A, b]) * dt)  # (q+1, q)
+    scale = (_tensor(torch, [-1.0]), _tensor(torch, [1.0]))
+    xs = _tensor(torch, x_data[:, None])
+    ends = _tensor(torch, [[-1.0], [1.0]])
+    target = _tensor(torch, u_data[:, None])
     params = _network(torch, rng, sizes)
 
     def loss():
@@ -276,7 +285,7 @@ def _discrete(torch, rng, x_data, u_data, x_test, u_test, sizes, q, dt, operator
 
     info = _minimise(torch, params, loss, max_iter)
     with torch.no_grad():
-        predicted = _forward(torch, params, torch.tensor(x_test[:, None]), scale)[0][:, -1].numpy()
+        predicted = _numpy(_forward(torch, params, _tensor(torch, x_test[:, None]), scale)[0][:, -1])
     return relative_l2(predicted, u_test), info
 
 
@@ -320,16 +329,22 @@ def main() -> None:
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--max-iter", type=int, default=50000)
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--device", choices=["cpu", "mps"], default="cpu")
+    parser.add_argument("--precision", choices=["float32", "float64"],
+                        help="default: float32 on mps (it has no float64), float64 on cpu")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
     import torch
 
-    torch.set_default_dtype(torch.float64)
+    precision = args.precision or ("float32" if args.device == "mps" else "float64")
+    torch.set_default_dtype(getattr(torch, precision))
+    torch.set_default_device(args.device)
     torch.set_num_threads(args.threads)
     started = time.time()
     error, info = PROBLEMS[args.problem](torch, args.seed, args.max_iter)
     result = {"problem": args.problem, "seed": args.seed, "relative_l2": error,
+              "device": args.device, "precision": precision,
               "max_iter": args.max_iter, "seconds": round(time.time() - started, 1),
               "torch": torch.__version__, "settings": SETTINGS, **info}
     with open(args.out, "w") as fh:
