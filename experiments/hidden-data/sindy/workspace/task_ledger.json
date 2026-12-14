@@ -1,0 +1,187 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T13:20:06Z"
+    },
+    {
+      "detail": {
+        "head": "14752c1ef1cbc4f3e08468ff1f65e4883a6875fdeee8794cbe81363eae5adc92",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:20:15Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-y-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T13:20:15Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T13:20:30Z"
+    },
+    {
+      "detail": {
+        "head": "511e5f91f6d89822b6a2ae02509e952971ac8af1b2e27e4b92e80ccd22506de6",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:20:35Z"
+    },
+    {
+      "detail": {
+        "head": "343e3c4a33ae8d96cc636abdd91d6edcfa06fa82b749c2a7ec421c76870cfc9c",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:20:39Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-x-in-the-recovered-dx"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T13:20:39Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T13:20:51Z"
+    },
+    {
+      "detail": {
+        "head": "ebee977a8412a869f188cac2ba4ba35eef4a6d75e5d2f7a02a5fc1e18baaeb0c",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:20:55Z"
+    },
+    {
+      "detail": {
+        "head": "4e24ce1a1af42e14529293399625a73ab5b48a00bcdd55d398bf92347d1ccfff",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:20:59Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-xz-in-the-recovered-d"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T13:20:59Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T13:21:06Z"
+    },
+    {
+      "detail": {
+        "head": "2230cacb9780c5a72f609eae62febf7b77945cd0e0e32d980112dab3999c7d20",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:21:14Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-z-in-the-recovered-dz"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T13:21:14Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x-coefficient"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T13:21:30Z"
+    },
+    {
+      "detail": {
+        "head": "e934f633f09a134d7e498eeb174a057971a4e032c6024d18e22fc7fc5988e78a",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:21:35Z"
+    },
+    {
+      "detail": {
+        "head": "b9aeac0b8d7342d4cf275399ef5f3f609b8e23cb0ac9c9a302f4357c88cb0702",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:21:37Z"
+    },
+    {
+      "detail": {
+        "head": "15be38f1101371d50405210ef4c5ae5c3bf2af680545e54ca666a5a700a9721e",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:21:42Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x-coefficient"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T13:21:42Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x2-coefficient"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T13:21:58Z"
+    },
+    {
+      "detail": {
+        "head": "e4787519a108917c2dd1c422cc8ebd4f4a6dd819a91bfdf33ef7f0ca4b375d26",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:22:03Z"
+    },
+    {
+      "detail": {
+        "head": "671ccfaab6d5ffe50456c6a2a61d02145a2d8847fd291b65d4054e3075512ed8",
+        "seq": 10
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:22:07Z"
+    },
+    {
+      "detail": {
+        "head": "f884c4d4bb4254402efe459d4deca14b481021230bd20a51b143f48a01ff7a70",
+        "seq": 11
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T13:22:10Z"
+    },
+    {
+      "detail": {
+        "target_id": "logistic-map-mu-x2-coefficient"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T13:22:10Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 10.886628286018778,
+    "discrepancy": 0.00036327825623239107,
+    "passed": true,
+    "relative_gap": 3.3368103032656533e-05
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-y-in-the-recovered-dx-attempt1-h_qec69_",
+  "elapsed_seconds": 2.648,
+  "end": "2026-12-14T13:20:15Z",
+  "generation": {
+    "code_commit": "19c7061268ec2eeb0407c7eb6caa5f76393ac12b",
+    "completion_tokens": 829,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "19c7061268ec2eeb0407c7eb6caa5f76393ac12b",
+    "prompt_sha256": "7a66abf5609a5b9f318a46b22fcc78134ddfd2d26810abdd66f95b08abfaac94",
+    "prompt_tokens": 1525,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "8387ec224cde47c0f2a3c54c925824d4a23ee13803057ac8d007591638ec85eb"
+  },
+  "returncode": 0,
+  "run_id": "b20d39141fc743f4bca8a849b18cbdd4",
+  "start": "2026-12-14T13:20:12Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+  "timed_out": false
+}

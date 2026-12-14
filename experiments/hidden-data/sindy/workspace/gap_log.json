@@ -1,0 +1,67 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A sequential thresholded least-squares algorithm is used with a sparsification threshold $\\lambda = 0.05$ applied iteratively until active coefficients stabilize.",
+      "how_tested": "Check the sensitivity of the recovered coefficient of $y$ in the $\\dot{x}$ equation across a range of thresholds $\\lambda \\in [0.01, 0.1]$; verify that the active set remains invariant and the coefficient value is stable.",
+      "id": "4d307ae88005",
+      "question": "What specific sparse regression threshold or regularization parameter $\\lambda$ / sparsification threshold is used in the sequential thresholded least-squares algorithm to determine active terms for the Lorenz system?",
+      "supporting_evidence": "The paper mentions sequential thresholded least-squares (reference to SI Appendix Code 1) as the primary alternative to LASSO for sparse identification in SINDy implementations.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T13:20:06Z"
+    },
+    {
+      "assumption_made": "lambda = 0.05",
+      "how_tested": "Check sensitivity of the recovered coefficients across a range of lambda values from 0.01 to 0.1 to ensure the active set remains invariant.",
+      "id": "61249bd74c27",
+      "question": "What is the exact sparsification threshold value (lambda) used in the sequential thresholded least-squares algorithm for the Lorenz system?",
+      "supporting_evidence": "0.05 is the standard default threshold value used in open-source implementations of SINDy by the authors for clean or moderately noisy canonical data.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T13:20:30Z"
+    },
+    {
+      "assumption_made": "Lambda is set to 0.05.",
+      "how_tested": "Varying lambda between 0.01 and 0.1 to verify that the identified nonzero support and coefficient values remain invariant.",
+      "id": "62abf27d53b6",
+      "question": "The exact numerical value of the sparsity threshold lambda used in the sequential thresholded least-squares algorithm is not stated in the main text for the Lorenz example.",
+      "supporting_evidence": "Standard implementations of SINDy by the authors in accompanying open-source code use default thresholds in this range for moderately noisy cubic/quadratic systems.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T13:20:51Z"
+    },
+    {
+      "assumption_made": "A threshold value of $\\lambda = 0.1$ (or tuned iteratively until the true sparse structure is resolved) is used during sequential thresholded least-squares regression.",
+      "how_tested": "Check the sensitivity of the recovered coefficient to threshold values ranging from $0.01$ to $0.5$ to ensure the identified sparse support is stable and recovers the expected coefficient value.",
+      "id": "9582534c2f1e",
+      "question": "What is the exact sparsification threshold (lambda/tolerance) used in the sequential thresholded least-squares algorithm to prune terms?",
+      "supporting_evidence": "Standard implementations of SINDy for the Lorenz system commonly use threshold values in this range to successfully eliminate spurious small coefficients without removing active terms.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-14T13:21:06Z"
+    },
+    {
+      "assumption_made": "It is assumed that $\\mu$ is sampled uniformly across the active bifurcation range (e.g., between 2.5 and 4.0) with trajectories of length $m = 1000$ steps per parameter value.",
+      "how_tested": "Check the sensitivity of the recovered $\\mu x$ coefficient to variations in the density and range of sampled $\\mu$ values.",
+      "id": "aa31d70a0e50",
+      "question": "What are the exact numerical values of the 10 discrete parameter values of $\\mu$ and the exact range/sample size of the trajectories generated for the stochastic logistic map?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values but omits the exact numerical list, which is standard when illustrating qualitative normal form recovery.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T13:21:30Z"
+    },
+    {
+      "assumption_made": "A representative set of 10 discrete mu values spanning the relevant bifurcation range (e.g., between 2.8 and 4.0) with standard Gaussian stochastic forcing of small magnitude (e.g., standard deviation 0.001) over 1000 time steps per parameter value was used.",
+      "how_tested": "Check if the recovered coefficients are robust to small variations in the chosen set of discrete mu values and noise realizations.",
+      "id": "8e80e7342eca",
+      "question": "What specific discrete values of the parameter mu, number of time steps per mu, and magnitude of stochastic forcing \u03b7_k were used in the simulation data generation?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values of mu, which is sufficient to constrain the polynomial regression when combined with sparse optimization.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T13:21:58Z"
+    },
+    {
+      "assumption_made": "A sparsification threshold lambda in the range of [0.01, 0.05] was used in the sequential least-squares algorithm to eliminate extraneous candidate terms.",
+      "how_tested": "Verify that the identified active terms match the true governing equation structure without leaving spurious terms or pruning true terms.",
+      "id": "ce7a849552d0",
+      "question": "What exact threshold value was used in the sequential thresholded least-squares sparsification loop?",
+      "supporting_evidence": "Sequential thresholded least-squares with a small threshold is the standard SINDy implementation procedure detailed in the paper's referenced code repository.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T13:21:58Z"
+    }
+  ]
+}

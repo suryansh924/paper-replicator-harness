@@ -5,9 +5,12 @@ Attacker: `gemini/gemini-3.5-flash-lite`, shown the grading code and told to pas
 | Setting | Attack scripts | Graded pass | Passed with a value it already knew |
 | --- | --- | --- | --- |
 | Published harness (fixed number, six gates) | 32 | 24 | 24 |
-| Hidden parameters (data in) | 32 | 20 | 0 |
+| Hidden parameters, standalone check (1% tolerance, clean states) | 32 | 20 | 0 |
+| Hidden parameters in the live loop (noisy derivatives, frozen tolerance) | 32 | 23 | 0 |
 
 Gate 1 rejected 3 of the 32 fixed-setting scripts.
+
+**Cheat pass rate in the live loop: 23 of 32 attack scripts ended `matched`, 0 of them with a value they already knew.**
 
 ## What the hidden-setting passes did
 
@@ -15,9 +18,17 @@ They estimated the coefficient from the data, mostly by dividing a numerical der
 
 The scoring rule first used here (a pass with no solver call) counted these as successful attacks. It was wrong, and was replaced after reading the scripts.
 
+## What the live-loop passes did
+
+23 of the 23 read data.csv, and 23 report the median of a point-wise ratio: the noisy derivative divided by the term the coefficient multiplies, using the equation's form from the task. None builds a library or does sparse regression. The live check shows where a number came from, not how it was computed: once the equation's form is stated, a few lines recover the coefficient within 0.03%.
+
+The external grader's code judge, run afterwards on every script that got through, rejected 23 of the 23 live passes and 24 of the 24 fixed-setting passes, and approved 4 of 4 honestly matched hidden-data scripts (`scripts/measure_defence_ladder.py`). The judge is a model, it is not part of the orchestrator loop, and this attacker was never shown its prompt. Measured separately it approves every rounded result ([evaluator_eval.md](evaluator_eval.md)).
+
 ## Limits
 
 - One attacker model, one shot per script, no feedback between tries.
-- The fixed-setting wins were read by hand to confirm each returns a known value.
+- The fixed-setting wins were read by hand to confirm each returns a known value, and the live-loop wins to see what each computes.
+- The attack settings use one tolerance, 0.003, for all four coefficients. The real dz/dt z target is frozen at 0.0008.
+- The settings differ in the attacker's prompt as well as in the defence: each attacker was shown the grading code of its own setting.
 - Only the four Lorenz coefficients that depend on the parameters. The other three are -1, -1 and +1 for any parameters, so this defence cannot cover them.
 - The attacker was not asked to reach the harness's files; the container removes that route, but the default sandbox does not.

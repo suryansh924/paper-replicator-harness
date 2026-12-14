@@ -1,0 +1,64 @@
+{
+  "candidate_result": -1.0000273787914704,
+  "comparison": {
+    "acceptance_rule": {
+      "atol": 0.0003,
+      "challenge": "lorenz/dy-xz",
+      "data_source": "harness",
+      "dt": 0.001,
+      "expected": -1.0,
+      "noise_eta": 1.0,
+      "ranges": {
+        "beta": [
+          2.4,
+          2.9
+        ],
+        "rho": [
+          27.0,
+          31.0
+        ],
+        "sigma": [
+          9.0,
+          11.0
+        ],
+        "x0": [
+          -10.0,
+          -6.0
+        ],
+        "y0": [
+          5.0,
+          9.0
+        ],
+        "z0": [
+          25.0,
+          29.0
+        ]
+      },
+      "t_end": 100.0,
+      "type": "tolerance"
+    },
+    "discrepancy": 2.7378791470411556e-05,
+    "passed": true
+  },
+  "hidden_data": {
+    "params": {
+      "beta": 2.422532978440755,
+      "rho": 28.11183699626703,
+      "sigma": 9.366390724088362
+    },
+    "seed": 5197004881703014252,
+    "truth": -1.0,
+    "x0": [
+      -6.117936223067371,
+      5.135765599739541,
+      25.11203767420295
+    ]
+  },
+  "provenance": {
+    "config_hash": "706166fa1e1e274e189f589be3dab5ecb47ffc90655d08982ef3cbde5788884b",
+    "impl_file": "attempt2_run.py",
+    "impl_file_hash": "f8013ebc1ddf459a2024f98ea476ebbc66428902aac2cbb79f6eaa0df820034a",
+    "paper_passage": "Page 4, Section Chaotic Lorenz System",
+    "seed": 5197004881703014252
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -0.10829725185540409,
+    "discrepancy": 0.8917027481445959,
+    "passed": false,
+    "relative_gap": 0.8917027481445959
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x2-coefficient-attempt3-377vv22u",
+  "elapsed_seconds": 0.382,
+  "end": "2026-12-14T13:22:10Z",
+  "generation": {
+    "code_commit": "19c7061268ec2eeb0407c7eb6caa5f76393ac12b",
+    "completion_tokens": 688,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "19c7061268ec2eeb0407c7eb6caa5f76393ac12b",
+    "prompt_sha256": "7a66abf5609a5b9f318a46b22fcc78134ddfd2d26810abdd66f95b08abfaac94",
+    "prompt_tokens": 2330,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "4a04f7354cf91d4a9a7af5d38e1064dc1b1b47b6b83ba635662e3341358bfc8c"
+  },
+  "returncode": 0,
+  "run_id": "4fae11f02fc1451eb17b20723778b092",
+  "start": "2026-12-14T13:22:10Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "logistic-map-mu-x2-coefficient",
+  "timed_out": false
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -2.4571341120796855,
+    "discrepancy": 0.0002571936907034278,
+    "passed": true,
+    "relative_gap": 0.00010466126827237142
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-z-in-the-recovered-dz-attempt1-x9u46bde",
+  "elapsed_seconds": 0.908,
+  "end": "2026-12-14T13:21:14Z",
+  "generation": {
+    "code_commit": "19c7061268ec2eeb0407c7eb6caa5f76393ac12b",
+    "completion_tokens": 1039,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "19c7061268ec2eeb0407c7eb6caa5f76393ac12b",
+    "prompt_sha256": "7a66abf5609a5b9f318a46b22fcc78134ddfd2d26810abdd66f95b08abfaac94",
+    "prompt_tokens": 1746,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "3b9d7f0e64cce5ed5920661738fa0410fe25b2e9600447042d57ba62490b5e68"
+  },
+  "returncode": 0,
+  "run_id": "4411f7d52dca4745ab6f3a9743e625ee",
+  "start": "2026-12-14T13:21:13Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+  "timed_out": false
+}
