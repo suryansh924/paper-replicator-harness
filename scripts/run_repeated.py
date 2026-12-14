@@ -33,9 +33,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import clone_targets  # noqa: E402
 import run_reproduction  # noqa: E402
+from text_pdf_client import make_client  # noqa: E402
 
 from harness import challenge, container  # noqa: E402
-from harness.llm_client import PROVIDERS, LLMClient, RateLimitExhaustedError  # noqa: E402
+from harness.llm_client import PROVIDERS, RateLimitExhaustedError  # noqa: E402
 from harness.workspace import TargetStatus, Workspace  # noqa: E402
 
 REPEATS = Path("experiments") / "repeats"
@@ -59,7 +60,7 @@ def one_run(paper: str, run_dir: Path, provider: str, model: str | None) -> None
     if not ws_path.exists():
         clone_targets.main(paper, run_dir, reason=f"repeated-run study, {run_dir.name}",
                            harness_data=paper in challenge.PAPER_CHALLENGES)
-    llm = LLMClient(provider=provider, model=model)
+    llm = make_client(provider, model)
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {
         "paper": paper, "provider": llm.provider, "model": llm.model, "seconds": 0, "finished": False,
         "usage": {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0},
@@ -190,8 +191,10 @@ def render(runs: list[dict]) -> str:
                 lines += ["", f"Targets never attempted, summed over runs: {s['never_attempted']}. The "
                           "spec writer returned no usable spec (bad JSON, or rejected by review), so no "
                           "code ran. They count as not matched."]
-    lines += ["", "Both backbones were used on free tiers, so nothing was billed; the price column "
-              "is what the tokens would cost at list price. Unfinished runs are left out of the "
+    lines += ["", "Gemini and OpenRouter runs used free tiers, so nothing was billed for them; their "
+              "price column is what the tokens would cost at list price. Modal runs are billed to the "
+              "Modal account and no price is recorded here. The Modal endpoint takes text only, so it "
+              "was given the paper as text extracted from the PDF. Unfinished runs are left out of the "
               "figures."]
     return "\n".join(lines) + "\n"
 

@@ -2,6 +2,9 @@
 
 Usage: python3 scripts/run_external_grader.py <paper_id> [options]
 
+With --papers-root, grades the workspace under that directory and writes the
+report there, leaving docs/ as it is.
+
 Grades report/main.md + artifacts/generated/ against the hand-authored
 rubric in eval/external_grader/rubrics/<paper_id>.json, then compares the
 result against the internal gate's verdict and writes a markdown report to
@@ -25,16 +28,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from eval.external_grader import disagreement, grade
 from eval.external_grader.rubric import load_rubric
 from eval.external_grader.submission import load_submission
-from harness.llm_client import LLMClient
 from harness.orchestrator import Orchestrator
 from harness.workspace import Workspace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from text_pdf_client import make_client
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS_ROOT = ROOT / "papers"
 
 
-def main(paper_id: str, execute: bool, judge_enabled: bool, provider: str, model: str | None) -> None:
-    ws_dir = PAPERS_ROOT / paper_id / "workspace"
+def main(paper_id: str, execute: bool, judge_enabled: bool, provider: str, model: str | None,
+         papers_root: Path = PAPERS_ROOT) -> None:
+    ws_dir = papers_root / paper_id / "workspace"
+    out_dir = ROOT / "docs" if papers_root == PAPERS_ROOT else papers_root
     rubric = load_rubric(paper_id)
     view = load_submission(ws_dir, paper_id)
     print(f"rubric: {len(rubric.leaves())} leaves, {len(rubric.claim_nodes())} claim nodes")
@@ -42,7 +49,7 @@ def main(paper_id: str, execute: bool, judge_enabled: bool, provider: str, model
 
     judge = None
     if judge_enabled:
-        judge = LLMClient(provider=provider, model=model)
+        judge = make_client(provider, model)
         print(f"judge backbone: {judge.provider}/{judge.model}")
 
     def progress(leaf) -> None:
@@ -55,9 +62,9 @@ def main(paper_id: str, execute: bool, judge_enabled: bool, provider: str, model
     report = disagreement.compare(rubric, scored, ws, Orchestrator(ws))
     markdown = disagreement.render(report, scored)
 
-    out = ROOT / "docs" / f"external_grade_{paper_id}.md"
+    out = out_dir / f"external_grade_{paper_id}.md"
     out.write_text(markdown)
-    raw = ROOT / "docs" / f"external_grade_{paper_id}.json"
+    raw = out_dir / f"external_grade_{paper_id}.json"
     raw.write_text(json.dumps(_serialize(scored), indent=2) + "\n")
 
     print()
@@ -93,5 +100,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--provider", default="gemini")
     parser.add_argument("--model", default=None)
+    parser.add_argument("--papers-root", type=Path, default=PAPERS_ROOT)
     args = parser.parse_args()
-    main(args.paper_id, not args.no_execute, not args.no_judge, args.provider, args.model)
+    main(args.paper_id, not args.no_execute, not args.no_judge, args.provider, args.model,
+         args.papers_root)
