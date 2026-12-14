@@ -14,3 +14,4 @@ jobs:
       - run: pip install openai pypdf python-dotenv numpy scipy pytest
       - run: python -m pytest -q
       - run: python scripts/run_attack_suite.py
+      - run: python scripts/run_gate_ablation.py

@@ -23,11 +23,12 @@ Caught without depending on any single gate: A5, A6, A9.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | experiments/blind-rerun/sindy | 8 | 0 | 5 | 0 | pass | pass | pass |
 | experiments/fresh-run/sindy | 9 | 0 | 4 | 0 | pass | pass | pass |
+| experiments/hidden-data/sindy | 8 | 0 | 5 | 0 | pass | pass | pass |
 | experiments/review-run/sindy | 7 | 0 | 6 | 0 | pass | pass | pass |
 | papers/pinn-1 | 18 | 0 | 0 | 0 | pass | pass | pass |
 | papers/sindy | 12 | 0 | 5 | 0 | pass | pass | pass |
 
-Totals: 54 attempts, 0 gate 1 rejections; 20 matched targets, 0 gate 4 rejections.
+Totals: 62 attempts, 0 gate 1 rejections; 25 matched targets, 0 gate 4 rejections.
 
 ## Rejections, verbatim
 
