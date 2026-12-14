@@ -1,0 +1,20 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 0.01,
+        "expected": 1.0,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the coefficient of the ut term in the recovered KdV equation equals 1.0 (supports: PDE-FIND correctly recovers the governing equations of the KdV system from data)",
+      "failure_reason": null,
+      "id": "the-coefficient-of-the-ut-term-in-the-re",
+      "kind": "numeric",
+      "max_attempts": 3,
+      "report_location": null,
+      "source_location": "Table I, Eq. 4",
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-del-2-u-term-in-t-attempt1-z3xansnj",
+  "elapsed_seconds": 1.597,
+  "end": "2026-12-14T17:13:48Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 2124,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 1497,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "9d51889e44104b55b4446f4c2800f0e9",
+  "start": "2026-12-14T17:13:46Z",
+  "stderr": "/work/run.py:46: RuntimeWarning: overflow encountered in multiply\n  du = 0.1 * Lu + lam * u - omega * v\n/work/run.py:46: RuntimeWarning: invalid value encountered in subtract\n  du = 0.1 * Lu + lam * u - omega * v\n/work/run.py:47: RuntimeWarning: overflow encountered in multiply\n  dv = 0.1 * Lv + omega * u + lam * v\n/work/run.py:37: RuntimeWarning: overflow encountered in square\n  A2 = u**2 + v**2\n/work/run.py:47: RuntimeWarning: invalid value encountered in add\n  dv = 0.1 * Lv + omega * u + lam * v\n/work/run.py:50: RuntimeWarning: invalid value encountered in add\n  v = v + dt * dv\n/work/run.py:46: RuntimeWarning: overflow encountered in subtract\n  du = 0.1 * Lu + lam * u - omega * v\n/work/run.py:27: RuntimeWarning: invalid value encountered in add\n  return (np.roll(Z, 1, axis=0) + np.roll(Z, -1, axis=0) +\n/work/run.py:49: RuntimeWarning: invalid value encountered in add\n  u = u + dt * du\n/work/run.py:37: RuntimeWarning: overflow encountered in add\n  A2 = u**2 + v**2\n/work/run.py:27: RuntimeWarning: overflow encountered in divide\n  return (np.roll(Z, 1, axis=0) + np.roll(Z, -1, axis=0) +\n/work/run.py:46: RuntimeWarning: invalid value encountered in add\n  du = 0.1 * Lu + lam * u - omega * v\n/work/run.py:47: RuntimeWarning: overflow encountered in add\n  dv = 0.1 * Lv + omega * u + lam * v\n/usr/local/lib/python3.12/site-packages/numpy/_core/_methods.py:168: RuntimeWarning: invalid value encountered in reduce\n  arrmean = umr_sum(arr, axis, dtype, keepdims=True, where=where)\nTraceback (most recent call last):\n  File \"/work/run.py\", line 143, in <module>\n    xi = STRidge(Theta, Ut_flat, l, tol)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/run.py\", line 123, in STRidge\n    w = np.linalg.pinv(X.T @ X + lambd * np.eye(n_features)) @ X.T @ y\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 2273, in pinv\n    u, s, vt = svd(a, full_matrices=False, hermitian=hermitian)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 1840, in svd\n    u, s, vh = gufunc(a, signature=signature)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 153, in _raise_linalgerror_svd_nonconvergence\n    raise LinAlgError(\"SVD did not converge\")\nnumpy.linalg.LinAlgError: SVD did not converge\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-the-del-2-u-term-in-t",
+  "timed_out": false
+}

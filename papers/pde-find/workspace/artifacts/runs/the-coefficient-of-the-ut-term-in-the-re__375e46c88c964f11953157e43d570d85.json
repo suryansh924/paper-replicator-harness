@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -0.9903955035568663,
+    "discrepancy": 1.9903955035568663,
+    "passed": false,
+    "relative_gap": 1.9903955035568663
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-ut-term-in-the-re-attempt1-xd_9lhej",
+  "elapsed_seconds": 85.436,
+  "end": "2026-12-14T16:08:58Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 2780,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 1549,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "e86e4adc50a3af0e6b0970daf00d57bbca8e00ec9f74fae597647bbadb924ce5"
+  },
+  "returncode": 0,
+  "run_id": "375e46c88c964f11953157e43d570d85",
+  "start": "2026-12-14T16:07:32Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-ut-term-in-the-re",
+  "timed_out": false
+}

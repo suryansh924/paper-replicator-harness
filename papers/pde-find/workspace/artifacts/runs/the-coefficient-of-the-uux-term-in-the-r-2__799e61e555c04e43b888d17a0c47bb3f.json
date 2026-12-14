@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -0.26605035589278775,
+    "discrepancy": 1.2660503558927878,
+    "passed": false,
+    "relative_gap": 1.2660503558927878
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-uux-term-in-the-r-2-attempt1-zyrjh7no",
+  "elapsed_seconds": 0.802,
+  "end": "2026-12-14T16:22:52Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 1562,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 1462,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "81305feaa51d54894910e97fe3f6f65c79ac34a1cad38e732a6b26e7d1fa2ce7"
+  },
+  "returncode": 0,
+  "run_id": "799e61e555c04e43b888d17a0c47bb3f",
+  "start": "2026-12-14T16:22:51Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-uux-term-in-the-r-2",
+  "timed_out": false
+}

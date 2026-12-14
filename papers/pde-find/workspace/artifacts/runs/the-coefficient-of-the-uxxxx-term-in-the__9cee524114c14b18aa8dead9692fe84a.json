@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-uxxxx-term-in-the-attempt2-ec325rxp",
+  "elapsed_seconds": 240.279,
+  "end": "2026-12-14T17:13:17Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 1439,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3774,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": null,
+  "run_id": "9cee524114c14b18aa8dead9692fe84a",
+  "start": "2026-12-14T17:09:16Z",
+  "stderr": "",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-the-uxxxx-term-in-the",
+  "timed_out": true
+}

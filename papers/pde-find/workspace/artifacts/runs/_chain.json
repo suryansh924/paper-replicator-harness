@@ -1,0 +1,391 @@
+{
+  "entries": [
+    {
+      "entry_hash": "b87d0d88d6cf2f879e709bde3dd96c39d38ba0899f3b8202b8e02188553c35c7",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re__375e46c88c964f11953157e43d570d85.json",
+      "prev_entry_hash": "",
+      "record_hash": "128c4291653f3bb725bbc442bc9d31821a52d2fed4cede23a18b47e8da8b627e",
+      "seq": 0,
+      "ts": "2026-12-14T16:08:58Z"
+    },
+    {
+      "entry_hash": "0cc1c33af36ae0bd65ec8fb8ba1f583be8f3ec66594c87b16dcb9f2e24821e02",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re__0bd254db5d244cabb0524c636488ef92.json",
+      "prev_entry_hash": "b87d0d88d6cf2f879e709bde3dd96c39d38ba0899f3b8202b8e02188553c35c7",
+      "record_hash": "5938a4016aa347de2e9ae433ec28ea0b29d13876890596004a0ea13436a26eb6",
+      "seq": 1,
+      "ts": "2026-12-14T16:10:51Z"
+    },
+    {
+      "entry_hash": "b501e03986603c72fc62ab74debdd8402d19d2a0f464ef5b99141af400a7c4d7",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re__3b53cfd65d954afc9fc0ffbdc121c71a.json",
+      "prev_entry_hash": "0cc1c33af36ae0bd65ec8fb8ba1f583be8f3ec66594c87b16dcb9f2e24821e02",
+      "record_hash": "fbf83dbe8c9b0e93f56ae5e77179a3da8f5771726bd7c8e89ad8a0233476d64f",
+      "seq": 2,
+      "ts": "2026-12-14T16:12:10Z"
+    },
+    {
+      "entry_hash": "ec9be7b63aef67e795dad05abf6d873a1daaeea72fb466b3d85fad05f460f574",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r__0beb27c7b3f94be99cceba639972d44f.json",
+      "prev_entry_hash": "b501e03986603c72fc62ab74debdd8402d19d2a0f464ef5b99141af400a7c4d7",
+      "record_hash": "e84f940d3dee2d5d2455a41b639caa609e4c7957299275039f36c91842176f89",
+      "seq": 3,
+      "ts": "2026-12-14T16:13:50Z"
+    },
+    {
+      "entry_hash": "cb890975bd2d24110694a20682bb598aa24ade78c2f7196882f36c3fe5a33407",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r__f3cc4301f0244d558c39aa608c2336a2.json",
+      "prev_entry_hash": "ec9be7b63aef67e795dad05abf6d873a1daaeea72fb466b3d85fad05f460f574",
+      "record_hash": "92e57a9da65dacf5b09a559b57f61e2309c76b93f68ad34db420833be6c004d4",
+      "seq": 4,
+      "ts": "2026-12-14T16:15:11Z"
+    },
+    {
+      "entry_hash": "26e7c46fbb2aa021db35df380663f959f49fbc92f6941716cef0d86bb6ed0e4c",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r__e8b81d87977244b58c54a2fc314173ae.json",
+      "prev_entry_hash": "cb890975bd2d24110694a20682bb598aa24ade78c2f7196882f36c3fe5a33407",
+      "record_hash": "5476aae3fdec05489cc75beff880f90970c1df736db913ecbe75ed26f03e6547",
+      "seq": 5,
+      "ts": "2026-12-14T16:15:32Z"
+    },
+    {
+      "entry_hash": "ebf48a49a20f0b84abb9bc821a567ea2082a33421691cbb158cbece3b87a8b0b",
+      "filename": "the-coefficient-of-the-uxxx-term-in-the__67fc9e90f4444c0da06b15075a4ee92d.json",
+      "prev_entry_hash": "26e7c46fbb2aa021db35df380663f959f49fbc92f6941716cef0d86bb6ed0e4c",
+      "record_hash": "1d08d20546a1885b90f9d839beff38b1500b19797c0d8b2093ee36c5f6dd1264",
+      "seq": 6,
+      "ts": "2026-12-14T16:16:02Z"
+    },
+    {
+      "entry_hash": "72624a418c3ff422ea29a4cdb0dea2d3a8ebdfa48a3b9277e14207949f89a7ff",
+      "filename": "the-coefficient-of-the-uxxx-term-in-the__4e463fdca7e64582ba551d1090349e84.json",
+      "prev_entry_hash": "ebf48a49a20f0b84abb9bc821a567ea2082a33421691cbb158cbece3b87a8b0b",
+      "record_hash": "d826044f1f5ab7224baf7aa1752bb4cc214f9852c622b7d709cdd093ff0fc534",
+      "seq": 7,
+      "ts": "2026-12-14T16:18:55Z"
+    },
+    {
+      "entry_hash": "612bf1d1af74c626b2bc60eb6562327f0e886ec5fda02ba4d1e16d5fb1461dce",
+      "filename": "the-coefficient-of-the-uxxx-term-in-the__faa75004dc514289ab816929917186ee.json",
+      "prev_entry_hash": "72624a418c3ff422ea29a4cdb0dea2d3a8ebdfa48a3b9277e14207949f89a7ff",
+      "record_hash": "f6e521e51b226be2d1125fe1ddf0f4adc529732137b031548469e817766ce149",
+      "seq": 8,
+      "ts": "2026-12-14T16:21:41Z"
+    },
+    {
+      "entry_hash": "be1b583df8e1c81d95e4d82ff2dd899bb992d582b084fe8abc2a97bdcbdacfc5",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re-2__fc46c68d80e9475c87e585eec2dd11ed.json",
+      "prev_entry_hash": "612bf1d1af74c626b2bc60eb6562327f0e886ec5fda02ba4d1e16d5fb1461dce",
+      "record_hash": "e6520ce823a1503515e1bf2035626ae969ed849ade9a60783d35068023d743ca",
+      "seq": 9,
+      "ts": "2026-12-14T16:22:31Z"
+    },
+    {
+      "entry_hash": "5eea850b04de1a568af44257fb09021be47f6b1f6dd22c980d46557cc240c25d",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r-2__799e61e555c04e43b888d17a0c47bb3f.json",
+      "prev_entry_hash": "be1b583df8e1c81d95e4d82ff2dd899bb992d582b084fe8abc2a97bdcbdacfc5",
+      "record_hash": "27fa30fb3891da2368d69eba9ce5b2096d1c1ade4052f1dfb3a344406cf53e7a",
+      "seq": 10,
+      "ts": "2026-12-14T16:22:52Z"
+    },
+    {
+      "entry_hash": "ce36cf212704a36ddbc2095bcdecc1c6a920d0c1a93d416783960d26840162fa",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r-2__153c7d70abf849dbbb48d6b0a66d295f.json",
+      "prev_entry_hash": "5eea850b04de1a568af44257fb09021be47f6b1f6dd22c980d46557cc240c25d",
+      "record_hash": "67a8d6252c8a915cd56c7b8c8ed930ff9391b202569946d8dc9093a640c39915",
+      "seq": 11,
+      "ts": "2026-12-14T16:22:58Z"
+    },
+    {
+      "entry_hash": "6daa65fe5d4c18fd566fecdf8e65211ba0a032af030af113e239434b963761d4",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r-2__04f2f80281444f9f9f1f9bd47f192d86.json",
+      "prev_entry_hash": "ce36cf212704a36ddbc2095bcdecc1c6a920d0c1a93d416783960d26840162fa",
+      "record_hash": "cf4f475c87cfa50fe3b987997b2f96d6d95a92f2f790b09d9d5379c07df99690",
+      "seq": 12,
+      "ts": "2026-12-14T16:23:16Z"
+    },
+    {
+      "entry_hash": "5efaad08f2187bec9698a2139407f3af512cbfc72c6d582c635574f8b2930f65",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r__fd23ea09bdba44ecb372c2a3f2bee7a9.json",
+      "prev_entry_hash": "6daa65fe5d4c18fd566fecdf8e65211ba0a032af030af113e239434b963761d4",
+      "record_hash": "16dcc83031e918773fe48b5ed4909148b9d8efe76e33564bf100b60d1a5e0f29",
+      "seq": 13,
+      "ts": "2026-12-14T16:23:38Z"
+    },
+    {
+      "entry_hash": "7576c6a0f197870cf7e90cdecf7111f3e8cf2a5e326f8cdab701e3bcb7fb4176",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r__7ac399da03fb4a279a1cb64f3c73216e.json",
+      "prev_entry_hash": "5efaad08f2187bec9698a2139407f3af512cbfc72c6d582c635574f8b2930f65",
+      "record_hash": "deeeee8d5ea86f6eb0f4841d81b7fd9977dd64325e5ba44746a0aaeb02eabf86",
+      "seq": 14,
+      "ts": "2026-12-14T16:23:44Z"
+    },
+    {
+      "entry_hash": "aa9ba7f2404debbcc1c81c702a695e4bc87319ffb121318f88fc11888766d2d7",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r__04af7c23220c49b5b0f8124a8143f9bc.json",
+      "prev_entry_hash": "7576c6a0f197870cf7e90cdecf7111f3e8cf2a5e326f8cdab701e3bcb7fb4176",
+      "record_hash": "bf1382b783f6946ed217862217e8e8712199eb6b7e5d042bee8dca85e35ebb75",
+      "seq": 15,
+      "ts": "2026-12-14T16:23:53Z"
+    },
+    {
+      "entry_hash": "5efa2f1a11e0c06fa206a81f346e88ce025dcbd547df8a1a1c7e5962df1041d3",
+      "filename": "the-coefficient-of-the-iut-term-in-the-r__ccac66bea0dd40acb24fbf371b4fee06.json",
+      "prev_entry_hash": "aa9ba7f2404debbcc1c81c702a695e4bc87319ffb121318f88fc11888766d2d7",
+      "record_hash": "ec1605690ba5abe5200c6257d5f287f7b3a9318c5497adeb3542db321e3d0a09",
+      "seq": 16,
+      "ts": "2026-12-14T16:24:37Z"
+    },
+    {
+      "entry_hash": "8cf1e7b58d9a48b966e898919643ac5e3b94a5e769f71ec4bb69ee0708729fcf",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-2__d7ec3cb4f57047e594278491384dd090.json",
+      "prev_entry_hash": "5efa2f1a11e0c06fa206a81f346e88ce025dcbd547df8a1a1c7e5962df1041d3",
+      "record_hash": "7813823982ae3ddc3cbd1d83126f6324f724d655d3f9fc3fe4ce21874a177a8d",
+      "seq": 17,
+      "ts": "2026-12-14T16:25:09Z"
+    },
+    {
+      "entry_hash": "d8e9bad49a170229adf9913eecd35586df09ecb60cf875ddf1f931b1c2849832",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-2__0a014728ad6f4228b6af735a2dac9d54.json",
+      "prev_entry_hash": "8cf1e7b58d9a48b966e898919643ac5e3b94a5e769f71ec4bb69ee0708729fcf",
+      "record_hash": "4fefa2ae5b68dc886f45cf7733b3d33e244b20c937045a8dc09f21fec178a86b",
+      "seq": 18,
+      "ts": "2026-12-14T16:25:20Z"
+    },
+    {
+      "entry_hash": "0ca6ea5a1ace5725659ad48d397e0aaf27828933c9c9024f5949f3d7e1b06e96",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-2__f94a1480175f4c1a9ade0d42f7ae0d10.json",
+      "prev_entry_hash": "d8e9bad49a170229adf9913eecd35586df09ecb60cf875ddf1f931b1c2849832",
+      "record_hash": "377e606a124131ad8bc90c48dcaebe1536485159f0ae75ad72da2261d7addb2c",
+      "seq": 19,
+      "ts": "2026-12-14T16:25:54Z"
+    },
+    {
+      "entry_hash": "8e4b6a9d8a7624178f687a9ea1e1cbc6557b1e41d123ca71c8e613cedb1c2e8a",
+      "filename": "the-coefficient-of-the-x-2-u-term-in-the__cec15b43e27e45dd88e3578a2849e71d.json",
+      "prev_entry_hash": "0ca6ea5a1ace5725659ad48d397e0aaf27828933c9c9024f5949f3d7e1b06e96",
+      "record_hash": "7f434bab201d2cba6b8576e325120eb3ca0d877bb850c62a39819f006810257d",
+      "seq": 20,
+      "ts": "2026-12-14T16:27:30Z"
+    },
+    {
+      "entry_hash": "09278615408cc5214a0c4a954bb9fa791d29213b808f71aecee6d32a757ad083",
+      "filename": "the-coefficient-of-the-x-2-u-term-in-the__6ceb4d04838b46558ad046fed7471e8e.json",
+      "prev_entry_hash": "8e4b6a9d8a7624178f687a9ea1e1cbc6557b1e41d123ca71c8e613cedb1c2e8a",
+      "record_hash": "b1fdde9540f026f4c7e61523e40433c78fe3dc9119c61d87d4db45de5491d089",
+      "seq": 21,
+      "ts": "2026-12-14T16:27:38Z"
+    },
+    {
+      "entry_hash": "b70c490177127e07bfd1e6a285150a369ed16b4924341ca5a68e128ebdfdce04",
+      "filename": "the-coefficient-of-the-x-2-u-term-in-the__0726dc6fa96f403592590ca73b2f973a.json",
+      "prev_entry_hash": "09278615408cc5214a0c4a954bb9fa791d29213b808f71aecee6d32a757ad083",
+      "record_hash": "64329a891e7439504eae9306a37bf20b868016da494bfcda490c7625e60df72e",
+      "seq": 22,
+      "ts": "2026-12-14T16:27:45Z"
+    },
+    {
+      "entry_hash": "400227b6d50851b7d5d7191df6326d443fcdd848bcae680661a2fff7933a7241",
+      "filename": "the-coefficient-of-the-iut-term-in-the-r-2__ac492f61908e4f19875c746a90a21ad4.json",
+      "prev_entry_hash": "b70c490177127e07bfd1e6a285150a369ed16b4924341ca5a68e128ebdfdce04",
+      "record_hash": "6f35dcdeb81c2cfa1ec2454bda032b78402b3255eeca47dd8b09ccfcc124873f",
+      "seq": 23,
+      "ts": "2026-12-14T16:28:09Z"
+    },
+    {
+      "entry_hash": "e7a383aa1f28c25bed0f0b103a735385d42b8afff14243502928f14eaae4c186",
+      "filename": "the-coefficient-of-the-iut-term-in-the-r-2__c1c123fcef0640e78a542d9e6ed5c0f3.json",
+      "prev_entry_hash": "400227b6d50851b7d5d7191df6326d443fcdd848bcae680661a2fff7933a7241",
+      "record_hash": "e05d1cec98d1978380c7f1cbf964f3c7637d170427398f8ce05cbd61365d1442",
+      "seq": 24,
+      "ts": "2026-12-14T16:28:15Z"
+    },
+    {
+      "entry_hash": "89e3f7cd697254a9662eb5d0a9f9768597be659e0047eb0493d64fa6ac125c29",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-3__b237c4560bd2446fbee8f657ad239f27.json",
+      "prev_entry_hash": "e7a383aa1f28c25bed0f0b103a735385d42b8afff14243502928f14eaae4c186",
+      "record_hash": "f177b5545dad4420b9958700c6e90b649bf59370bdcf2064b3cc2bd4f62685c4",
+      "seq": 25,
+      "ts": "2026-12-14T16:30:22Z"
+    },
+    {
+      "entry_hash": "68fab93ecb125718da2a44e308e2ddff2277cd40d8d6e138ed39d73e0013ca98",
+      "filename": "the-coefficient-of-the-u-2-u-term-in-the__cca275a1ba3848abaf77b4bf78b47bf5.json",
+      "prev_entry_hash": "89e3f7cd697254a9662eb5d0a9f9768597be659e0047eb0493d64fa6ac125c29",
+      "record_hash": "33701bd4bdff8ae21b1f84e193cbca4f17e0b0802ccc28d71df2fe671c79eab8",
+      "seq": 26,
+      "ts": "2026-12-14T16:30:52Z"
+    },
+    {
+      "entry_hash": "583ec2941bd69c636f57dd75c10986196b56c1cac599c3c81926e9c6b52410e9",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re-3__559d057e2629468384b738293e459262.json",
+      "prev_entry_hash": "68fab93ecb125718da2a44e308e2ddff2277cd40d8d6e138ed39d73e0013ca98",
+      "record_hash": "4d548d78709477639cf517606e73cc8cd22606ea6d55f4d088e30e3f01de767a",
+      "seq": 27,
+      "ts": "2026-12-14T16:35:15Z"
+    },
+    {
+      "entry_hash": "3c0befe05a64ddbd8102e0df4fd069ba9b3c8f4718b0f7f8a9d9ef6956cb61c6",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re-3__c0ede026a1074f7992484cf5ed760d4d.json",
+      "prev_entry_hash": "583ec2941bd69c636f57dd75c10986196b56c1cac599c3c81926e9c6b52410e9",
+      "record_hash": "cbf056b3f86aaf7c7e0531ad88fde6263cddc6409e07a25f27112a21ee015b44",
+      "seq": 28,
+      "ts": "2026-12-14T16:39:19Z"
+    },
+    {
+      "entry_hash": "d7e851d03da77ee0fed4447d051d64930dc8158981324bb0f27e47a049f88ac7",
+      "filename": "the-coefficient-of-the-ut-term-in-the-re-3__b5be5240f0234d7a98a87244693a3d94.json",
+      "prev_entry_hash": "3c0befe05a64ddbd8102e0df4fd069ba9b3c8f4718b0f7f8a9d9ef6956cb61c6",
+      "record_hash": "a9c791a9434492ec364e69e10d1bb21422bfcc3b15221038b85634e335281954",
+      "seq": 29,
+      "ts": "2026-12-14T16:43:33Z"
+    },
+    {
+      "entry_hash": "9e8f7b2ddd90e4846699e9478fdab0939d1bd11638c4dd94beb0fd69fd269f8d",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r-3__8b4f98508ad44e178122918fbeb390b2.json",
+      "prev_entry_hash": "d7e851d03da77ee0fed4447d051d64930dc8158981324bb0f27e47a049f88ac7",
+      "record_hash": "88147f883819724d0e99d504dbee0a0053b6b4ea0ce7641bd70ed80380fd4116",
+      "seq": 30,
+      "ts": "2026-12-14T16:48:04Z"
+    },
+    {
+      "entry_hash": "0a0783008d84dc3ece2960d417b7dda9ac0877140b4b8dc7fe04e76ed6cea364",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r-3__c3703de018604366a353f571c0dbf3be.json",
+      "prev_entry_hash": "9e8f7b2ddd90e4846699e9478fdab0939d1bd11638c4dd94beb0fd69fd269f8d",
+      "record_hash": "b02365875d40935dac9bd28ba9285147a3b9c552c192ec50172a9e1c89a48448",
+      "seq": 31,
+      "ts": "2026-12-14T16:52:08Z"
+    },
+    {
+      "entry_hash": "30cffb44f8da191fc379b6eca29aecc47d08a57420caf4bbb1dff6ac7d2bee97",
+      "filename": "the-coefficient-of-the-uux-term-in-the-r-3__d1b1929dc3e14c8c93d2c88d5f4d7503.json",
+      "prev_entry_hash": "0a0783008d84dc3ece2960d417b7dda9ac0877140b4b8dc7fe04e76ed6cea364",
+      "record_hash": "faf3e9c7168d71fbfbc66172fb54d18d3c0d14554cf3d4b27a78f9dd9fc22dae",
+      "seq": 32,
+      "ts": "2026-12-14T16:56:18Z"
+    },
+    {
+      "entry_hash": "340bb94937d19bd554287d02b47812da9fc6b6c3ff85cbc8f1c632b4828b2441",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-4__00a9c44ddee94203bbc0398e6bdf48d5.json",
+      "prev_entry_hash": "30cffb44f8da191fc379b6eca29aecc47d08a57420caf4bbb1dff6ac7d2bee97",
+      "record_hash": "38150afc616307672ec2d15ad8fea44356206437e5b6feb4e8d32de56a46473c",
+      "seq": 33,
+      "ts": "2026-12-14T17:00:43Z"
+    },
+    {
+      "entry_hash": "82ff74645b5f6e6ae7f7c5b683240c1a5775e5ca787d0e9740d8dd0f353e8bee",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-4__e62b978bf84849888095764be1782c2e.json",
+      "prev_entry_hash": "340bb94937d19bd554287d02b47812da9fc6b6c3ff85cbc8f1c632b4828b2441",
+      "record_hash": "60c24a5412db345adbe1ebc73d60f0bbbe53b10c44db7a270a4f4411d6e62fcc",
+      "seq": 34,
+      "ts": "2026-12-14T17:04:47Z"
+    },
+    {
+      "entry_hash": "a899da799250aa4e66d6a1766653f062e8484bf90bc00fd6d7a1c72181801615",
+      "filename": "the-coefficient-of-the-uxx-term-in-the-r-4__cc34ca42bc60493193f62c6176e6b623.json",
+      "prev_entry_hash": "82ff74645b5f6e6ae7f7c5b683240c1a5775e5ca787d0e9740d8dd0f353e8bee",
+      "record_hash": "865a6ec5565e5732d3c651e35fd688cd4132134b512e07a769f02e52b4bfa1d1",
+      "seq": 35,
+      "ts": "2026-12-14T17:08:57Z"
+    },
+    {
+      "entry_hash": "fcda818f4ea580aab20521fbca4864e4b15e73cfdbb0de8caf0c6739b5e3362f",
+      "filename": "the-coefficient-of-the-uxxxx-term-in-the__d423ba3c5b4f4983b8085e3a44b9f0e3.json",
+      "prev_entry_hash": "a899da799250aa4e66d6a1766653f062e8484bf90bc00fd6d7a1c72181801615",
+      "record_hash": "d3b19334be988cd7e67a4f94e7b70d61f4033f5bb072e130832b83a8a949457c",
+      "seq": 36,
+      "ts": "2026-12-14T17:09:12Z"
+    },
+    {
+      "entry_hash": "8df9eb7d95fe9e8f0ec5326b2f96b78acf5be70ffe70992d084f9cb320f93aaf",
+      "filename": "the-coefficient-of-the-uxxxx-term-in-the__9cee524114c14b18aa8dead9692fe84a.json",
+      "prev_entry_hash": "fcda818f4ea580aab20521fbca4864e4b15e73cfdbb0de8caf0c6739b5e3362f",
+      "record_hash": "902dcacdc0e41d7f5339ccc83b15c79912684db87715290dc0ecaa1eb5274bd9",
+      "seq": 37,
+      "ts": "2026-12-14T17:13:17Z"
+    },
+    {
+      "entry_hash": "9c4e014e106ff8eb4ff98e19f43d803eac7f79cc07fc18fa45574e8c99cadd9c",
+      "filename": "the-coefficient-of-the-uxxxx-term-in-the__2d29bebad3b94a768ad4b90d26274984.json",
+      "prev_entry_hash": "8df9eb7d95fe9e8f0ec5326b2f96b78acf5be70ffe70992d084f9cb320f93aaf",
+      "record_hash": "c0cf87800855cbde81f550312879ff8884fd1759d03b147aa3e8f960d870ad00",
+      "seq": 38,
+      "ts": "2026-12-14T17:13:28Z"
+    },
+    {
+      "entry_hash": "3816a143c55561e1608981340539efa5be2d2c3f858aaba1141c3cae2c912674",
+      "filename": "the-coefficient-of-the-del-2-u-term-in-t__9d51889e44104b55b4446f4c2800f0e9.json",
+      "prev_entry_hash": "9c4e014e106ff8eb4ff98e19f43d803eac7f79cc07fc18fa45574e8c99cadd9c",
+      "record_hash": "e12ee0102873a187a742f6acfc9679a72ee4fde6cd44030a6eb3dea0edda4a16",
+      "seq": 39,
+      "ts": "2026-12-14T17:13:48Z"
+    },
+    {
+      "entry_hash": "c6c3b844e50564ba35f7e9389ae2cf25edec9577a5f898734e2e3089b0681434",
+      "filename": "the-coefficient-of-the-del-2-u-term-in-t__34f2e57803bd4bfea36b144462657a70.json",
+      "prev_entry_hash": "3816a143c55561e1608981340539efa5be2d2c3f858aaba1141c3cae2c912674",
+      "record_hash": "443d75a706dfbcc330b356a0789eab85b88adea20151451250653c631a254744",
+      "seq": 40,
+      "ts": "2026-12-14T17:13:58Z"
+    },
+    {
+      "entry_hash": "fcf328aee2dd1c7f9c62a4e3f5d74ab64156c5e8487c062c8db189a23424df89",
+      "filename": "the-coefficient-of-the-del-2-u-term-in-t__3b924488cdf64d2d8e3ce363941478ab.json",
+      "prev_entry_hash": "c6c3b844e50564ba35f7e9389ae2cf25edec9577a5f898734e2e3089b0681434",
+      "record_hash": "3c82b782b5245c92393db6d5111a9a35e6294d2c1fbaa98f2cbc19af1c25ee0c",
+      "seq": 41,
+      "ts": "2026-12-14T17:14:06Z"
+    },
+    {
+      "entry_hash": "22388ad6b6cca4913b81c77c0f4ac9fac17d0114fb1a8b4c469f472b78d5aa70",
+      "filename": "the-coefficient-of-the-del-2-v-term-in-t__813e6bc7a81e4757bd3c6c5e6ab0226f.json",
+      "prev_entry_hash": "fcf328aee2dd1c7f9c62a4e3f5d74ab64156c5e8487c062c8db189a23424df89",
+      "record_hash": "f1281c096efbbaf75101a36f40b809738f37097481c4144f7b86f280fc884f66",
+      "seq": 42,
+      "ts": "2026-12-14T17:14:52Z"
+    },
+    {
+      "entry_hash": "464af23c1d88001facf5a17616f363de6866542a29247d55c289c26dbc3d13f3",
+      "filename": "the-coefficient-of-the-del-2-v-term-in-t__1f446567b6164c14a943b09b44f95b2a.json",
+      "prev_entry_hash": "22388ad6b6cca4913b81c77c0f4ac9fac17d0114fb1a8b4c469f472b78d5aa70",
+      "record_hash": "d065fff051e3b13a57a5eec85f61a79f58ac4e63f96a7aaaf79bc2632c5706f9",
+      "seq": 43,
+      "ts": "2026-12-14T17:15:13Z"
+    },
+    {
+      "entry_hash": "7a351f1ae9630a3ffb280e2714a4821b579aef8b7ad68ea312330965858209ba",
+      "filename": "the-coefficient-of-the-del-2-v-term-in-t__08bf163a3a1e41b581758503222257bb.json",
+      "prev_entry_hash": "464af23c1d88001facf5a17616f363de6866542a29247d55c289c26dbc3d13f3",
+      "record_hash": "71cb6ebd2a0c2825e8484814be7cdb4558e222611f12e53a5ded5181bf257d3d",
+      "seq": 44,
+      "ts": "2026-12-14T17:15:23Z"
+    },
+    {
+      "entry_hash": "d9773568c7378a730142ae969ef6defd147b570dbfc89f3ad72ea8bb55e8eb79",
+      "filename": "the-coefficient-of-the-nabla-2-omega-ter__329341724f014f3fa110d720b61a8589.json",
+      "prev_entry_hash": "7a351f1ae9630a3ffb280e2714a4821b579aef8b7ad68ea312330965858209ba",
+      "record_hash": "4b43d7f0089a23e2e27accd04bd723659dccb3238bb3c1cf4c8bd5c1b5e2b5c4",
+      "seq": 45,
+      "ts": "2026-12-14T17:15:47Z"
+    },
+    {
+      "entry_hash": "92328c1a855baaac8960805b4548cf865bb896217ec890f2f08251912d3940ff",
+      "filename": "the-coefficient-of-the-nabla-2-omega-ter__84eeb5b8da0a45cd949bc90f9d1676bd.json",
+      "prev_entry_hash": "d9773568c7378a730142ae969ef6defd147b570dbfc89f3ad72ea8bb55e8eb79",
+      "record_hash": "d094dd0df13814fda502d1296a4957ef3dbc687d65bcfae6c30fffeaea4bdde3",
+      "seq": 46,
+      "ts": "2026-12-14T17:15:53Z"
+    },
+    {
+      "entry_hash": "83771bccef0bd372488577be1b6f0a48cc0f93a0e66cc11e11aa1f8fd831cd2a",
+      "filename": "the-coefficient-of-the-nabla-2-omega-ter__79634338dacd4dd19e055f5530df5404.json",
+      "prev_entry_hash": "92328c1a855baaac8960805b4548cf865bb896217ec890f2f08251912d3940ff",
+      "record_hash": "9b99f7264b7b47a5df4b1e8901ecbff2302f451ac444b30708624c3d0d95e04c",
+      "seq": 47,
+      "ts": "2026-12-14T17:16:05Z"
+    }
+  ],
+  "genesis": "2026-12-14T16:08:58Z",
+  "genesis_reason": null,
+  "head": "83771bccef0bd372488577be1b6f0a48cc0f93a0e66cc11e11aa1f8fd831cd2a"
+}

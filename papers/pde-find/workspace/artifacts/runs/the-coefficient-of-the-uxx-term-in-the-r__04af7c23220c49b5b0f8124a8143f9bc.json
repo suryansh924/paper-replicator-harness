@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.09941202282956535,
+    "discrepancy": 0.19941202282956536,
+    "passed": false,
+    "relative_gap": 1.9941202282956534
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-uxx-term-in-the-r-attempt3-sfr07595",
+  "elapsed_seconds": 0.627,
+  "end": "2026-12-14T16:23:53Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 1267,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3298,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "23d2495591eac406f0b78e0886b1d4b38d05f1219fcf114875506375a0e5f2c6"
+  },
+  "returncode": 0,
+  "run_id": "04af7c23220c49b5b0f8124a8143f9bc",
+  "start": "2026-12-14T16:23:52Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-uxx-term-in-the-r",
+  "timed_out": false
+}

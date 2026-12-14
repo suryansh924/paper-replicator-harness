@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-del-2-v-term-in-t-attempt1-pm_gdp71",
+  "elapsed_seconds": 10.806,
+  "end": "2026-12-14T17:14:52Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 2940,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 1803,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 137,
+  "run_id": "813e6bc7a81e4757bd3c6c5e6ab0226f",
+  "start": "2026-12-14T17:14:41Z",
+  "stderr": "/work/run.py:51: RuntimeWarning: overflow encountered in multiply\n  du_dt = 0.1 * lap_u + lam * u - omega * v\n/work/run.py:51: RuntimeWarning: invalid value encountered in subtract\n  du_dt = 0.1 * lap_u + lam * u - omega * v\n/work/run.py:52: RuntimeWarning: overflow encountered in multiply\n  dv_dt = 0.1 * lap_v + omega * u + lam * v\n/work/run.py:52: RuntimeWarning: invalid value encountered in add\n  dv_dt = 0.1 * lap_v + omega * u + lam * v\n/work/run.py:45: RuntimeWarning: overflow encountered in square\n  A2 = u**2 + v**2\n/work/run.py:51: RuntimeWarning: overflow encountered in subtract\n  du_dt = 0.1 * lap_u + lam * u - omega * v\n/work/run.py:52: RuntimeWarning: overflow encountered in add\n  dv_dt = 0.1 * lap_v + omega * u + lam * v\n/work/run.py:29: RuntimeWarning: invalid value encountered in add\n  return (np.roll(Z, 1, axis=0) + np.roll(Z, -1, axis=0) +\n/work/run.py:29: RuntimeWarning: invalid value encountered in subtract\n  return (np.roll(Z, 1, axis=0) + np.roll(Z, -1, axis=0) +\n/work/run.py:29: RuntimeWarning: overflow encountered in divide\n  return (np.roll(Z, 1, axis=0) + np.roll(Z, -1, axis=0) +\n/work/run.py:51: RuntimeWarning: invalid value encountered in add\n  du_dt = 0.1 * lap_u + lam * u - omega * v\n/work/run.py:45: RuntimeWarning: overflow encountered in add\n  A2 = u**2 + v**2\n/work/run.py:66: RuntimeWarning: overflow encountered in multiply\n  U[:,:,k+1] = U[:,:,k] + (dt/6.0) * (k1u + 2*k2u + 2*k3u + k4u)\n/work/run.py:66: RuntimeWarning: invalid value encountered in add\n  U[:,:,k+1] = U[:,:,k] + (dt/6.0) * (k1u + 2*k2u + 2*k3u + k4u)\n/work/run.py:67: RuntimeWarning: overflow encountered in multiply\n  V[:,:,k+1] = V[:,:,k] + (dt/6.0) * (k1v + 2*k2v + 2*k3v + k4v)\n/work/run.py:67: RuntimeWarning: invalid value encountered in add\n  V[:,:,k+1] = V[:,:,k] + (dt/6.0) * (k1v + 2*k2v + 2*k3v + k4v)\n/work/run.py:62: RuntimeWarning: invalid value encountered in add\n  k2u, k2v = rhs(U[:,:,k] + 0.5*dt*k1u, V[:,:,k] + 0.5*dt*k1v)\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-coefficient-of-the-del-2-v-term-in-t",
+  "timed_out": false
+}

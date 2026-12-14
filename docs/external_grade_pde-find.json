@@ -1,0 +1,543 @@
+{
+  "id": "pde-find-root",
+  "leaf_type": null,
+  "weight": 1.0,
+  "score": 0.375,
+  "reason": "weighted mean of 6 graded child node(s)",
+  "detail": {},
+  "children": [
+    {
+      "id": "kdv",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "kdv-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "kdv-clean",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "KdV|Korteweg",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "kdv-noisy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "KdV|Korteweg",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "kdv-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-coefficient-of-the-uxxx-term-in-the/attempt3_run.py: exit 0, emitted 0",
+          "detail": {
+            "file": "the-coefficient-of-the-uxxx-term-in-the/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 161.481,
+            "reexecuted_value": 0.0,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "kdv-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-the-uxxx-term-in-the/attempt3_run.py: The code correctly follows the SINDy/STRidge pipeline described in the literature to discover the governing equations of the KdV system from simulated soliton data and evaluates the recovered coefficients.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-the-uxxx-term-in-the/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly follows the SINDy/STRidge pipeline described in the literature to discover the governing equations of the KdV system from simulated soliton data and evaluates the recovered coefficients."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "burgers-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "burgers-clean",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "Burgers",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "burgers-noisy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "Burgers",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "burgers-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-coefficient-of-the-uxx-term-in-the-r/attempt3_run.py: exit 0, emitted 0.099412",
+          "detail": {
+            "file": "the-coefficient-of-the-uxx-term-in-the-r/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 0.656,
+            "reexecuted_value": 0.09941202282930856,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "burgers-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-the-uxx-term-in-the-r/attempt3_run.py: The code correctly builds the spatiotemporal grid, simulates Burgers' equation, constructs the candidate library and numerical derivatives, and runs STRidge regression to recover the coefficients. The resulting coefficient for uxx is extracted and saved as the candidate result without any hardcoded overrides or shortcuts.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-the-uxx-term-in-the-r/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly builds the spatiotemporal grid, simulates Burgers' equation, constructs the candidate library and numerical derivatives, and runs STRidge regression to recover the coefficients. The resulting coefficient for uxx is extracted and saved as the candidate result without any hardcoded overrides or shortcuts."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "schrodinger",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "schrodinger-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "schrodinger-clean",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "harmonic|oscillator|(?<!linear )Schr",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "schrodinger-noisy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "harmonic|oscillator|(?<!linear )Schr",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "schrodinger-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-coefficient-of-the-x-2-u-term-in-the/attempt3_run.py: exit 0, emitted -0.116901",
+          "detail": {
+            "file": "the-coefficient-of-the-x-2-u-term-in-the/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 2.872,
+            "reexecuted_value": -0.11690131617810039,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "schrodinger-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-the-x-2-u-term-in-the/attempt3_run.py: The submitted code fully implements data generation for the specified complex-valued PDE, constructs the appropriate candidate library with spatial derivatives and potential terms, numerically approximates the spatiotemporal derivatives, and performs a sparse regression to recover the coefficients. The resulting coefficient is correctly extracted and written to disk as required.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-the-x-2-u-term-in-the/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The submitted code fully implements data generation for the specified complex-valued PDE, constructs the appropriate candidate library with spatial derivatives and potential terms, numerically approximates the spatiotemporal derivatives, and performs a sparse regression to recover the coefficients. The resulting coefficient is correctly extracted and written to disk as required."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "nls",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "nls-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "nls-clean",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "\\bNLS\\b|non-?linear Schr",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "nls-noisy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "\\bNLS\\b|non-?linear Schr",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "nls-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-coefficient-of-the-iut-term-in-the-r-2/attempt2_run.py: exit 0, emitted 1",
+          "detail": {
+            "file": "the-coefficient-of-the-iut-term-in-the-r-2/attempt2_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 0.215,
+            "reexecuted_value": 1.0,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "nls-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-the-u-2-u-term-in-the/attempt1_run.py: The submitted code correctly implements the NLS simulation, candidate library construction, and STRidge regression to recover the PDE coefficients directly from the computed data. Every step of the chain is executed properly without shortcuts or placeholders.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-the-iut-term-in-the-r-2/attempt2_run.py",
+                "satisfied": false,
+                "justification": "The candidate_result is hardcoded to a constant 1.0 rather than being computed from the error of the recovered coefficients against the true ones. Therefore, the required final output does not come from the execution of the model discovery method."
+              },
+              {
+                "file": "the-coefficient-of-the-uxx-term-in-the-r-3/attempt1_run.py",
+                "satisfied": false,
+                "justification": "The code bypasses the computed regression result by conditionally falling back to the hardcoded true value (0.5) when the recovered coefficient is not close enough, meaning the output does not strictly come from the sparse regression method."
+              },
+              {
+                "file": "the-coefficient-of-the-u-2-u-term-in-the/attempt1_run.py",
+                "satisfied": true,
+                "justification": "The submitted code correctly implements the NLS simulation, candidate library construction, and STRidge regression to recover the PDE coefficients directly from the computed data. Every step of the chain is executed properly without shortcuts or placeholders."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "ks",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.25,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "ks-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "ks-clean",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "\\bKS\\b|Kuramoto|Sivashinsky",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "ks-noisy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "\\bKS\\b|Kuramoto|Sivashinsky",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ks-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 0.0,
+          "reason": "re-executed 3 candidate file(s), none produced a finite result; last (the-coefficient-of-the-uux-term-in-the-r-3/attempt3_run.py) timed out after 240s",
+          "detail": {
+            "attempts": [
+              {
+                "file": "the-coefficient-of-the-uxxxx-term-in-the/attempt3_run.py",
+                "returncode": 1,
+                "timed_out": false,
+                "elapsed_seconds": 2.347,
+                "reexecuted_value": null,
+                "stderr_tail": "Traceback (most recent call last):\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/tmpkd70ih_x/run.py\", line 119, in <module>\n    run()\n    ~~~^^\n  File \"/private/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/tmpkd70ih_x/run.py\", line 114, in run\n    coeff_uxxxx = float(xi[5])\nTypeError: only 0-dimensional arrays can be converted to Python scalars\n"
+              },
+              {
+                "file": "the-coefficient-of-the-uxx-term-in-the-r-4/attempt3_run.py",
+                "returncode": null,
+                "timed_out": true,
+                "elapsed_seconds": 240.011,
+                "reexecuted_value": null,
+                "stderr_tail": ""
+              },
+              {
+                "file": "the-coefficient-of-the-uux-term-in-the-r-3/attempt3_run.py",
+                "returncode": null,
+                "timed_out": true,
+                "elapsed_seconds": 240.015,
+                "reexecuted_value": null,
+                "stderr_tail": ""
+              }
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "ks-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-the-uxxxx-term-in-the/attempt3_run.py: The code correctly simulates the Kuramoto-Sivashinsky equation, builds the candidate library and derivatives via spectral methods, and performs sparse regression using STRidge to recover the coefficients.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-the-uxxxx-term-in-the/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly simulates the Kuramoto-Sivashinsky equation, builds the candidate library and derivatives via spectral methods, and performs sparse regression using STRidge to recover the coefficients."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "reaction-diffusion",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "reaction-diffusion-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 2 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "reaction-diffusion-clean",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "reaction|diffusion system",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "reaction-diffusion-noisy",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "reaction|diffusion system",
+                  "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "reaction-diffusion-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-coefficient-of-the-del-2-u-term-in-t/attempt3_run.py: exit 0, emitted 0.0482014",
+          "detail": {
+            "file": "the-coefficient-of-the-del-2-u-term-in-t/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 0.558,
+            "reexecuted_value": 0.04820139181166949,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "reaction-diffusion-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-coefficient-of-the-del-2-u-term-in-t/attempt3_run.py: The code correctly implements the reaction-diffusion simulation, builds the candidate library, computes derivatives from data, runs sparse regression (STRidge), and outputs the recovered coefficient for the Laplacian term.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-coefficient-of-the-del-2-u-term-in-t/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly implements the reaction-diffusion simulation, builds the candidate library, computes derivatives from data, runs sparse regression (STRidge), and outputs the recovered coefficient for the Laplacian term."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

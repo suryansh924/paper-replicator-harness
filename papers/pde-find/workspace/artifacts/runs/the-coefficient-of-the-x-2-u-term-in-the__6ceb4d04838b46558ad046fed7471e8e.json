@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -0.11690131502925516,
+    "discrepancy": 0.38309868497074484,
+    "passed": false,
+    "relative_gap": 0.7661973699414897
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-the-x-2-u-term-in-the-attempt2-z2lekl15",
+  "elapsed_seconds": 2.764,
+  "end": "2026-12-14T16:27:38Z",
+  "generation": {
+    "code_commit": "2b5933f841d736a76cf7d16281f87d2af822c620",
+    "completion_tokens": 1554,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 4038,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "588f92e6e19a73e9d3690e1c9efc9a9cbc3f5348d16f466a5ade3bbc863ef128"
+  },
+  "returncode": 0,
+  "run_id": "6ceb4d04838b46558ad046fed7471e8e",
+  "start": "2026-12-14T16:27:35Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-the-x-2-u-term-in-the",
+  "timed_out": false
+}

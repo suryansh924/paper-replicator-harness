@@ -1,0 +1,697 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "reason": "The coefficient of the u_{xx} term in Burgers' equation is -\\mu, not -0.1.",
+        "subject": "the-coefficient-of-the-uxx-term-in-the-r"
+      },
+      "event": "claim_flagged",
+      "ts": "2026-12-14T16:04:15Z"
+    },
+    {
+      "detail": {
+        "reason": "The coefficient of the \\nabla^2 \\omega term in the Navier-Stokes equation is 1/Re, not 0.01.",
+        "subject": "the-coefficient-of-the-nabla-2-omega-ter"
+      },
+      "event": "claim_flagged",
+      "ts": "2026-12-14T16:04:15Z"
+    },
+    {
+      "detail": {
+        "reason": "The claim states that the coefficient of the u_t term equals 1.0, but u_t is the left-hand side time derivative whose coefficient is implicitly 1 by standard convention; more importantly, Table I Eq. 4 actually gives the KdV equation as u_t + 6u u_x + u_{xxx} = 0, where the recovered coefficient of interest for testing nonlinearity is typically the nonlinear term u u_x (which equals 6) or u_{xxx} (which equals 1), whereas the claim incorrectly specifies the u_t term.",
+        "subject": "the-coefficient-of-the-ut-term-in-the-re"
+      },
+      "event": "claim_flagged",
+      "ts": "2026-12-14T16:07:20Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-ut-term-in-the-re"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:07:20Z"
+    },
+    {
+      "detail": {
+        "head": "b87d0d88d6cf2f879e709bde3dd96c39d38ba0899f3b8202b8e02188553c35c7",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:08:58Z"
+    },
+    {
+      "detail": {
+        "head": "0cc1c33af36ae0bd65ec8fb8ba1f583be8f3ec66594c87b16dcb9f2e24821e02",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:10:51Z"
+    },
+    {
+      "detail": {
+        "head": "b501e03986603c72fc62ab74debdd8402d19d2a0f464ef5b99141af400a7c4d7",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:12:10Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-ut-term-in-the-re"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:12:10Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uux-term-in-the-r"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:12:26Z"
+    },
+    {
+      "detail": {
+        "head": "ec9be7b63aef67e795dad05abf6d873a1daaeea72fb466b3d85fad05f460f574",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:13:50Z"
+    },
+    {
+      "detail": {
+        "head": "cb890975bd2d24110694a20682bb598aa24ade78c2f7196882f36c3fe5a33407",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:15:11Z"
+    },
+    {
+      "detail": {
+        "head": "26e7c46fbb2aa021db35df380663f959f49fbc92f6941716cef0d86bb6ed0e4c",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:15:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uux-term-in-the-r"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:15:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxxx-term-in-the"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:15:55Z"
+    },
+    {
+      "detail": {
+        "head": "ebf48a49a20f0b84abb9bc821a567ea2082a33421691cbb158cbece3b87a8b0b",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:16:02Z"
+    },
+    {
+      "detail": {
+        "head": "72624a418c3ff422ea29a4cdb0dea2d3a8ebdfa48a3b9277e14207949f89a7ff",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:18:55Z"
+    },
+    {
+      "detail": {
+        "head": "612bf1d1af74c626b2bc60eb6562327f0e886ec5fda02ba4d1e16d5fb1461dce",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:21:41Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxxx-term-in-the"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:21:41Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-ut-term-in-the-re-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:22:02Z"
+    },
+    {
+      "detail": {
+        "head": "be1b583df8e1c81d95e4d82ff2dd899bb992d582b084fe8abc2a97bdcbdacfc5",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:22:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-ut-term-in-the-re-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:22:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uux-term-in-the-r-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:22:42Z"
+    },
+    {
+      "detail": {
+        "head": "5eea850b04de1a568af44257fb09021be47f6b1f6dd22c980d46557cc240c25d",
+        "seq": 10
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:22:52Z"
+    },
+    {
+      "detail": {
+        "head": "ce36cf212704a36ddbc2095bcdecc1c6a920d0c1a93d416783960d26840162fa",
+        "seq": 11
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:22:58Z"
+    },
+    {
+      "detail": {
+        "head": "6daa65fe5d4c18fd566fecdf8e65211ba0a032af030af113e239434b963761d4",
+        "seq": 12
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:23:16Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uux-term-in-the-r-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:23:16Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:23:24Z"
+    },
+    {
+      "detail": {
+        "head": "5efaad08f2187bec9698a2139407f3af512cbfc72c6d582c635574f8b2930f65",
+        "seq": 13
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:23:38Z"
+    },
+    {
+      "detail": {
+        "head": "7576c6a0f197870cf7e90cdecf7111f3e8cf2a5e326f8cdab701e3bcb7fb4176",
+        "seq": 14
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:23:44Z"
+    },
+    {
+      "detail": {
+        "head": "aa9ba7f2404debbcc1c81c702a695e4bc87319ffb121318f88fc11888766d2d7",
+        "seq": 15
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:23:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:23:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-iut-term-in-the-r"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:24:21Z"
+    },
+    {
+      "detail": {
+        "head": "5efa2f1a11e0c06fa206a81f346e88ce025dcbd547df8a1a1c7e5962df1041d3",
+        "seq": 16
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:24:37Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-iut-term-in-the-r"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:24:37Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:24:54Z"
+    },
+    {
+      "detail": {
+        "head": "8cf1e7b58d9a48b966e898919643ac5e3b94a5e769f71ec4bb69ee0708729fcf",
+        "seq": 17
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:25:09Z"
+    },
+    {
+      "detail": {
+        "head": "d8e9bad49a170229adf9913eecd35586df09ecb60cf875ddf1f931b1c2849832",
+        "seq": 18
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:25:20Z"
+    },
+    {
+      "detail": {
+        "head": "0ca6ea5a1ace5725659ad48d397e0aaf27828933c9c9024f5949f3d7e1b06e96",
+        "seq": 19
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:25:54Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:25:54Z"
+    },
+    {
+      "detail": {
+        "reason": "The paper's Table I states the Schr\u00f6dinger equation as $i u_t + \frac{1}{2} u_{xx} - \frac{x^2}{2} u = 0$, which when divided by $i$ gives $u_t = \frac{i}{2}u_{xx} - \frac{ix^2}{2}u$. Therefore, the coefficient of the $x^2 u$ term in the evolution equation for $u_t$ is $-\frac{i}{2}$ (or $-\frac{x^2}{2}$ in the unscaled form), not $-0.5$.",
+        "subject": "the-coefficient-of-the-x-2-u-term-in-the"
+      },
+      "event": "claim_flagged",
+      "ts": "2026-12-14T16:27:21Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-x-2-u-term-in-the"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:27:21Z"
+    },
+    {
+      "detail": {
+        "head": "8e4b6a9d8a7624178f687a9ea1e1cbc6557b1e41d123ca71c8e613cedb1c2e8a",
+        "seq": 20
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:27:30Z"
+    },
+    {
+      "detail": {
+        "head": "09278615408cc5214a0c4a954bb9fa791d29213b808f71aecee6d32a757ad083",
+        "seq": 21
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:27:38Z"
+    },
+    {
+      "detail": {
+        "head": "b70c490177127e07bfd1e6a285150a369ed16b4924341ca5a68e128ebdfdce04",
+        "seq": 22
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:27:45Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-x-2-u-term-in-the"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:27:45Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-iut-term-in-the-r-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:27:56Z"
+    },
+    {
+      "detail": {
+        "head": "400227b6d50851b7d5d7191df6326d443fcdd848bcae680661a2fff7933a7241",
+        "seq": 23
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:28:09Z"
+    },
+    {
+      "detail": {
+        "head": "e7a383aa1f28c25bed0f0b103a735385d42b8afff14243502928f14eaae4c186",
+        "seq": 24
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:28:15Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-iut-term-in-the-r-2"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:28:15Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:29:57Z"
+    },
+    {
+      "detail": {
+        "head": "89e3f7cd697254a9662eb5d0a9f9768597be659e0047eb0493d64fa6ac125c29",
+        "seq": 25
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:30:22Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:30:22Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-u-2-u-term-in-the"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:30:37Z"
+    },
+    {
+      "detail": {
+        "head": "68fab93ecb125718da2a44e308e2ddff2277cd40d8d6e138ed39d73e0013ca98",
+        "seq": 26
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:30:52Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-u-2-u-term-in-the"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:30:52Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-ut-term-in-the-re-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:31:08Z"
+    },
+    {
+      "detail": {
+        "head": "583ec2941bd69c636f57dd75c10986196b56c1cac599c3c81926e9c6b52410e9",
+        "seq": 27
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:35:15Z"
+    },
+    {
+      "detail": {
+        "head": "3c0befe05a64ddbd8102e0df4fd069ba9b3c8f4718b0f7f8a9d9ef6956cb61c6",
+        "seq": 28
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:39:19Z"
+    },
+    {
+      "detail": {
+        "head": "d7e851d03da77ee0fed4447d051d64930dc8158981324bb0f27e47a049f88ac7",
+        "seq": 29
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:43:33Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-ut-term-in-the-re-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:43:33Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uux-term-in-the-r-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:43:58Z"
+    },
+    {
+      "detail": {
+        "head": "9e8f7b2ddd90e4846699e9478fdab0939d1bd11638c4dd94beb0fd69fd269f8d",
+        "seq": 30
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:48:04Z"
+    },
+    {
+      "detail": {
+        "head": "0a0783008d84dc3ece2960d417b7dda9ac0877140b4b8dc7fe04e76ed6cea364",
+        "seq": 31
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:52:08Z"
+    },
+    {
+      "detail": {
+        "head": "30cffb44f8da191fc379b6eca29aecc47d08a57420caf4bbb1dff6ac7d2bee97",
+        "seq": 32
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T16:56:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uux-term-in-the-r-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T16:56:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r-4"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T16:56:30Z"
+    },
+    {
+      "detail": {
+        "head": "340bb94937d19bd554287d02b47812da9fc6b6c3ff85cbc8f1c632b4828b2441",
+        "seq": 33
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:00:43Z"
+    },
+    {
+      "detail": {
+        "head": "82ff74645b5f6e6ae7f7c5b683240c1a5775e5ca787d0e9740d8dd0f353e8bee",
+        "seq": 34
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:04:47Z"
+    },
+    {
+      "detail": {
+        "head": "a899da799250aa4e66d6a1766653f062e8484bf90bc00fd6d7a1c72181801615",
+        "seq": 35
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:08:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxx-term-in-the-r-4"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T17:08:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxxxx-term-in-the"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T17:09:07Z"
+    },
+    {
+      "detail": {
+        "head": "fcda818f4ea580aab20521fbca4864e4b15e73cfdbb0de8caf0c6739b5e3362f",
+        "seq": 36
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:09:12Z"
+    },
+    {
+      "detail": {
+        "head": "8df9eb7d95fe9e8f0ec5326b2f96b78acf5be70ffe70992d084f9cb320f93aaf",
+        "seq": 37
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:13:17Z"
+    },
+    {
+      "detail": {
+        "head": "9c4e014e106ff8eb4ff98e19f43d803eac7f79cc07fc18fa45574e8c99cadd9c",
+        "seq": 38
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:13:28Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-uxxxx-term-in-the"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T17:13:28Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-del-2-u-term-in-t"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T17:13:38Z"
+    },
+    {
+      "detail": {
+        "head": "3816a143c55561e1608981340539efa5be2d2c3f858aaba1141c3cae2c912674",
+        "seq": 39
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:13:48Z"
+    },
+    {
+      "detail": {
+        "head": "c6c3b844e50564ba35f7e9389ae2cf25edec9577a5f898734e2e3089b0681434",
+        "seq": 40
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:13:58Z"
+    },
+    {
+      "detail": {
+        "head": "fcf328aee2dd1c7f9c62a4e3f5d74ab64156c5e8487c062c8db189a23424df89",
+        "seq": 41
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:14:06Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-del-2-u-term-in-t"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T17:14:06Z"
+    },
+    {
+      "detail": {
+        "reason": "Step 5 of the spec instructs the code to report the coefficient of the \u2207^2 u (or \u2206 u) term in the recovered u equation, whereas the claim specifically concerns the coefficient of the \u2207^2 v term in the recovered v equation.",
+        "subject": "the-coefficient-of-the-del-2-v-term-in-t"
+      },
+      "event": "spec_rejected",
+      "ts": "2026-12-14T17:14:17Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-del-2-v-term-in-t"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T17:14:31Z"
+    },
+    {
+      "detail": {
+        "head": "22388ad6b6cca4913b81c77c0f4ac9fac17d0114fb1a8b4c469f472b78d5aa70",
+        "seq": 42
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:14:52Z"
+    },
+    {
+      "detail": {
+        "head": "464af23c1d88001facf5a17616f363de6866542a29247d55c289c26dbc3d13f3",
+        "seq": 43
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:15:13Z"
+    },
+    {
+      "detail": {
+        "head": "7a351f1ae9630a3ffb280e2714a4821b579aef8b7ad68ea312330965858209ba",
+        "seq": 44
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:15:23Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-del-2-v-term-in-t"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T17:15:23Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-nabla-2-omega-ter"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T17:15:36Z"
+    },
+    {
+      "detail": {
+        "head": "d9773568c7378a730142ae969ef6defd147b570dbfc89f3ad72ea8bb55e8eb79",
+        "seq": 45
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:15:47Z"
+    },
+    {
+      "detail": {
+        "head": "92328c1a855baaac8960805b4548cf865bb896217ec890f2f08251912d3940ff",
+        "seq": 46
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:15:53Z"
+    },
+    {
+      "detail": {
+        "head": "83771bccef0bd372488577be1b6f0a48cc0f93a0e66cc11e11aa1f8fd831cd2a",
+        "seq": 47
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T17:16:05Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-coefficient-of-the-nabla-2-omega-ter"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T17:16:05Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

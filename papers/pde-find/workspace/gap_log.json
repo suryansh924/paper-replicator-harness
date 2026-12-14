@@ -1,0 +1,220 @@
+{
+  "entries": [
+    {
+      "assumption_made": "Use a local polynomial interpolation of degree 5 over a stencil of 11 spatial points for computing numerical derivatives.",
+      "how_tested": "Check sensitivity of the recovered coefficients to stencil size (varying stencil points between 7 and 15) and verify that the recovered coefficient remains stable within the paper's reported error tolerance.",
+      "id": "0f225d9abf16",
+      "question": "The exact polynomial degree and number of stencil points used for polynomial interpolation of derivatives are not fully specified in the main text for the KdV example.",
+      "supporting_evidence": "Standard practices in PDE-FIND implementations and supplementary notes indicate local polynomial fitting over small sliding windows effectively suppresses noise while preserving derivative accuracy.",
+      "target_id": "the-coefficient-of-the-ut-term-in-the-re",
+      "ts": "2026-12-14T16:07:20Z"
+    },
+    {
+      "assumption_made": "Set $\\lambda = 0.1$, $\\text{tol} = 0.01$, and determine $\\kappa(\\Theta)$ dynamically via cross-validation along the Pareto front.",
+      "how_tested": "Verify that the algorithm successfully identifies the exact support set (terms: $u u_x$ and $u_{xxx}$) without extraneous terms across a range of $\\lambda \\in [10^{-5}, 1]$ and $\\text{tol} \\in [0.001, 0.1]$.",
+      "id": "80094970bfdf",
+      "question": "The specific numerical values for the regularization parameter $\\lambda$, threshold tolerance $\\text{tol}$, and Pareto penalty weight $\\kappa(\\Theta)$ are not explicitly listed in the text table for the KdV equation.",
+      "supporting_evidence": "The published GitHub repository (snagcliffs/PDE-FIND) default parameter search ranges for similar Hamiltonian PDEs yield robust convergence to the correct sparse vector support.",
+      "target_id": "the-coefficient-of-the-ut-term-in-the-re",
+      "ts": "2026-12-14T16:07:20Z"
+    },
+    {
+      "assumption_made": "lambda = 1e-5 and tol = 0.1 are used as default sparse regression hyperparameters.",
+      "how_tested": "Check recovery stability across a logarithmic sweep of lambda in [1e-8, 1e-3] and tol in [0.01, 0.5].",
+      "id": "0511618d74d4",
+      "question": "What exact values of the hyperparameters lambda (ridge penalty) and tol (threshold) are used in the STRidge algorithm for the KdV equation?",
+      "supporting_evidence": "Standard sparse identification implementations for PDE-FIND use small ridge penalties and moderate thresholds to isolate integer-like coefficients.",
+      "target_id": "the-coefficient-of-the-uux-term-in-the-r",
+      "ts": "2026-12-14T16:12:26Z"
+    },
+    {
+      "assumption_made": "Construct a two-soliton solution or combine two separate single-soliton simulations with distinct amplitudes $c_1$ and $c_2$ (e.g., $c_1 = 1$, $c_2 = 2$) sampled over $x \\in [-30, 30]$ ($n=512$) and $t \\in [0, 20]$ ($m=201$).",
+      "how_tested": "Verify that the recovered coefficient matrix successfully eliminates the spurious advection term in favor of the full KdV balance across varying noise realizations.",
+      "id": "5e85cda818b8",
+      "question": "The exact initial amplitudes and superposition formula for generating the multi-soliton KdV data set are not explicitly detailed in the text beyond mentioning 'more than a single initial amplitude' and referring to the single-soliton form u(x,t) = (c/2) sech^2(sqrt(c/2)(x - ct - x0)).",
+      "supporting_evidence": "The paper explicitly notes that multiple initial amplitudes are required to distinguish KdV from the linear wave equation, and lists the exact grid dimensions in Table I.",
+      "target_id": "the-coefficient-of-the-uxxx-term-in-the",
+      "ts": "2026-12-14T16:15:55Z"
+    },
+    {
+      "assumption_made": "Use standard default hyperparameters for STRidge ($\\lambda = 0.1$ or tuned via L-curve/Pareto analysis, `tol` decreasing iteratively from $1.0$ to $0.01$) and a polynomial interpolation window of 5 to 7 points for numerical derivatives.",
+      "how_tested": "Check the stability of the recovered coefficients against small perturbations in `tol` and $\\lambda$, ensuring the active set remains invariant.",
+      "id": "ace711771d34",
+      "question": "The exact values of the hyperparameters $\\lambda$, `tol`, `iters`, and the polynomial degree/stencil size used for polynomial interpolation differentiation are not fully specified in the main text for the KdV row of Table I.",
+      "supporting_evidence": "Standard implementations provided in the authors' public repository (PDE-FIND GitHub repository) default to these smoothing and thresholding parameter ranges for low-noise PDE recovery.",
+      "target_id": "the-coefficient-of-the-uxxx-term-in-the",
+      "ts": "2026-12-14T16:15:55Z"
+    },
+    {
+      "assumption_made": "lambda = 0.05 and tol = 0.1 are assumed as standard default hyperparameters for the iterative thresholding loop.",
+      "how_tested": "Check the stability of the recovered coefficient across a range of lambda values spanning orders of magnitude [1e-5, 0.1].",
+      "id": "3d8d0e0216f7",
+      "question": "What are the exact values of the hyperparameters lambda (ridge penalty) and tol (threshold) used in the STRidge algorithm for the Burgers equation recovery?",
+      "supporting_evidence": "The published code repository (https://github.com/snagcliffs/PDE-FIND) uses similar default parameter ranges for cleaning and identifying sparse PDE coefficients.",
+      "target_id": "the-coefficient-of-the-ut-term-in-the-re-2",
+      "ts": "2026-12-14T16:22:02Z"
+    },
+    {
+      "assumption_made": "A standard viscous Burgers equation simulation with $\\nu = 0.1$ (or default paper benchmark settings) solved via spectral methods or high-order time-stepping (e.g., fourth-order Runge-Kutta with periodic or decaying boundary conditions) on the specified $256 \\times 101$ grid.",
+      "how_tested": "Check sensitivity of the recovered $uu_x$ coefficient to variations in the underlying synthetic trajectory generator and verify that the recovered coefficient remains within the reported error bound (0.15%).",
+      "id": "cc1cd5539fe7",
+      "question": "What specific initial condition, viscosity parameter $\\nu$, and numerical solver/time-stepping scheme were used to generate the synthetic Burgers equation dataset since Table I only specifies domain boundaries and grid dimensions?",
+      "supporting_evidence": "The paper defines the Burgers row in Table I with $x \\in [-8, 8]$, $n=256$, $t \\in [0, 10]$, $m=101$, and form $u_t + uu_x - \\nu u_{xx} = 0$, implying standard baseline parameter choices customary in PDE-FIND code implementations.",
+      "target_id": "the-coefficient-of-the-uux-term-in-the-r-2",
+      "ts": "2026-12-14T16:22:42Z"
+    },
+    {
+      "assumption_made": "lambda = 0.01 and tol = 0.1 are used as standard defaults for sparse recovery convergence in PDE-FIND.",
+      "how_tested": "Check the sensitivity of the recovered $u_{xx}$ coefficient against variations in lambda and tol around these default orders of magnitude.",
+      "id": "ec1f9095d91d",
+      "question": "What exact values of regularization parameter lambda and tolerance tol are used in the STRidge algorithm for the Burgers' equation case?",
+      "supporting_evidence": "Standard implementations in the public GitHub repository (snagcliffs/PDE-FIND) use similar hyperparameter settings for recovering clean PDE coefficients.",
+      "target_id": "the-coefficient-of-the-uxx-term-in-the-r",
+      "ts": "2026-12-14T16:23:24Z"
+    },
+    {
+      "assumption_made": "lambda = 0.001 and tol = 0.1, tuned iteratively until the correct sparse support is recovered.",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in lambda and tol across orders of magnitude.",
+      "id": "cab6b4358118",
+      "question": "What exact values of regularization parameter lambda and threshold tol are used in the STRidge algorithm for the Schr\u00f6dinger equation case?",
+      "supporting_evidence": "Standard sparse regression practice for PDE-FIND where small regularization and moderate thresholds successfully isolate integer-like physical coefficients.",
+      "target_id": "the-coefficient-of-the-iut-term-in-the-r",
+      "ts": "2026-12-14T16:24:21Z"
+    },
+    {
+      "assumption_made": "A standard central finite difference or local polynomial fitting stencil of width 5 is used to compute $u_{xx}$.",
+      "how_tested": "Verify parameter recovery error stability under variation of the polynomial stencil width (e.g., testing widths 5, 7, and 9).",
+      "id": "f7acd762f57e",
+      "question": "The paper states that polynomial interpolation is used for numerical derivatives and refers to Supplementary Materials for exact degrees and stencil sizes.",
+      "supporting_evidence": "Local polynomial interpolation with small stencils is standard for recovering clean derivatives in PDE-FIND implementations.",
+      "target_id": "the-coefficient-of-the-uxx-term-in-the-r-2",
+      "ts": "2026-12-14T16:24:54Z"
+    },
+    {
+      "assumption_made": "lambda = 0.001, tol = 0.01, and iters = 10 are used as standard default parameters for STRidge implementations in the PDE-FIND codebase.",
+      "how_tested": "Check sensitivity of the recovered coefficients to variations in lambda and tolerance across orders of magnitude.",
+      "id": "dd1c5c389a18",
+      "question": "What are the exact numerical values for the STRidge hyperparameters (ridge penalty lambda, tolerance tol, and iteration count) used during the sparse regression for the Schr\u00f6dinger equation?",
+      "supporting_evidence": "Standard configurations provided in the open-source PDE-FIND repository (https://github.com/snagcliffs/PDE-FIND) employ these default hyperparameter ranges for clean benchmark systems.",
+      "target_id": "the-coefficient-of-the-x-2-u-term-in-the",
+      "ts": "2026-12-14T16:27:21Z"
+    },
+    {
+      "assumption_made": "A local polynomial fit of degree 5 using a stencil of 11 neighboring spatial points is employed.",
+      "how_tested": "Verify that differentiation error remains below the noise floor of the data and compare coefficient recovery stability against standard finite differences.",
+      "id": "0825dd801754",
+      "question": "What specific polynomial degree and stencil size are used for polynomial interpolation numerical differentiation?",
+      "supporting_evidence": "The paper notes that polynomial interpolation is used to bypass noise problems in finite differences, and 5th-order polynomials over small stencils are standard robust defaults in the authors' published code.",
+      "target_id": "the-coefficient-of-the-x-2-u-term-in-the",
+      "ts": "2026-12-14T16:27:21Z"
+    },
+    {
+      "assumption_made": "Standard soliton initial condition $u(x,0) = \\operatorname{sech}(x)$ integrated using a standard Fourier spectral method with integrating factor (fourth-order Runge-Kutta, dt = 0.001).",
+      "how_tested": "Check that the resulting spatiotemporal grid data yields a coefficient recovery error within the tolerances specified in Table I.",
+      "id": "7e767bcae02a",
+      "question": "What exact initial condition and split-step Fourier integration parameters were used to generate the synthetic NLS space-time data $u(x, t)$ over $x \\in [-5, 5]$ and $t \\in [0, \\pi]$?",
+      "supporting_evidence": "Standard generation method for NLS data in similar PDE-FIND benchmark implementations.",
+      "target_id": "the-coefficient-of-the-iut-term-in-the-r-2",
+      "ts": "2026-12-14T16:27:56Z"
+    },
+    {
+      "assumption_made": "A local polynomial fit using 5 to 7 neighboring grid points.",
+      "how_tested": "Verify that derivative residuals are minimized and match the clean data derivative accuracy described in the supplementary notes.",
+      "id": "227eb939d905",
+      "question": "What specific polynomial degree and stencil size were used for the polynomial interpolation numerical derivatives?",
+      "supporting_evidence": "Standard practice for smoothing and differentiation in the PDE-FIND codebase.",
+      "target_id": "the-coefficient-of-the-iut-term-in-the-r-2",
+      "ts": "2026-12-14T16:27:56Z"
+    },
+    {
+      "assumption_made": "Use standard small values for $\\lambda$ (e.g., $10^{-5}$) and an iterative thresholding tolerance schedule starting around $0.1$ down to $10^{-3}$ until the correct sparse structure is recovered.",
+      "how_tested": "Check the sensitivity of the recovered coefficient to variations in $\\lambda$ and $\\text{tol}$, ensuring the correct active term structure remains stable.",
+      "id": "3ed177a967f7",
+      "question": "What specific values for the regularization parameter $\\lambda$ and thresholding tolerance $\\text{tol}$ are used in the STRidge algorithm for the NLS system?",
+      "supporting_evidence": "Standard practice in sparse regression algorithms like STRidge where hyperparameters are tuned to balance residual error and model sparsity.",
+      "target_id": "the-coefficient-of-the-uxx-term-in-the-r-3",
+      "ts": "2026-12-14T16:29:57Z"
+    },
+    {
+      "assumption_made": "Lambda and tol are chosen via standard hyperparameter tuning or default small values (e.g., lambda = 0.01, tol = 0.1) sufficient to recover the exact sparse support without altering the coefficient values.",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in lambda and tol over orders of magnitude around the chosen default.",
+      "id": "6b67db551fef",
+      "question": "What exact values of regularization parameter lambda and hard threshold tolerance tol are used in the STRidge algorithm for the NLS equation?",
+      "supporting_evidence": "The paper outlines the general STRidge algorithm structure and Pareto selection criterion in text and Algorithm 1, but omits specific numerical hyperparameters for individual equations in Table I.",
+      "target_id": "the-coefficient-of-the-u-2-u-term-in-the",
+      "ts": "2026-12-14T16:30:37Z"
+    },
+    {
+      "assumption_made": "Use standard random or periodic initial conditions integrated via an Exponential Time Differencing fourth-order Runge-Kutta (ETDRK4) scheme with a fine time step.",
+      "how_tested": "Check that the resulting space-time data yields stable derivative evaluations and that the recovered sparse coefficients successfully identify the correct active terms with low residual error.",
+      "id": "f793d71fda86",
+      "question": "What initial condition and numerical time-stepping integrator were used to generate the synthetic Kuramoto-Sivashinsky data $u(x,t)$ on $x \\in [0, 100], t \\in [0, 100]$?",
+      "supporting_evidence": "The paper specifies the exact grid dimensions ($n=1024$, $m=251$, spatial interval $[0, 100]$, temporal interval $[0, 100]$), which uniquely constrain the spatial resolution and data matrix shape fed into PDE-FIND.",
+      "target_id": "the-coefficient-of-the-ut-term-in-the-re-3",
+      "ts": "2026-12-14T16:31:08Z"
+    },
+    {
+      "assumption_made": "A standard 5-point local polynomial fit is used for derivative estimation across the grid.",
+      "how_tested": "Check sensitivity of the recovered $u_{xx}$ coefficient by varying the stencil size between 3 and 11 points.",
+      "id": "2fc754eb703f",
+      "question": "What exact polynomial degree and number of stencil points are used for computing spatial and temporal derivatives via polynomial interpolation?",
+      "supporting_evidence": "The paper mentions using polynomial interpolation for differentiating data but defers exact parameters to supplementary materials.",
+      "target_id": "the-coefficient-of-the-uxx-term-in-the-r-4",
+      "ts": "2026-12-14T16:56:30Z"
+    },
+    {
+      "assumption_made": "Use polynomial interpolation with a window size of 5-7 points and default/tuned ridge parameters ($\\lambda = 0.1$, tolerance adjusted via Pareto sweep) as standard in the PDE-FIND codebase for the KS example.",
+      "how_tested": "Check sensitivity of the recovered $u_{xxxx}$ coefficient against variations in interpolation stencil size and $\\lambda$.",
+      "id": "3d5fa832c5b1",
+      "question": "What specific polynomial degree and number of stencil points are used for polynomial interpolation of derivatives, and what exact values of lambda and tolerance are used for STRidge on the Kuramoto-Sivashinsky system?",
+      "supporting_evidence": "The paper states that polynomial interpolation is used for derivatives and references the GitHub repository (https://github.com/snagcliffs/PDE-FIND) for specific algorithmic implementations.",
+      "target_id": "the-coefficient-of-the-uxxxx-term-in-the",
+      "ts": "2026-12-14T17:09:07Z"
+    },
+    {
+      "assumption_made": "Include up to cubic terms in $u, v$ and up to second-order spatial derivatives ($u_{xx}, u_{yy}, v_{xx}, v_{yy}$), matching the functional form present in the governing equations.",
+      "how_tested": "Check whether the true sparsity pattern is successfully recovered without spurious terms across varying SVD filtering thresholds.",
+      "id": "4b036e8e447d",
+      "question": "The exact polynomial degree and maximum derivative order included in the library $\\Theta$ for the reaction-diffusion system are not exhaustively listed in the text.",
+      "supporting_evidence": "The reaction-diffusion system equations contain terms up to cubic degree ($A^2 u = (u^2+v^2)u$) and Laplacian diffusion terms (second derivatives), which standard libraries for this paper's implementation cover.",
+      "target_id": "the-coefficient-of-the-del-2-u-term-in-t",
+      "ts": "2026-12-14T17:13:38Z"
+    },
+    {
+      "assumption_made": "Use a fixed default random seed (e.g., seed 0) for reproducibility.",
+      "how_tested": "Run multiple realizations with different random seeds to evaluate sensitivity and variance of the recovered coefficient around the expected value.",
+      "id": "c306e1839514",
+      "question": "The exact random seed for the $1.14\\%$ subsampling and $0.5\\%$ noise generation is unspecified.",
+      "supporting_evidence": "Standard numerical practice when random subsampling and synthetic noise addition are unspecified in source text.",
+      "target_id": "the-coefficient-of-the-del-2-u-term-in-t",
+      "ts": "2026-12-14T17:13:38Z"
+    },
+    {
+      "assumption_made": "Used a standard local polynomial fitting window (e.g., 5 to 7 points) with no SVD truncation given the low noise level (0.5%).",
+      "how_tested": "Check sensitivity of the recovered $\\nabla^2 v$ coefficient to variations in the stencil size (e.g., 5 vs 7 points) and polynomial degree.",
+      "id": "8a6bcf81792a",
+      "question": "What specific polynomial degree, window size, and singular value decomposition (SVD) filtering threshold were used for numerical differentiation via polynomial interpolation?",
+      "supporting_evidence": "The paper notes that numerical derivatives are computed via polynomial interpolation and mentions SVD filtering is used 'in some cases' (see Supplementary Materials), implying standard default choices suffice for low-noise regimes.",
+      "target_id": "the-coefficient-of-the-del-2-v-term-in-t",
+      "ts": "2026-12-14T17:14:31Z"
+    },
+    {
+      "assumption_made": "Initialized STRidge with $\\lambda = 0.05$ and a tolerance decrement schedule starting at $\\text{tol} = 0.1$ down to convergence over 10 iterations.",
+      "how_tested": "Verify that the recovered sparse model structure matches the expected active terms and that the coefficient values stabilize across a range of initial tolerances.",
+      "id": "557dfe465025",
+      "question": "What exact initial parameters ($\\lambda$, tolerance sequence, and iteration count) were used in the STRidge algorithm for the reaction-diffusion system?",
+      "supporting_evidence": "Standard implementation practice for PDE-FIND published in the authors' open-source repository (https://github.com/snagcliffs/PDE-FIND).",
+      "target_id": "the-coefficient-of-the-del-2-v-term-in-t",
+      "ts": "2026-12-14T17:14:31Z"
+    },
+    {
+      "assumption_made": "A local polynomial sliding-window fit (e.g., degree 3 or 4 over a 5-to-7 point stencil) is used to compute derivatives.",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in polynomial degree (e.g., degrees 2 through 4) and stencil width.",
+      "id": "e2c1535a3916",
+      "question": "What exact polynomial degree and stencil size are used for the polynomial interpolation numerical differentiation on the 2D Navier-Stokes grid?",
+      "supporting_evidence": "The paper notes that polynomial interpolation is used for differentiating noisy data depending on the degree and number of points, standard in PDE-FIND implementations.",
+      "target_id": "the-coefficient-of-the-nabla-2-omega-ter",
+      "ts": "2026-12-14T17:15:36Z"
+    }
+  ]
+}

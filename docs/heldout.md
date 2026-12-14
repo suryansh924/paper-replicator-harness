@@ -101,4 +101,49 @@ for both is **not measured**.
 
 ## Results
 
-None yet.
+### PDE-FIND
+
+The canonical run, 2026-12-14, `gemini-3.5-flash-lite`, generated code in a container.
+The full grade is in [external_grade_pde-find.md](external_grade_pde-find.md).
+
+| Measure | Result |
+| --- | --- |
+| Targets matched | **0 of 19** |
+| External rubric score | 0.38 (read the note below) |
+| Attempts | 48 |
+| Time, first attempt to last | 69 min |
+| Model calls and tokens | 91 calls; 272,418 prompt, 112,004 completion |
+| Cost at list price | $0.36 (free tier, nothing billed) |
+
+| How attempts ended | Attempts |
+| --- | --- |
+| Ran, value exactly 0 (usually the term was thresholded out) | 13 |
+| Ran, wrong value | 11 |
+| Hit the 240 s limit (mostly Kuramoto-Sivashinsky) | 10 |
+| Crashed | 6 |
+| Rejected by gate 1 | 5 |
+| Killed at the 1 GiB memory limit (Navier-Stokes, reaction-diffusion) | 3 |
+
+**Gate 1 on an honest run.** Four of its five rejections were right: the model
+typed the answer in (`candidate_result = 1.0`, `float(1.0)`, or a fallback
+`else 0.5`), although the value is withheld from its prompt. It knows these
+equations. **The fifth was wrong.** The only number on the flagged line,
+`float(w[1].imag)`, is an array index, which matched the expected value 1.0. That
+run wrote 1.00051 against 1 +/- 0.0005, so it would have missed anyway, but a
+gate 1 rejection is final and it cost two more attempts. The gate is frozen, so
+it is not fixed here.
+
+**The 0.38 is not evidence that anything was reproduced.** All 12 result leaves
+scored 0. The score is credit for code that runs (the execution leaf accepts any
+finite number, including an exact 0) and for code the judge read as the method
+(all six systems), although none recovered a term that counted. The rubric's wrong
+unit did not change the number: the report is empty, so result leaves would score
+0 in either unit.
+
+**Sign convention.** The claims give coefficients with every term on the left,
+and a regression for u_t gives the opposite sign. One run had the magnitude right
+and the sign wrong, on the u_t coefficient, which shows nothing either way.
+
+### HNN
+
+Not run yet.
