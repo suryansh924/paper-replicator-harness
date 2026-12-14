@@ -134,3 +134,38 @@ def test_doubted_claim_is_still_registered_and_flagged(tmp_path):
     events = [e for e in ws.read_ledger()["history"] if e["event"] == "claim_flagged"]
     assert events[0]["detail"]["subject"] == rows[1]["id"]
     assert events[0]["detail"]["reason"] == "paper has xz, not xy"
+
+
+def test_a_claim_covering_several_numbers_becomes_one_target_each(tmp_path):
+    pdf = tmp_path / "paper.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    aggregate = _numeric_target("all rate constants are recovered", parent="the model is identified")
+    aggregate["quantities"] = [
+        {"name": "the coefficient of u in du/dt", "expected": -4.0, "atol": 0.08},
+        {"name": "the coefficient of v in du/dt", "expected": 2.0, "atol": 0.04},
+    ]
+    single = _numeric_target("one number")
+    single["quantities"] = [{"name": "one number", "expected": 10.0, "atol": 0.01}]
+    llm = _FakeLLM(_payload([aggregate, single]))
+
+    targets = te.extract_targets(pdf, llm=llm)
+
+    assert [t["claim_text"] for t in targets] == [
+        "the coefficient of u in du/dt equals -4.0",
+        "the coefficient of v in du/dt equals 2.0",
+        "one number",
+    ]
+    assert targets[1]["acceptance_rule"] == {"type": "tolerance", "expected": 2.0, "atol": 0.04}
+    assert all(t["parent_claim"] for t in targets)
+
+    ws = Workspace(tmp_path / "ws")
+    ws.init_workspace(paper_source="p.pdf", paper_hash="0" * 64)
+    rows = te.write_targets(ws, targets)
+    assert len({row["id"] for row in rows}) == 3
+
+
+def test_a_quantity_without_its_own_tolerance_is_an_error(tmp_path):
+    target = _numeric_target()
+    target["quantities"] = [{"name": "a", "expected": 1.0, "atol": 0.1}, {"name": "b", "expected": 2.0}]
+    with pytest.raises(ValueError, match="atol"):
+        te.split_quantities([target])

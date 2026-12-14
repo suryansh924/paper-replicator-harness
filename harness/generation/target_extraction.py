@@ -69,6 +69,14 @@ A reader of claim_text alone must be able to name the exact one scalar that
 acceptance_rule.expected refers to: which equation, which term. If a sentence
 covers several scalars, split it into one target each.
 
+Also give every numeric target "quantities": the list of EVERY scalar its claim
+covers, including ones the sentence does not name one by one. "All rate
+constants of the fitted model are within 2% of the true values" covers one
+quantity per rate constant. Each entry has its own "name" (system, equation and
+term, readable on its own), "expected" and "atol". A target about one number
+has exactly one entry. A target with several entries is split into one target
+per entry after your reply.
+
 Return ONLY a JSON object (no markdown fences, no commentary) with this
 exact shape:
 
@@ -79,6 +87,7 @@ exact shape:
       "claim_text": "the specific, self-contained, checkable leaf claim",
       "source_location": "e.g. Section 3.2, Eq. 7, Table 1",
       "kind": "numeric | distributional | structural | visual",
+      "quantities": [{"name": "...", "expected": 0.0, "atol": 0.0}],
       "acceptance_rule": {
         "type": "tolerance",
         "expected": 0.0,
@@ -135,6 +144,29 @@ def _complete_json(llm: LLMClient, pdf_path: Path, prompt: str, tries: int = 3) 
     raise AssertionError("unreachable")
 
 
+def split_quantities(targets: list[dict]) -> list[dict]:
+    """One target per scalar. A claim listing several numbers would otherwise
+    be graded on one of them, and the rest would never be targeted. A target
+    listing one quantity, or none, is returned as it was."""
+    leaves = []
+    for target in targets:
+        quantities = target.get("quantities") or []
+        if len(quantities) < 2:
+            leaves.append(target)
+            continue
+        for quantity in quantities:
+            name, expected, atol = (quantity.get(k) for k in ("name", "expected", "atol"))
+            if not name or not all(isinstance(v, (int, float)) for v in (expected, atol)):
+                raise ValueError(f"quantity needs a name, expected and atol: {quantity!r}")
+            leaves.append({
+                **{k: v for k, v in target.items() if k != "quantities"},
+                "claim_text": f"{name} equals {expected}",
+                "kind": "numeric",
+                "acceptance_rule": {"type": "tolerance", "expected": expected, "atol": atol},
+            })
+    return leaves
+
+
 def extract_targets(pdf_path: Path, llm: LLMClient | None = None) -> list[dict]:
     """Single LLM call against the paper PDF; returns the parsed leaf
     target list. Does not touch the workspace — see write_targets."""
@@ -147,7 +179,7 @@ def extract_targets(pdf_path: Path, llm: LLMClient | None = None) -> list[dict]:
         missing = _REQUIRED_LEAF_FIELDS - t.keys()
         if missing:
             raise ValueError(f"extracted target missing fields {sorted(missing)}: {t!r}")
-    return targets
+    return split_quantities(targets)
 
 
 def _slugify(text: str, max_len: int = 40) -> str:
