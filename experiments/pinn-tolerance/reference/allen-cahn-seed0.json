@@ -1,0 +1,21 @@
+{
+  "problem": "allen-cahn",
+  "seed": 0,
+  "relative_l2": 0.020969915394277547,
+  "device": "cpu",
+  "precision": "float32",
+  "max_iter": 50000,
+  "seconds": 729.7,
+  "torch": "2.15.0",
+  "settings": {
+    "optimizer": "scipy L-BFGS-B, maxcor=50, maxls=50, ftol=eps, gtol=1e-9",
+    "init": "Glorot normal weights, zero biases",
+    "inputs": "scaled to [-1, 1]",
+    "sampling": "Latin hypercube collocation; data points drawn from the reference grid",
+    "test_grid": "continuous: whole space-time grid; discrete: the final time",
+    "schrodinger_norm": "relative L2 of |h|"
+  },
+  "iterations": 8958,
+  "final_loss": 0.25205323100090027,
+  "stopped": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+}

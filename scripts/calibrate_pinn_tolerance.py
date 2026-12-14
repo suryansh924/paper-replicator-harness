@@ -84,6 +84,10 @@ def report() -> str:
         "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     data = calibration()
+    if any("std" not in c for c in data.values()):
+        lines[2:2] = ["**Not finished.** No tolerance has been changed and PINN-I has not been rerun: "
+                      "five seeds of each problem need more compute than the machine used has. The "
+                      "seeds below are all that ran, too few to set anything.", ""]
     for target_id, c in data.items():
         n = len(c["errors"])
         if "std" not in c:

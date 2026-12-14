@@ -1,0 +1,12 @@
+{
+ "paper": "pinn-1",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 204,
+ "finished": false,
+ "usage": {
+  "calls": 3,
+  "prompt_tokens": 27645,
+  "completion_tokens": 5189
+ }
+}

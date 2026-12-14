@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A warm-start phase of 10,000 Adam steps with a learning rate of $10^{-3}$ is executed prior to launching the L-BFGS optimizer.",
+      "how_tested": "Check that the initial loss plateau is successfully escaped and that varying Adam warm-stop steps between 5,000 and 15,000 does not significantly alter the final error magnitude.",
+      "id": "45687b007749",
+      "question": "The paper specifies using L-BFGS for optimization but does not state an initialization or warm-start schedule.",
+      "supporting_evidence": "Standard deep learning practice for physics-informed neural networks utilizing tanh activation functions and stiffness-prone second-order PDE residuals to avoid stalling in local minima during early training iterations.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-12-14T14:16:56Z"
+    },
+    {
+      "assumption_made": "A two-phase training schedule is used: 5,000 steps of Adam with learning rate $1.0 \\times 10^{-3}$ for warm-start, followed by L-BFGS optimization running to convergence with a maximum of 50,000 iterations.",
+      "how_tested": "Verify that training loss drops smoothly without getting trapped in high-error local minima, and check the sensitivity of the final relative $L_2$ error to variations in the Adam step count (e.g., 2,000 vs 10,000 steps).",
+      "id": "5b124d6c4cb0",
+      "question": "The paper specifies using L-BFGS for optimization but does not provide an explicit initialization or warm-start schedule for training a 101-output network with 4 layers and 200 neurons per layer on a 100-stage implicit Runge-Kutta system.",
+      "supporting_evidence": "Standard deep learning practice for physics-informed neural networks with stiff second-order spatial derivatives and deep architectures requires first-order gradient descent pre-training to escape poor initial parameter configurations before second-order quasi-Newton refinement.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+      "ts": "2026-12-14T14:45:28Z"
+    },
+    {
+      "assumption_made": "Standard Gauss-Legendre quadrature nodes and weights of order $2q$ on the interval $[0, 1]$ are used to define the collocation points and coefficients for the $q$-stage implicit Runge-Kutta method.",
+      "how_tested": "Compare the resulting temporal integration accuracy against known test cases and verify stability for $\\Delta t = 0.8$.",
+      "id": "6cdd69555db6",
+      "question": "The paper states that the Runge-Kutta stages use $q = 100$ but does not explicitly state the exact abscissas $c_j$ and weights $a_{ij}, b_j$ beyond referencing classical implicit Runge-Kutta schemes.",
+      "supporting_evidence": "Gauss-Legendre implicit Runge-Kutta methods are the canonical maximum-order (A-stable) implicit Runge-Kutta schemes used in high-order time-stepping and spectral collocation literature.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-3",
+      "ts": "2026-12-14T14:45:28Z"
+    }
+  ]
+}

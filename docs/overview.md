@@ -78,6 +78,10 @@ OpenRouter (SINDy 4 of 5 on the earlier target set) and Qwen3.8-Max on Modal
 - On harness data, SINDy matched 5 of 6, including all four Lorenz targets
   against the drawn constants ([pages](site/sindy-hidden-data.html),
   `experiments/hidden-data/`).
+- PINN-I repeats were stopped after one finished run (0 of 4): the machine used
+  cannot train these networks in the time allowed, and 13 of 19 attempts hit the
+  240 s limit. The seed-spread tolerance calibration was stopped for the same
+  reason ([pinn_tolerance.md](pinn_tolerance.md)); no tolerance changed.
 - Repeated runs, two backbones: [repeats.md](repeats.md). The earlier study,
   before harness data, is [repeated_runs.md](repeated_runs.md): 19 of 24.
 

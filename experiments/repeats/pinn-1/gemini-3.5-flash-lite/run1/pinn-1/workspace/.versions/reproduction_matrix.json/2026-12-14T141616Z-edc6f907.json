@@ -1,0 +1,20 @@
+{
+  "targets": [
+    {
+      "acceptance_rule": {
+        "atol": 5e-05,
+        "expected": 0.00067,
+        "type": "tolerance"
+      },
+      "attempts": 0,
+      "claim_text": "the relative L2-norm prediction error for the continuous time model of Burgers' equation using Nu = 100 and Nf = 10000 equals 0.00067 (supports: Physics informed neural networks accurately infer solutions to continuous-time nonlinear partial differential equations such as Burgers' equation)",
+      "failure_reason": null,
+      "id": "the-relative-l2-norm-prediction-error-fo",
+      "kind": "numeric",
+      "max_attempts": 5,
+      "report_location": null,
+      "source_location": "Section 2.1, Page 7, Figure 1 caption",
+      "status": "pending"
+    }
+  ]
+}

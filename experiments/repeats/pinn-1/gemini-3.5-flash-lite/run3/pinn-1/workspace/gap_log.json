@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A warm-start phase consisting of 10,000 steps of Adam with a learning rate of $10^{-3}$, followed by L-BFGS-B optimization to convergence, is utilized.",
+      "how_tested": "Check sensitivity of the final relative $L_2$-norm error to variations in the Adam step count (e.g., 5,000 vs 20,000 steps) and L-BFGS iteration limits.",
+      "id": "90269dc81cdd",
+      "question": "The paper specifies using L-BFGS to optimize the loss function but does not detail an initialization or warm-start procedure for training the 9-layer tanh network on the Burgers' PDE residual.",
+      "supporting_evidence": "Standard implementation practice for PINNs in TensorFlow/PyTorch (including the official repository by the authors) frequently employs an initial Adam pre-training phase to overcome ill-conditioned gradient landscapes near random initialization before switching to L-BFGS.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-12-14T15:06:46Z"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T14:16:43Z"
+    },
+    {
+      "detail": {
+        "head": "6228b794cfd8986ef7a2645190730ded19f0c5d1c8cd6571abfa082b7e609388",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:33:05Z"
+    },
+    {
+      "detail": {
+        "head": "918538338cbfcd9564e51ed3fefce3b70e5a044440487ba2e8ed443734477e27",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:37:12Z"
+    },
+    {
+      "detail": {
+        "head": "59412d2f2f2d2774eb1b72118fcf02c328ef8076c8e575cdfba7fcb792040fc5",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:39:42Z"
+    },
+    {
+      "detail": {
+        "head": "1c5bbaca3e1dfa0fcb30ec1bf17062c8d0656da8bbcd3d30e68b4bc2e42145da",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:43:49Z"
+    },
+    {
+      "detail": {
+        "head": "cb5e781a67b741d37d46326c2019e110cd4491b0b5eb605d2a02a86aacb4c0c2",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:46:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T14:46:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T14:46:59Z"
+    },
+    {
+      "detail": {
+        "head": "33e4564f9baa3a62d6ceae39be465c338c2ac249cb2c09ed0a0e54829509d947",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:51:17Z"
+    },
+    {
+      "detail": {
+        "head": "746de9cb1128325a01c2ab575bdafd2de065bbfc5f01eaebb4daa4b23e55f1e7",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:55:44Z"
+    },
+    {
+      "detail": {
+        "head": "5cc4080c4e4c06422c4953d86cc60b532e8e75ac98f30f9ab1ce5474b80e9f76",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T15:02:58Z"
+    },
+    {
+      "detail": {
+        "head": "de21d3403933374eba36112be5c5b16c68167a402b155a558d3fce0ffc38082a",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T15:07:05Z"
+    },
+    {
+      "detail": {
+        "reason": "run stopped by hand: PINN training is too heavy for this machine; not resumed",
+        "target_id": "the-relative-l2-norm-prediction-error-fo-2"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-12-14T15:09:35Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

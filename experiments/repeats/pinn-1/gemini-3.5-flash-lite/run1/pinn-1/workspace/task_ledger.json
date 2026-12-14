@@ -1,0 +1,115 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T14:16:56Z"
+    },
+    {
+      "detail": {
+        "head": "893080e6c82c1162ccd31cff077579852dde85635edd5db9001c04c1506893d3",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:22:31Z"
+    },
+    {
+      "detail": {
+        "head": "434ccc984724feaf78b1cf18b3108797e0fd2c09aaf75dc7dbbf8fd827af2270",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:33:26Z"
+    },
+    {
+      "detail": {
+        "head": "fd416dbbecae7be13cc5fda25822e71bd01b1baab74d0656f4d13e6e1acdd440",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:36:25Z"
+    },
+    {
+      "detail": {
+        "head": "42f692aac69a7f8afefac7184b97a5591f3701cd46323922fe421056f2b63b59",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:39:19Z"
+    },
+    {
+      "detail": {
+        "head": "9d31e808cd0328d771f2034e2dd16eab55de868149b66fc942961f0466b696b7",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:43:26Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T14:43:26Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T14:45:28Z"
+    },
+    {
+      "detail": {
+        "head": "7739fc4c2be671778ca4b1e8f4d603d826dd68ab407962cacde3792134497ce4",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:45:57Z"
+    },
+    {
+      "detail": {
+        "head": "e7caabb487410ff1b61d5972b862a873398f36f516e642fa0751fa5a58589549",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:50:04Z"
+    },
+    {
+      "detail": {
+        "head": "1958c4fe3ab9c2d100474e11f13676271e4dcd37c447e97e29c2d7603e2504d8",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T14:54:23Z"
+    },
+    {
+      "detail": {
+        "head": "82bad57fef4822c18a65d5e6264cc6511301f1ea7a8eaeabb8aabf5453f83633",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T15:01:47Z"
+    },
+    {
+      "detail": {
+        "head": "9d1c1aaae45507f64965b4202f20d39902cf76179e125d5ef107d450f4bf2e3e",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-14T15:06:02Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo-3"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-14T15:06:02Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

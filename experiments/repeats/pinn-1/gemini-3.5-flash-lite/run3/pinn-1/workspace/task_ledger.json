@@ -1,0 +1,22 @@
+{
+  "active_target_id": null,
+  "history": [
+    {
+      "detail": {
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-14T15:06:46Z"
+    },
+    {
+      "detail": {
+        "reason": "run stopped by hand: PINN training is too heavy for this machine; not resumed",
+        "target_id": "the-relative-l2-norm-prediction-error-fo"
+      },
+      "event": "recover_orphaned_active_target",
+      "ts": "2026-12-14T15:09:35Z"
+    }
+  ],
+  "open_questions": [],
+  "pending_checks": []
+}

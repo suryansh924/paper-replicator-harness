@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A warm-start phase of 5,000 Adam steps at a learning rate of $10^{-3}$ is executed before switching to full-batch L-BFGS-B optimization.",
+      "how_tested": "Check sensitivity of the final relative L2 error to varying Adam warm-start steps (e.g., 1,000 vs 10,000 steps) and L-BFGS convergence tolerances.",
+      "id": "b98c263cf661",
+      "question": "The paper states that all loss functions were optimized using L-BFGS, but does not provide an explicit initialization, learning rate, or warm-start schedule for training the deep neural network.",
+      "supporting_evidence": "Standard practice for training PINNs with second-order optimizers on ill-conditioned PDE residual landscapes involves an initial first-order gradient descent phase to avoid poor local minima near parameter initialization.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-12-14T14:16:43Z"
+    },
+    {
+      "assumption_made": "Points are generated using Latin Hypercube Sampling with a fixed pseudo-random number generator seed (seed = 0).",
+      "how_tested": "Run multiple independent random realizations of the training/collocation point sets and measure the variance of the resulting relative L2-norm error.",
+      "id": "33db986b2bb1",
+      "question": "The exact coordinates of the $N_u = 100$ initial/boundary training data points and the $N_f = 10,000$ Latin Hypercube sampled collocation points are not explicitly listed in tables or text.",
+      "supporting_evidence": "Latin Hypercube Sampling is explicitly named in the paper as the generation strategy, and final metrics in stochastic training setups exhibit stability around reported orders of magnitude across random seeds.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo",
+      "ts": "2026-12-14T14:16:43Z"
+    },
+    {
+      "assumption_made": "A warm-start phase of 5,000 Adam steps with a learning rate of 1e-3 is performed before switching to L-BFGS-B.",
+      "how_tested": "Varying the number of Adam warm-start steps (e.g., 2,000 to 10,000) and checking if the final L-BFGS convergence achieves the target relative L2-norm error.",
+      "id": "9a40950910ae",
+      "question": "The paper specifies using L-BFGS to train the model but does not state an initialization or warm-start schedule.",
+      "supporting_evidence": "Second-order optimizers like L-BFGS fail to make progress from random initializations on PINN loss landscapes due to stiff cross-talk between initial, boundary, and residual losses. Adam warm-start is standard practice in the PINN literature.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-2",
+      "ts": "2026-12-14T14:46:59Z"
+    },
+    {
+      "assumption_made": "A fixed random seed (seed=0) is used for the LHS sampling routine to generate the exact set of 50 initial, 50 boundary, and 20,000 interior points.",
+      "how_tested": "Re-running the pipeline with multiple different random seeds and measuring the variance in the resulting relative L2-norm error.",
+      "id": "b75cf6a5eb1b",
+      "question": "The paper states that Latin Hypercube Sampling (LHS) was used to generate collocation points, but does not specify the random seed.",
+      "supporting_evidence": "Stochastic sampling requires a concrete seed for deterministic software tests; seed 0 is the universal default.",
+      "target_id": "the-relative-l2-norm-prediction-error-fo-2",
+      "ts": "2026-12-14T14:46:59Z"
+    }
+  ]
+}
