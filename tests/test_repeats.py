@@ -42,6 +42,7 @@ def test_metrics_over_finished_runs(tmp_path):
     assert (summary["mean_matched"], summary["pass_k"]) == (1.5, 1)
     assert summary["matched_in"] == {"a": 2, "b": 1}
     assert summary["execution_rate"] == 0.75
+    assert summary["never_attempted"] == 0
     assert summary["median_gap"] == 0.0 and summary["list_usd"] == 0.0
 
     text = run_repeated.render(runs)
@@ -56,3 +57,12 @@ def test_a_model_with_no_known_price_is_not_guessed(tmp_path):
     runs[0]["model"] = "some-paid-model"
     assert run_repeated.summarise(runs)["list_usd"] is None
     assert "unknown" in run_repeated.render(runs)
+
+
+def test_a_target_that_never_ran_is_counted_as_such(tmp_path):
+    _run(tmp_path, "run1", {"a": _emit("1.5 + 0.5")})
+    runs = run_repeated.read_runs(tmp_path)
+    runs[0]["targets"].append({**runs[0]["targets"][0], "id": "b", "status": "pending",
+                              "attempts": 0, "executed": 0, "relative_gap": None})
+    assert run_repeated.summarise(runs)["never_attempted"] == 1
+    assert "never attempted, summed over runs: 1" in run_repeated.render(runs)

@@ -1,0 +1,76 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A standard sequential thresholding cutoff (e.g., threshold $\\lambda = 0.1$ applied iteratively to least-squares coefficients) is used.",
+      "how_tested": "Check sensitivity of the recovered coefficients to small variations in the threshold value.",
+      "id": "5ce1a00ec60d",
+      "question": "What exact threshold value and sparsification penalty are used in the sequential thresholded least-squares algorithm to determine active terms?",
+      "supporting_evidence": "Standard implementation practice for SINDy when exact code hyperparameters are omitted from the main manuscript text.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T14:19:36Z"
+    },
+    {
+      "assumption_made": "A sparsification threshold $\\lambda = 0.1$ is used in the sequential thresholded least-squares loop.",
+      "how_tested": "Check the sensitivity of the recovered coefficient to threshold values in the range $[0.01, 0.5]$; verify that the canonical coefficient value is stably recovered across this range.",
+      "id": "f5e8798ea370",
+      "question": "What exact sparsification threshold $\\lambda$ or regularization parameter was used in the sequential thresholded least-squares algorithm to identify the sparse coefficient vector $\\xi_1$ for the Lorenz system?",
+      "supporting_evidence": "Standard implementations of SINDy for the Lorenz system typically employ thresholds around $0.1$ to effectively eliminate spurious terms without removing active dynamics.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T14:22:14Z"
+    },
+    {
+      "assumption_made": "A sparsity threshold lambda = 0.1 is used in the STLSQ loop.",
+      "how_tested": "Verify that the identified set of nonzero terms matches the expected Lorenz structure and test sensitivity of the resulting coefficient values across a range of lambda values from 0.01 to 0.5.",
+      "id": "3b9d65f40ed3",
+      "question": "What is the exact sparsity threshold (lambda) used in the sequential thresholded least-squares (STLSQ) optimization algorithm to isolate the correct terms for the Lorenz system?",
+      "supporting_evidence": "Standard implementations of SINDy for the Lorenz system in open-source releases by the authors typically employ threshold parameters in the range of 0.05 to 0.1 to cleanly separate true active coefficients from noise-induced spurious terms.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T14:22:44Z"
+    },
+    {
+      "assumption_made": "A standard iterative thresholding loop with threshold $\\lambda = 0.1$ is employed until active coefficients stabilize.",
+      "how_tested": "Check sensitivity of the recovered coefficient to threshold values ranging between $0.01$ and $0.5$ to ensure the identified sparse structure is robust.",
+      "id": "52756acebb38",
+      "question": "What exact sparsification threshold and sequence of thresholding steps are used in the sequential thresholded least-squares regression to determine $\\Xi$?",
+      "supporting_evidence": "The paper mentions sequential thresholded least-squares as the standard solver (Code 1 in SI Appendix) for SINDy without specifying the exact numerical threshold parameter for this dataset.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-14T14:23:07Z"
+    },
+    {
+      "assumption_made": "The 10 discrete values of $\\mu$ span the relevant bifurcation range (e.g., uniformly or logarithmically between 0 and 4, such as 3.45, 3.63, 3.82 as shown in Figure 3), and $\\eta_k$ is drawn from a zero-mean Gaussian distribution with a small standard deviation.",
+      "how_tested": "Check the sensitivity of the recovered $\\mu x$ coefficient to variations in the specific grid of $\\mu$ values and noise variance.",
+      "id": "cc49e17b6f25",
+      "question": "What are the exact numerical values of the 10 discrete parameter values of $\\mu$ and the exact variance/distribution of the stochastic forcing $\\eta_k$ used in the simulation?",
+      "supporting_evidence": "The paper states the trajectory is sampled at 10 discrete parameter values and includes stochastic forcing, but omits the exact list of floating-point values and noise variance, which standard implementations can fill by covering the active dynamical regime.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T14:23:33Z"
+    },
+    {
+      "assumption_made": "A sequential thresholded least-squares algorithm with a sparsification threshold (e.g., $\\lambda = 0.05$) is used to zero out coefficients below the threshold while retaining the correct active terms.",
+      "how_tested": "Verify that the identified sparsity pattern remains stable across a reasonable range of threshold values.",
+      "id": "5ab3e7bfc502",
+      "question": "What is the exact sparsifying threshold or regularization parameter ($\\lambda$ or threshold value in sequential thresholded least-squares) used in the sparse regression solver for the logistic map?",
+      "supporting_evidence": "Standard implementations of SINDy rely on sequential thresholded least-squares where the threshold is tuned to achieve parsimony without eliminating true active terms.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T14:23:33Z"
+    },
+    {
+      "assumption_made": "A representative set of 10 uniformly spaced $\\mu$ values spanning the bifurcation regime (e.g., between 2.8 and 4.0) and a small Gaussian white noise process $\\eta_k \\sim \\mathcal{N}(0, 10^{-4})$ are used.",
+      "how_tested": "Check sensitivity of the recovered coefficients to small variations in the chosen $\\mu$ sample points and noise variance.",
+      "id": "3f4b43c09c9e",
+      "question": "What are the exact numerical values of the 10 discrete parameter values of $\\mu$ and the exact magnitude and distribution of the stochastic forcing $\\eta_k$ used to generate the training data for the logistic map?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values and that parameters are identified to within 0.1% accuracy, implying robustness across typical chaotic/bifurcating parameter ranges.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T14:23:50Z"
+    },
+    {
+      "assumption_made": "A threshold value $\\lambda = 0.05$ is used during the sequential least-squares regression loop.",
+      "how_tested": "Verify that sweeping $\\lambda$ over an order of magnitude yields a stable plateau where exactly the correct terms ($\\mu x$ and $\\mu x^2$) remain active with coefficients matching the expected tolerance.",
+      "id": "29dbee887864",
+      "question": "What is the exact sparsifying threshold ($\\lambda$) used in the sequential thresholded least-squares algorithm for the logistic map example?",
+      "supporting_evidence": "Sequential thresholded least-squares with small thresholds is the standard SINDy optimization method detailed in the paper's referenced code and SI Appendix.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T14:23:50Z"
+    }
+  ]
+}

@@ -134,6 +134,7 @@ def summarise(runs: list[dict]) -> dict:
         "execution_rate": sum(t["executed"] for r in done for t in r["targets"]) / attempts if attempts else None,
         "median_gap": statistics.median(gaps) if gaps else None,
         "declined": sum(t["declined"] for r in done for t in r["targets"]),
+        "never_attempted": sum(not t["attempts"] for r in done for t in r["targets"]),
         "prompt_tokens": tokens[0],
         "completion_tokens": tokens[1],
         "list_usd": None if price is None else (tokens[0] * price[0] + tokens[1] * price[1]) / 1e6,
@@ -185,6 +186,10 @@ def render(runs: list[dict]) -> str:
             lines += [f"| {t} | {n} of {s['finished']} |" for t, n in s["matched_in"].items()]
             if s["declined"]:
                 lines += ["", f"`CANNOT_REPRODUCE` exits: {s['declined']}."]
+            if s["never_attempted"]:
+                lines += ["", f"Targets never attempted, summed over runs: {s['never_attempted']}. The "
+                          "spec writer returned no usable spec (bad JSON, or rejected by review), so no "
+                          "code ran. They count as not matched."]
     lines += ["", "Both backbones were used on free tiers, so nothing was billed; the price column "
               "is what the tokens would cost at list price. Unfinished runs are left out of the "
               "figures."]

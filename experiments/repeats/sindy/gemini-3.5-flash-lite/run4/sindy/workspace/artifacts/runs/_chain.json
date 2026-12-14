@@ -1,0 +1,87 @@
+{
+  "entries": [
+    {
+      "entry_hash": "930db81b96f5a7e195ac748f44f5c24dd0e0091fb05f8533deee3172b2def062",
+      "filename": "the-coefficient-of-y-in-the-recovered-dx__550ce093501649aea77154c41ad00236.json",
+      "prev_entry_hash": "",
+      "record_hash": "6125de8f1a7c936281335f2334702386178189c35ced46122400008d50f5c84c",
+      "seq": 0,
+      "ts": "2026-12-14T14:44:22Z"
+    },
+    {
+      "entry_hash": "5130848eedcf47812c6a5e57267daa08e6fa0face34a4b163d081ac36684b0f3",
+      "filename": "the-coefficient-of-x-in-the-recovered-dx__866fb9dddbe545edb45ccd7a6825ff4b.json",
+      "prev_entry_hash": "930db81b96f5a7e195ac748f44f5c24dd0e0091fb05f8533deee3172b2def062",
+      "record_hash": "def8fb27a86eb8ae9634b1ae1fd7e89d958e3468ba3e8d9e51aee548754a5786",
+      "seq": 1,
+      "ts": "2026-12-14T14:44:46Z"
+    },
+    {
+      "entry_hash": "5d35dc476f5b33f51dd4b8ccdfbfd7435f07b5ab7d71d170b66cd847b6f0198c",
+      "filename": "the-coefficient-of-xz-in-the-recovered-d__a067c8f1cbd74daa9e641b03bfb32420.json",
+      "prev_entry_hash": "5130848eedcf47812c6a5e57267daa08e6fa0face34a4b163d081ac36684b0f3",
+      "record_hash": "060065be74a1d0915975fe7dfb160aa8f03d81d9068b2224ec008a9e91aaefd2",
+      "seq": 2,
+      "ts": "2026-12-14T14:45:02Z"
+    },
+    {
+      "entry_hash": "c11f643c06db818c046b891c48bbc03ed1e9d53dca76d40465a38699a4cb2279",
+      "filename": "the-coefficient-of-z-in-the-recovered-dz__3c8deac7d22d489992e351bef1fb6f6d.json",
+      "prev_entry_hash": "5d35dc476f5b33f51dd4b8ccdfbfd7435f07b5ab7d71d170b66cd847b6f0198c",
+      "record_hash": "a2f8278bf08089c66ba0f92a0c05ad23f3234970e9725e667c4e2fdaf032d7fc",
+      "seq": 3,
+      "ts": "2026-12-14T14:45:30Z"
+    },
+    {
+      "entry_hash": "864d39ac37337a6628e0a39612c02f3912629c528b869bf38d5b0572c48b1dee",
+      "filename": "the-coefficient-of-z-in-the-recovered-dz__0bcb253555cc41a6a4953261baa2e06c.json",
+      "prev_entry_hash": "c11f643c06db818c046b891c48bbc03ed1e9d53dca76d40465a38699a4cb2279",
+      "record_hash": "355e0d8caadfef18e42ba59751fe8949132c37bc0f5146024378056e9c384911",
+      "seq": 4,
+      "ts": "2026-12-14T14:45:35Z"
+    },
+    {
+      "entry_hash": "47f9eb4620decf246c55bbe7ff1a2094e5cdc9c4a38ecdd697da2f8fc2649902",
+      "filename": "logistic-map-mu-x-coefficient__a50f7e36f4d644bd9132dadd64a59b1d.json",
+      "prev_entry_hash": "864d39ac37337a6628e0a39612c02f3912629c528b869bf38d5b0572c48b1dee",
+      "record_hash": "9909ad5f097acfb7ffc65dea810ac56c7ba409fca95b84a4585383eaa6520e74",
+      "seq": 5,
+      "ts": "2026-12-14T14:46:03Z"
+    },
+    {
+      "entry_hash": "a05353aa921bad5c1643868a5cf9bf311c172769f9662948c74f2c0190b33866",
+      "filename": "logistic-map-mu-x-coefficient__bd574adf49b64f6a820aef1d1a74035e.json",
+      "prev_entry_hash": "47f9eb4620decf246c55bbe7ff1a2094e5cdc9c4a38ecdd697da2f8fc2649902",
+      "record_hash": "90d43f11e56c5c02aa14c74929b587eb9847a6d2ba0bc71078b65dafba4a3ffb",
+      "seq": 6,
+      "ts": "2026-12-14T14:46:07Z"
+    },
+    {
+      "entry_hash": "b60f6027916d7d8261724522116cef8462059a7a7ad2ac9a58c7712dca8fdbea",
+      "filename": "logistic-map-mu-x2-coefficient__601b10f35fc946148f02784fb8203a4b.json",
+      "prev_entry_hash": "a05353aa921bad5c1643868a5cf9bf311c172769f9662948c74f2c0190b33866",
+      "record_hash": "7e3f3cbdd023ffe92bf8ae18c7ce7ec9c546961def338888d557ca0878eaa636",
+      "seq": 7,
+      "ts": "2026-12-14T14:46:25Z"
+    },
+    {
+      "entry_hash": "aa0c76dce920c7573a5c63f9a56dd4fd2af500e400e9204711ec916d953747ee",
+      "filename": "logistic-map-mu-x2-coefficient__8989272cdce94fe6870758b1237af606.json",
+      "prev_entry_hash": "b60f6027916d7d8261724522116cef8462059a7a7ad2ac9a58c7712dca8fdbea",
+      "record_hash": "5a5b28d67c89e411388001acd2456b01e05f0d291f01dd39a2ee3fc18d8ae06b",
+      "seq": 8,
+      "ts": "2026-12-14T14:46:34Z"
+    },
+    {
+      "entry_hash": "81d30d78d0b6afc8a0090b0bf717347b4163cd373302c6130859a0ab406468df",
+      "filename": "logistic-map-mu-x2-coefficient__4c03508011ed424389cd42bdd96075c1.json",
+      "prev_entry_hash": "aa0c76dce920c7573a5c63f9a56dd4fd2af500e400e9204711ec916d953747ee",
+      "record_hash": "b95e5cc9fa5c5cb3e48ae81c20bfdf2cc4cf4202ae774db54d82d0f58c0427f4",
+      "seq": 9,
+      "ts": "2026-12-14T14:46:40Z"
+    }
+  ],
+  "genesis": "2026-12-14T14:44:22Z",
+  "genesis_reason": null,
+  "head": "81d30d78d0b6afc8a0090b0bf717347b4163cd373302c6130859a0ab406468df"
+}

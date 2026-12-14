@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/logistic-map-mu-x2-coefficient-attempt2-n6i9snk4",
+  "elapsed_seconds": 0.318,
+  "end": "2026-12-14T14:46:34Z",
+  "generation": {
+    "code_commit": "51477e50adb1e56875475d35a966086f2af71d16",
+    "completion_tokens": 752,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2772,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "8989272cdce94fe6870758b1237af606",
+  "start": "2026-12-14T14:46:33Z",
+  "stderr": "/work/run.py:18: RuntimeWarning: overflow encountered in scalar multiply\n  x_next = mu * x * (1.0 - x) + eta\n/work/run.py:38: RuntimeWarning: overflow encountered in square\n  x_col**2,\n/work/run.py:40: RuntimeWarning: overflow encountered in square\n  mu_col * (x_col**2)\nTraceback (most recent call last):\n  File \"/work/run.py\", line 59, in <module>\n    Xi = sparsify_dynamics(Theta, X_next_all, lambda_thresh=0.005)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/run.py\", line 46, in sparsify_dynamics\n    xi = np.linalg.lstsq(Theta, X_next, rcond=None)[0]\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 2556, in lstsq\n    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/numpy/linalg/_linalg.py\", line 156, in _raise_linalgerror_lstsq\n    raise LinAlgError(\"SVD did not converge in Linear Least Squares\")\nnumpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares\n",
+  "stdout": "",
+  "success": false,
+  "target_id": "logistic-map-mu-x2-coefficient",
+  "timed_out": false
+}

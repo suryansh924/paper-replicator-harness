@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A standard threshold (e.g., lambda = 0.1) is applied iteratively in sequential thresholded least-squares until the coefficient set converges.",
+      "how_tested": "Check sensitivity of the recovered coefficient value to small variations in the threshold lambda (e.g., testing lambda between 0.01 and 0.2).",
+      "id": "4e2baea2f097",
+      "question": "What exact sparsification threshold (lambda) and tolerance were used in the sequential thresholded least-squares regression to determine the nonzero elements of Xi?",
+      "supporting_evidence": "The paper outlines sequential thresholded least-squares in Code 1 of the SI Appendix as the standard solver, and recovery is robust across a range of reasonable thresholds given high signal-to-noise ratio data.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T14:39:43Z"
+    },
+    {
+      "assumption_made": "A standard threshold (e.g., $\\lambda = 0.1$) or cross-validated threshold is applied iteratively in sequential least-squares to eliminate small coefficients.",
+      "how_tested": "Check sensitivity of the recovered coefficient to variations in the threshold parameter over an order of magnitude (e.g., $0.01$ to $0.5$).",
+      "id": "8cf48710ad30",
+      "question": "What exact sparsity threshold or regularization parameter ($\\lambda$) value is used in the sequential thresholded least-squares algorithm to recover the sparse coefficient vector for the Lorenz system?",
+      "supporting_evidence": "The paper outlines sequential thresholded least-squares in Code 1 of the SI Appendix as the standard solver for SINDy without specifying the exact numerical threshold for this specific run.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T14:40:03Z"
+    },
+    {
+      "assumption_made": "A sparsification threshold of $\\lambda = 0.1$ is used in the sequential thresholded least-squares loop.",
+      "how_tested": "Varying $\\lambda$ across a range (e.g., from $0.01$ to $0.5$) to verify that the identified support (nonzero terms) remains stable and recovers the correct coefficient value.",
+      "id": "d89d27c00665",
+      "question": "What exact sparsification threshold value ($\\lambda$) was used in the sequential thresholded least-squares algorithm to determine active coefficients in the Lorenz system identification?",
+      "supporting_evidence": "Sequential thresholded least-squares with thresholds around $0.1$ is standard practice in SINDy implementations for low-noise chaotic systems to eliminate coefficients below noise floors.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T14:40:15Z"
+    },
+    {
+      "assumption_made": "Stochastic forcing $\\eta_k$ is drawn from a zero-mean Gaussian distribution with a small variance (e.g., standard deviation $10^{-3}$), and $\\mu$ values are sampled uniformly across the active bifurcation range of the logistic map.",
+      "how_tested": "Verify that varying the random seed or slight perturbations in the sampled $\\mu$ grid and noise variance do not shift the recovered coefficient beyond the paper's reported tolerance.",
+      "id": "a63547147ed1",
+      "question": "The exact distribution, variance, and sequence of the stochastic forcing term $\\eta_k$ and the precise set of $10$ discrete parameter values for $\\mu$ are not exhaustively enumerated in the main text.",
+      "supporting_evidence": "Standard benchmarking practice for stochastic dynamical systems in SINDy literature where small additive process noise tests robustness without destroying the underlying deterministic bifurcation structure.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T14:41:06Z"
+    },
+    {
+      "assumption_made": "A polynomial library up to quadratic or cubic order including cross-terms with \\mu is used, paired with a sequential thresholding cutoff parameter of 0.05.",
+      "how_tested": "Check the sparsity pattern and verify that coefficients matching the true dynamics are recovered without spurious terms.",
+      "id": "eb4a9a03b200",
+      "question": "What are the exact polynomial degrees included in the feature library \\Theta(X) and the specific threshold value used in sequential thresholded least-squares for the logistic map example?",
+      "supporting_evidence": "Standard configurations for SINDy on polynomial dynamical systems as detailed in the authors' public code repository.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T14:41:23Z"
+    }
+  ]
+}

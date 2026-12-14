@@ -1,0 +1,76 @@
+{
+  "entries": [
+    {
+      "assumption_made": "A threshold of lambda = 0.1 is used iteratively during least-squares coefficient pruning.",
+      "how_tested": "Check sensitivity of the recovered coefficients across a range of thresholds from 0.01 to 0.5 to ensure the correct integer/canonical parameter values emerge stably.",
+      "id": "36ab83552d18",
+      "question": "What is the exact sparsification threshold (lambda) used in the sequential thresholded least-squares algorithm to prune terms?",
+      "supporting_evidence": "Standard implementations of SINDy typically employ thresholding values in this range to successfully recover clean integer coefficients from moderately noisy chaotic systems.",
+      "target_id": "the-coefficient-of-y-in-the-recovered-dx",
+      "ts": "2026-12-14T14:46:53Z"
+    },
+    {
+      "assumption_made": "A threshold value of 0.04 is used iteratively in the sequential thresholded least-squares loop until active terms stabilize.",
+      "how_tested": "Check sensitivity of the recovered coefficient value across threshold values ranging from 0.01 to 0.1 to ensure the resulting coefficient remains stable at the expected value.",
+      "id": "a4657c2a9340",
+      "question": "What is the exact sparsification threshold (lambda/tolerance) used in the sequential thresholded least-squares algorithm to determine the sparse coefficients vector Xi?",
+      "supporting_evidence": "Sequential thresholded least-squares with small thresholds is standard in SINDy implementations to eliminate coefficients with small magnitudes while preserving dominant dynamics.",
+      "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+      "ts": "2026-12-14T14:47:31Z"
+    },
+    {
+      "assumption_made": "A sparsification threshold lambda of 0.1 with standard least-squares convergence tolerance was used.",
+      "how_tested": "Check sensitivity of the identified coefficients to variations in lambda around 0.1 to ensure the active set remains invariant.",
+      "id": "b37d22074bc9",
+      "question": "What specific sparsification threshold lambda and convergence criteria were used in the sequential thresholded least-squares algorithm for the Lorenz system identification?",
+      "supporting_evidence": "Standard implementations of SINDy provided by the authors use sequential thresholding with thresholds in the range of 0.05 to 0.1 for clean or moderately noisy data.",
+      "target_id": "the-coefficient-of-xz-in-the-recovered-d",
+      "ts": "2026-12-14T14:47:58Z"
+    },
+    {
+      "assumption_made": "A standard sequential thresholded least-squares procedure with threshold $\\lambda = 0.1$ is employed.",
+      "how_tested": "Check the stability of the recovered coefficients across a range of threshold values around $0.1$ (e.g., $0.05$ to $0.2$) to ensure the identified integer sparsity pattern and coefficient values remain invariant.",
+      "id": "0d30746cd35a",
+      "question": "What exact sparsification threshold ($\\lambda$) or regularization parameter and convergence tolerance are used in the sequential thresholded least-squares algorithm to determine the sparse coefficients?",
+      "supporting_evidence": "Standard implementations accompanying the SINDy paper (available at the authors' code repository referenced in the text) use sequential thresholded least-squares with similar default thresholds to isolate active terms.",
+      "target_id": "the-coefficient-of-z-in-the-recovered-dz",
+      "ts": "2026-12-14T14:48:25Z"
+    },
+    {
+      "assumption_made": "Assume $\\mu$ values are sampled uniformly across the interval $[2.5, 4.0]$ where interesting bifurcation dynamics occur.",
+      "how_tested": "Check sensitivity of the recovered $\\mu x$ coefficient to small variations in the chosen set of 10 parameter values.",
+      "id": "ba4104c8693e",
+      "question": "What are the exact 10 discrete numerical values of the parameter $\\mu$ sampled for the logistic map training data?",
+      "supporting_evidence": "The paper states the stochastically forced trajectory is sampled at 10 discrete parameter values shown in red in Fig. 3, covering the range of the bifurcation diagram.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T14:49:16Z"
+    },
+    {
+      "assumption_made": "Assume $\\eta_k$ is drawn from a normal distribution $\\mathcal{N}(0, \\sigma^2)$ with a standard deviation $\\sigma = 0.001$.",
+      "how_tested": "Verify that identification of the coefficient remains stable across different noise realizations and variance levels.",
+      "id": "7f084c61344c",
+      "question": "What is the exact magnitude and distribution of the stochastic forcing term $\\eta_k$ in the logistic map equation?",
+      "supporting_evidence": "Standard practice in evaluating robustness to stochastic forcing in discrete map identification benchmarks.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T14:49:16Z"
+    },
+    {
+      "assumption_made": "Assume a sparsity threshold $\\lambda = 0.05$, adjusted iteratively to isolate the correct parsimonious model structure.",
+      "how_tested": "Inspect the residual error versus model complexity curve to ensure the correct terms (like $\\mu x$ and $\\mu x^2$) are retained without spurious terms.",
+      "id": "71eade67b0b9",
+      "question": "What threshold value $\\lambda$ is used in the sequential thresholded least-squares sparse regression algorithm to set coefficients to zero?",
+      "supporting_evidence": "Standard thresholding parameter range for SINDy implementations on low-dimensional canonical systems with slight noise.",
+      "target_id": "logistic-map-mu-x-coefficient",
+      "ts": "2026-12-14T14:49:16Z"
+    },
+    {
+      "assumption_made": "Parameter mu is sampled uniformly across the active bifurcation range (e.g., between 2.8 and 4.0), stochastic forcing eta_k is drawn from a normal distribution with zero mean and a small standard deviation (e.g., 0.001), and a few hundred iterations per mu value are simulated.",
+      "how_tested": "Check the sensitivity of the recovered coefficient to variations in the sampling density of mu and the variance of eta_k; ensure the identified sparse coefficients stabilize across reasonable noise realizations.",
+      "id": "2163322b18c0",
+      "question": "What are the exact 10 discrete values of the parameter mu sampled, the exact magnitude and distribution of the stochastic forcing term eta_k, and the number of time steps per parameter value used to generate the logistic map training data?",
+      "supporting_evidence": "The paper states that the stochastically forced trajectory is sampled at 10 discrete parameter values and identifies parameters to within 0.1% of true values, standardizing typical numerical Monte Carlo setups for discrete map identification.",
+      "target_id": "logistic-map-mu-x2-coefficient",
+      "ts": "2026-12-14T14:49:45Z"
+    }
+  ]
+}

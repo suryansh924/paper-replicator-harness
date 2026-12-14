@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": -10.260240671580766,
+    "discrepancy": 0.0004978507435993151,
+    "passed": true,
+    "relative_gap": 4.851997178528013e-05
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-coefficient-of-x-in-the-recovered-dx-attempt2-gllwtrcx",
+  "elapsed_seconds": 3.476,
+  "end": "2026-12-14T14:42:26Z",
+  "generation": {
+    "code_commit": "51477e50adb1e56875475d35a966086f2af71d16",
+    "completion_tokens": 1014,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2729,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "f1a7ee25bfd45c19ee6fd304d6b1da7257b7a4967283dccfe7023b4ff25c6211"
+  },
+  "returncode": 0,
+  "run_id": "bf5d530ca4a74c81ba806e80dbb33722",
+  "start": "2026-12-14T14:42:22Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-coefficient-of-x-in-the-recovered-dx",
+  "timed_out": false
+}

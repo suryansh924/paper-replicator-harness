@@ -1,0 +1,12 @@
+{
+ "paper": "sindy",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "seconds": 431,
+ "finished": true,
+ "usage": {
+  "calls": 26,
+  "prompt_tokens": 89907,
+  "completion_tokens": 15706
+ }
+}
