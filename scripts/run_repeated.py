@@ -221,6 +221,7 @@ def main() -> None:
     parser.add_argument("--provider", default="gemini", choices=sorted(PROVIDERS))
     parser.add_argument("--model", default=None)
     parser.add_argument("--runs", type=int, default=5)
+    parser.add_argument("--only", type=int, nargs="+", help="run numbers to do, to run several in parallel")
     parser.add_argument("--report-only", action="store_true")
     args = parser.parse_args()
     os.chdir(ROOT)
@@ -231,7 +232,7 @@ def main() -> None:
         sys.exit("build the image first: docker build -t replicator-sandbox sandbox_image")
 
     backbone = slug(args.model or PROVIDERS[args.provider].model)
-    for i in range(1, args.runs + 1):
+    for i in args.only or range(1, args.runs + 1):
         run_dir = REPEATS / args.paper / backbone / f"run{i}"
         meta = run_dir / "meta.json"
         if meta.exists() and json.loads(meta.read_text())["finished"]:
