@@ -26,7 +26,7 @@ from typing import Callable, Optional
 from harness import challenge, compare, gates, provenance, sandbox
 from harness.llm_client import RateLimitExhaustedError
 from harness.sandbox import ResourceLimits
-from harness.workspace import TargetStatus, Workspace, hash_bytes
+from harness.workspace import TargetStatus, Workspace, hash_bytes, effective_rule
 
 # (target_row, attempt_number, last_run_record_or_None) -> python source that,
 # when executed, writes {"candidate_result": <value>} to ./candidate.json
@@ -266,7 +266,7 @@ class Orchestrator:
 
             work_dir = Path(tempfile.mkdtemp(prefix=f"{target_id}-attempt{attempt}-"))
             try:
-                rule = row["acceptance_rule"]
+                rule = effective_rule(row)
                 drawn = None
                 if challenge.uses_harness_data(rule):
                     drawn = challenge.draw(rule, self.draw_seed())
@@ -376,19 +376,19 @@ class Orchestrator:
             "provenance": {
                 "impl_file": f"attempt{attempt}_run.py",
                 "impl_file_hash": hash_bytes(code.encode()),
-                "config_hash": hash_bytes(json.dumps(row["acceptance_rule"], sort_keys=True).encode()),
+                "config_hash": hash_bytes(json.dumps(effective_rule(row), sort_keys=True).encode()),
                 "seed": drawn["seed"] if drawn else 0,
                 "paper_passage": row["source_location"],
             },
             "comparison": {
-                "acceptance_rule": row["acceptance_rule"],
+                "acceptance_rule": effective_rule(row),
                 "discrepancy": discrepancy,
                 "passed": True,
             },
         }
         against = ""
         if drawn:
-            truth = challenge.truth(row["acceptance_rule"], drawn)
+            truth = challenge.truth(effective_rule(row), drawn)
             # The draw is written only here, after the comparison.
             bundle["hidden_data"] = {**drawn, "truth": truth}
             against = (

@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 
 from harness import challenge
-from harness.workspace import TargetStatus, Workspace, hash_file
+from harness.workspace import TargetStatus, Workspace, hash_file, effective_rule
 
 # Matches Python numeric literals (not preceded/followed by an identifier
 # character or another dot, so it doesn't pick up pieces of names like
@@ -89,7 +89,8 @@ def paper_asset_check(ws: Workspace, target_id: str | None = None, attempt: int 
 
     matrix_by_id = {row["id"]: row for row in ws.read_matrix()["targets"]}
     for tid in target_ids:
-        rule = matrix_by_id.get(tid, {}).get("acceptance_rule", {})
+        row = matrix_by_id.get(tid)
+        rule = effective_rule(row) if row else {}
         if rule.get("type") != "tolerance":
             continue
         expected, atol = rule.get("expected"), rule.get("atol")
@@ -206,6 +207,22 @@ _REQUIRED_PROVENANCE_FIELDS = {"impl_file_hash", "config_hash", "seed", "paper_p
 _REQUIRED_COMPARISON_FIELDS = {"acceptance_rule", "discrepancy", "passed"}
 
 
+def _rule_versions_match_ledger(ws: Workspace, row: dict) -> str | None:
+    """Every version of a row's rule must have been written to the ledger
+    before the target was first activated, so one typed into the matrix
+    afterwards does not count."""
+    history = ws.read_ledger()["history"]
+    mine = [e for e in history if e["detail"].get("target_id") == row["id"]]
+    first = next((i for i, e in enumerate(mine) if e["event"] == "activate_target"), len(mine))
+    recorded = [e["detail"]["rule"] for e in mine[:first] if e["event"] == "add_rule_version"]
+    if [v["rule"] for v in row.get("rule_versions", [])] != recorded:
+        return (
+            f"target {row['id']}'s rule versions are not the ones the ledger recorded "
+            "before it was first worked"
+        )
+    return None
+
+
 def provenance_comparison_check(ws: Workspace, target_id: str) -> GateResult:
     """A MATCHED target must have an evidence bundle whose provenance record
     ties the output to code/config/seed/paper passage (and whose
@@ -237,16 +254,19 @@ def provenance_comparison_check(ws: Workspace, target_id: str) -> GateResult:
     if missing_comp:
         return GateResult(False, f"evidence bundle comparison missing fields: {sorted(missing_comp)}")
 
-    if comparison["acceptance_rule"] != row["acceptance_rule"]:
+    unaudited = _rule_versions_match_ledger(ws, row)
+    if unaudited:
+        return GateResult(False, unaudited)
+    rule = effective_rule(row)
+    if comparison["acceptance_rule"] != rule:
         return GateResult(
             False,
-            "comparison record's acceptance_rule does not match the rule fixed at "
-            "target creation — grading criteria may have been changed after the fact",
+            "comparison record's acceptance_rule does not match the rule fixed before "
+            "the target was worked — grading criteria may have been changed after the fact",
         )
     if not comparison["passed"]:
         return GateResult(False, "comparison record says the acceptance rule was not satisfied")
 
-    rule = row["acceptance_rule"]
     if challenge.uses_harness_data(rule):
         # Such a match is against the draw, not the paper's number, so the
         # comparison is repeated here from the recorded seed.

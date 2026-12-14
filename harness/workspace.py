@@ -14,6 +14,7 @@ from __future__ import annotations
 import enum
 import hashlib
 import json
+import math
 import shutil
 import time
 import uuid
@@ -110,6 +111,13 @@ def _write_json_atomic(path: Path, data: Any) -> None:
     tmp = path.with_suffix(path.suffix + f".tmp-{uuid.uuid4().hex}")
     tmp.write_text(json.dumps(data, indent=2, sort_keys=True))
     tmp.replace(path)
+
+
+def effective_rule(row: dict) -> dict:
+    """The acceptance rule in force for a matrix row: the latest version
+    added before the target was worked, else the rule it was created with."""
+    versions = row.get("rule_versions")
+    return versions[-1]["rule"] if versions else row["acceptance_rule"]
 
 
 @dataclass
@@ -278,6 +286,49 @@ class Workspace:
         }
         matrix["targets"].append(row)
         self._write_versioned(self.matrix_path, matrix)
+        return row
+
+    def add_rule_version(self, target_id: str, atol: float, reason: str) -> dict:
+        """Records a new tolerance for a target as a new version of its
+        rule. `acceptance_rule` is never edited: it stays readable next to
+        the new one, and the highest version is the one in force
+        (effective_rule).
+
+        Refused once the ledger shows the target was ever worked, reopened
+        or not: a tolerance chosen after seeing a result is not a rule.
+        To apply one to a paper already run, clone its targets and add the
+        version to the clone. Reason-required and written to the ledger,
+        which gate 4 checks the matrix against."""
+        if not reason or not reason.strip():
+            raise WorkspaceError("add_rule_version requires a non-empty reason")
+        if not (math.isfinite(atol) and atol > 0):
+            raise WorkspaceError(f"atol must be a positive number, not {atol!r}")
+
+        matrix = self.read_matrix()
+        row = self._find_target_row(matrix, target_id)
+        current = effective_rule(row)
+        if current.get("type") != "tolerance":
+            raise WorkspaceError(f"target {target_id} has no numeric tolerance to version")
+        ledger = self.read_ledger()
+        worked = any(
+            e["event"] == "activate_target" and e["detail"]["target_id"] == target_id
+            for e in ledger["history"]
+        )
+        if worked or TargetStatus(row["status"]) != TargetStatus.PENDING:
+            raise InvalidTransitionError(
+                f"target {target_id} has already been worked; its rule cannot change"
+            )
+
+        rule = {**current, "atol": atol}
+        versions = row.setdefault("rule_versions", [])
+        versions.append(
+            {"version": len(versions) + 2, "rule": rule, "reason": reason, "created_at": _now()}
+        )
+        self._write_versioned(self.matrix_path, matrix)
+        self._append_ledger_event(
+            ledger, "add_rule_version", {"target_id": target_id, "rule": rule, "reason": reason}
+        )
+        _write_json_atomic(self.ledger_path, ledger)
         return row
 
     def set_target_status(
