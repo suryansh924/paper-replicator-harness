@@ -49,6 +49,7 @@ def main(
     base_delay: float,
     papers_root: Path = PAPERS_ROOT,
     isolate: bool = False,
+    llm: LLMClient | None = None,
 ) -> None:
     paper_dir = papers_root / paper_id
     pdf_path = paper_dir / "paper.pdf"
@@ -67,7 +68,7 @@ def main(
 
     profile = RUN_PROFILES.get(paper_id, DEFAULT_PROFILE)
     limits = ResourceLimits(cpu_seconds=profile["cpu_seconds"])
-    llm = LLMClient(provider=provider, model=model, max_retries=max_retries, base_delay=base_delay)
+    llm = llm or LLMClient(provider=provider, model=model, max_retries=max_retries, base_delay=base_delay)
     print(f"backbone: {llm.provider}/{llm.model}")
     generate = make_generator(ws, llm=llm, timeout_seconds=profile["sandbox_timeout"])
     orch = Orchestrator(
@@ -89,8 +90,10 @@ def main(
             print(f"reconstructing method for {target_id}...")
             try:
                 reconstruct_and_write(pdf_path, ws, target_id, llm=llm)
-            except SpecRejectedError as e:
-                print(f"  -> left pending, no spec passed review: {e}")
+            except (SpecRejectedError, ValueError) as e:
+                # ValueError: the model's reply was unusable (bad JSON, no
+                # verdict). That is this target's problem, not the run's.
+                print(f"  -> left pending, no usable spec: {e}")
                 continue
 
         print(f"running {target_id}...")

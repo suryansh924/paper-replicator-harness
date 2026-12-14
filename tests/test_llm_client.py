@@ -130,7 +130,7 @@ def test_server_errors_are_retried_as_infrastructure(monkeypatch):
         client.complete([{"role": "user", "content": "hi"}])
 
 
-@pytest.mark.parametrize("status", [401, 402, 403])
+@pytest.mark.parametrize("status", [401, 402, 403, 404])
 def test_account_errors_are_infrastructure_and_not_retried(monkeypatch, status):
     import httpx2
     from openai import APIStatusError
@@ -150,3 +150,31 @@ def test_account_errors_are_infrastructure_and_not_retried(monkeypatch, status):
     with pytest.raises(ProviderAccountError) as excinfo:
         llm.complete([{"role": "user", "content": "hi"}])
     assert isinstance(excinfo.value, RateLimitExhaustedError) and len(calls) == 1
+
+
+def test_a_reply_with_no_choices_is_infrastructure(monkeypatch):
+    client, _ = _make_client(monkeypatch, [])
+    monkeypatch.setattr(client._client.chat.completions, "create",
+                        lambda **kwargs: type("R", (), {"choices": None, "usage": None})())
+    with pytest.raises(RateLimitExhaustedError):
+        client.complete([{"role": "user", "content": "hi"}])
+
+
+@pytest.mark.parametrize("provider,part", [("gemini", "image_url"), ("openrouter", "file")])
+def test_each_provider_gets_the_pdf_in_the_shape_it_reads(monkeypatch, tmp_path, provider, part):
+    for name in ("GEMINI_API_KEY", "OPENROUTER_API_KEY"):
+        monkeypatch.setenv(name, "x")
+    llm = LLMClient(provider=provider)
+    sent = {}
+
+    def create(**kwargs):
+        sent.update(kwargs)
+        message = type("M", (), {"content": "ok"})()
+        return type("R", (), {"choices": [type("C", (), {"message": message})()], "usage": None})()
+
+    monkeypatch.setattr(llm._client.chat.completions, "create", create)
+    pdf = tmp_path / "p.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    assert llm.complete_with_pdf(pdf, "read it") == "ok"
+    assert sent["messages"][0]["content"][1]["type"] == part
+    assert ("plugins" in sent.get("extra_body", {})) == (provider == "openrouter")

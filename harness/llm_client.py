@@ -73,11 +73,11 @@ PROVIDERS: dict[str, ProviderConfig] = {
     "openrouter": ProviderConfig(
         name="openrouter",
         base_url="https://openrouter.ai/api/v1",
-        model="z-ai/glm-5.2:free",
+        # Earlier diagnostics (ARCHITECTURE.md §3.10) used GLM-5.2, whose free
+        # model is gone; GLM-5.3:free was rate-limited upstream on 2026-12-14.
+        # No reasoning effort is forced: xhigh used to spend the whole budget.
+        model="nvidia/nemotron-3-ultra-550b-a55b:free",
         api_key_env="OPENROUTER_API_KEY",
-        # docs/ARCHITECTURE.md §3.10: GLM-5 run at xhigh reasoning effort for
-        # the PINN-I backbone-swap diagnostic.
-        extra_body={"reasoning": {"effort": "xhigh"}},
     ),
     "modal": ProviderConfig(
         name="modal",
@@ -103,9 +103,9 @@ class RateLimitExhaustedError(Exception):
 
 
 class ProviderAccountError(RateLimitExhaustedError):
-    """The provider refused the account: bad key, no credit or no access
-    (401, 402, 403). Not retried, and infrastructure like its parent, so it
-    never fails a target."""
+    """The provider cannot serve the request at all: bad key, no credit, no
+    access or no such model (401, 402, 403, 404). Not retried, and
+    infrastructure like its parent, so it never fails a target."""
 
 
 class LLMClient:
@@ -147,17 +147,21 @@ class LLMClient:
         temperature: float = 0.0,
         max_tokens: int | None = None,
         json_mode: bool = False,
+        extra_body: dict | None = None,
     ) -> str:
         """One chat-completion call, retried on 429 with exponential
         backoff + jitter. Returns the response text. json_mode requests
         response_format={"type": "json_object"} — confirmed supported by
         Gemini's OpenAI-compat endpoint, use over raw-text JSON prompting
         wherever the caller needs to parse the result."""
-        response = self._call_with_retry(messages, temperature, max_tokens, json_mode)
+        response = self._call_with_retry(messages, temperature, max_tokens, json_mode, extra_body)
         self.usage["calls"] += 1
         reported = getattr(response, "usage", None)
         for key in ("prompt_tokens", "completion_tokens"):
             self.usage[key] += getattr(reported, key, 0) or 0
+        if not response.choices:
+            # Some providers answer 200 with an error body and no choices.
+            raise RateLimitExhaustedError(f"{self.provider}/{self.model}: the reply held no choices")
         return response.choices[0].message.content or ""
 
     def complete_with_pdf(
@@ -173,31 +177,27 @@ class LLMClient:
         Gemini's OpenAI-compat layer has no documented PDF field, but
         accepts a PDF inlined as base64 in the `image_url` data-URI slot —
         a working, if undocumented, extension other Gemini users have
-        confirmed. Only exercised against the gemini provider; other
-        providers are not expected to accept this shape."""
-        pdf_bytes = Path(pdf_path).read_bytes()
-        b64 = base64.b64encode(pdf_bytes).decode()
-        messages = [
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": prompt},
-                    {
-                        "type": "image_url",
-                        "image_url": {"url": f"data:application/pdf;base64,{b64}"},
-                    },
-                ],
-            }
-        ]
+        confirmed. OpenRouter takes a `file` part and, with its free text
+        parser, hands the text to models that cannot read PDFs. Other
+        providers are not expected to accept either shape."""
+        url = "data:application/pdf;base64," + base64.b64encode(Path(pdf_path).read_bytes()).decode()
+        extra_body = None
+        if self.provider == "openrouter":
+            document = {"type": "file", "file": {"filename": "paper.pdf", "file_data": url}}
+            extra_body = {"plugins": [{"id": "file-parser", "pdf": {"engine": "pdf-text"}}]}
+        else:
+            document = {"type": "image_url", "image_url": {"url": url}}
+        messages = [{"role": "user", "content": [{"type": "text", "text": prompt}, document]}]
         return self.complete(
-            messages, temperature=temperature, max_tokens=max_tokens, json_mode=json_mode
+            messages, temperature=temperature, max_tokens=max_tokens, json_mode=json_mode,
+            extra_body=extra_body,
         )
 
-    def _call_with_retry(self, messages, temperature, max_tokens, json_mode=False):
+    def _call_with_retry(self, messages, temperature, max_tokens, json_mode=False, extra_body=None):
         attempt = 0
         kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
-        if self.extra_body:
-            kwargs["extra_body"] = self.extra_body
+        if self.extra_body or extra_body:
+            kwargs["extra_body"] = {**(self.extra_body or {}), **(extra_body or {})}
         while True:
             try:
                 return self._client.chat.completions.create(
@@ -220,8 +220,8 @@ class LLMClient:
                 delay *= 1 + random.random() * 0.25  # jitter, avoid thundering herd
                 time.sleep(delay)
             except APIStatusError as exc:
-                if exc.status_code not in (401, 402, 403):
+                if exc.status_code not in (401, 402, 403, 404):
                     raise
                 raise ProviderAccountError(
-                    f"{self.provider}/{self.model}: HTTP {exc.status_code}, check the key and billing"
+                    f"{self.provider}/{self.model}: HTTP {exc.status_code}, check the key, billing and model name"
                 ) from exc
