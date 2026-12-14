@@ -124,7 +124,15 @@ def grade_result_match(node: RubricNode, view: SubmissionView) -> ScoredNode:
             {"section": heading},
         )
     stated = float(m.group(1))
-    passed, disc, rule = _tolerance_ok(stated, cfg["paper_value"], cfg["tolerance"])
+    # "also_accept" lists the same paper number in another unit (a percent or a
+    # table scale factor), so it only makes sense with a relative tolerance.
+    readings = [cfg["paper_value"], *cfg.get("also_accept", [])]
+    if len(readings) > 1 and cfg["tolerance"]["type"] != "relative":
+        raise ValueError(f"{node.id}: also_accept needs a relative tolerance")
+    passed, disc, rule = min(
+        (_tolerance_ok(stated, value, cfg["tolerance"]) for value in readings),
+        key=lambda result: result[1],
+    )
     return _leaf(
         node,
         1.0 if passed else 0.0,

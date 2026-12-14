@@ -32,5 +32,7 @@ would score that output as complete.
   or source location.
 - `value` is the paper's number, or `null` for a claim with no number.
 - `value_tolerance` is relative and defaults to 0.001.
+- `also_accept` (optional) lists the same number in another unit, for a table
+  printed with a scale factor or in percent.
 - The scorer refuses a file whose `status` is not `"approved"` or that has no
   `approved_by`. Use `"status": "draft"` for anything not yet checked by a person.

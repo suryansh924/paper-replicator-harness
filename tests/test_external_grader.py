@@ -196,6 +196,19 @@ def test_result_match_scores_zero_when_the_section_states_no_number():
     assert g.score == 0.0 and "no numeric result" in g.reason
 
 
+def test_result_match_accepts_the_same_number_in_another_unit():
+    node = _leaf_node(
+        "result_match",
+        report_locator=["energy"],
+        paper_value=0.38,
+        also_accept=[0.00038],
+        tolerance={"type": "relative", "value": 0.3},
+    )
+    for stated, score in (("0.41", 1.0), ("0.00041", 1.0), ("0.041", 0.0)):
+        view = _view(f"## t\nenergy error\n\nCandidate result: {stated}\n")
+        assert grade.grade_result_match(node, view).score == score
+
+
 # --------------------------------------------------------------- execution
 
 

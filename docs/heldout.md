@@ -46,6 +46,14 @@ SINDy repeats, and for HNN's run profile.
   (`eval/external_grader/rubrics/<id>.json`) for each, **before the first run**,
   so neither can be shaped by what the pipeline did. Claude wrote drafts from the
   PDFs alone. A claim list counts only once a person has approved it.
+- The rubrics cover less than the claim lists, and each says why in its
+  `scope_notes`: three of HNN's five tasks, and six of PDE-FIND's seven table rows.
+- A rubric's `internal_target_ids` can only be filled in once extraction has named
+  the targets. They link the grader's claims to the matrix for the comparison and
+  never affect a grade (`tests/test_external_grader.py`).
+- Both papers print scaled numbers (x10^3, percent), so the claim lists and
+  rubrics accept either reading (`also_accept`). The grader and the scorer gained
+  that option in the same commit; neither is part of the frozen pipeline.
 
 ## Commands
 

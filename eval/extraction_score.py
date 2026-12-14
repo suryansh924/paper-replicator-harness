@@ -55,7 +55,9 @@ def matches(gold: dict, target: dict) -> bool:
     if not isinstance(value, (int, float)):
         return False
     tolerance = gold.get("value_tolerance", DEFAULT_VALUE_TOLERANCE)
-    return abs(value - gold["value"]) <= tolerance * max(abs(gold["value"]), 1e-12)
+    # A table with a scale factor or a percent sign can be read two ways.
+    return any(abs(value - stated) <= tolerance * max(abs(stated), 1e-12)
+               for stated in (gold["value"], *gold.get("also_accept", [])))
 
 
 def assign(gold: list[dict], targets: list[dict]) -> dict[int, int]:

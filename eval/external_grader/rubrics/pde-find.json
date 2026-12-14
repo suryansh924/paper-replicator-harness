@@ -1,0 +1,486 @@
+{
+ "paper_id": "pde-find",
+ "authored_from": "Rudy, Brunton, Proctor & Kutz, 'Data-driven discovery of partial differential equations', arXiv 1609.06401 (papers/pde-find/paper.pdf): Table I and the method text. Written before any run on this paper.",
+ "scope_notes": "Scoped to six rows of Table I. Out of scope, neither credited nor penalized: Navier-Stokes (the PDF does not specify the flow set-up needed to simulate it) and the Brownian-motion diffusion example, which states no number. The main text gives no initial conditions (they are in the supplement), so each tolerance, the paper's own +/- as a relative error, is hard to meet and an error smaller than the paper's by more than that spread is not credited.",
+ "root": {
+  "id": "pde-find-root",
+  "weight": 1.0,
+  "requirement": "PDE-FIND recovers each equation from data with the paper's accuracy.",
+  "children": [
+   {
+    "id": "kdv",
+    "weight": 1.0,
+    "requirement": "Korteweg-de Vries u_t + 6 u u_x + u_xxx = 0.",
+    "children": [
+     {
+      "id": "kdv-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "kdv-clean",
+        "requirement": "The report states the percent error in the recovered parameters for Korteweg-de Vries u_t + 6 u u_x + u_xxx = 0 on clean data: 1 +/- 0.2 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "KdV|Korteweg",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+        ],
+        "paper_value": 1,
+        "also_accept": [
+         0.01
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.2
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "kdv-noisy",
+        "requirement": "The report states the percent error in the recovered parameters for Korteweg-de Vries u_t + 6 u u_x + u_xxx = 0 on noisy data: 7 +/- 5 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "KdV|Korteweg",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+        ],
+        "paper_value": 7,
+        "also_accept": [
+         0.07
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.7143
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "kdv-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "kdv|korteweg|soliton",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     },
+     {
+      "id": "kdv-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Data for u_t + 6 u u_x + u_xxx = 0 with two solitons of different amplitude on x in [-30, 30] (512 points), t in [0, 20]. The code then builds a library of candidate terms (the solution, its spatial derivatives and their products), approximates u_t and the spatial derivatives numerically from the data, and selects a sparse right-hand side by sequential threshold ridge regression or an equivalent sparse regression. The reported number is the error of the recovered coefficients against the true ones.",
+      "code_locator": [
+       "kdv|korteweg|soliton",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     }
+    ]
+   },
+   {
+    "id": "burgers",
+    "weight": 1.0,
+    "requirement": "Burgers u_t + u u_x - eps u_xx = 0.",
+    "children": [
+     {
+      "id": "burgers-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "burgers-clean",
+        "requirement": "The report states the percent error in the recovered parameters for Burgers u_t + u u_x - eps u_xx = 0 on clean data: 0.15 +/- 0.06 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "Burgers",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+        ],
+        "paper_value": 0.15,
+        "also_accept": [
+         0.0015
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.4
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "burgers-noisy",
+        "requirement": "The report states the percent error in the recovered parameters for Burgers u_t + u u_x - eps u_xx = 0 on noisy data: 0.8 +/- 0.6 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "Burgers",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+        ],
+        "paper_value": 0.8,
+        "also_accept": [
+         0.008
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.75
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "burgers-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "burgers",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3,
+      "code_locator_exclude": [
+       "soliton"
+      ]
+     },
+     {
+      "id": "burgers-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Data for Burgers' equation u_t + u u_x - eps u_xx = 0 on x in [-8, 8] (256 points), t in [0, 10]. The code then builds a library of candidate terms (the solution, its spatial derivatives and their products), approximates u_t and the spatial derivatives numerically from the data, and selects a sparse right-hand side by sequential threshold ridge regression or an equivalent sparse regression. The reported number is the error of the recovered coefficients against the true ones.",
+      "code_locator": [
+       "burgers",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3,
+      "code_locator_exclude": [
+       "soliton"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "schrodinger",
+    "weight": 1.0,
+    "requirement": "Schroedinger harmonic oscillator i u_t + u_xx/2 - x^2 u/2 = 0.",
+    "children": [
+     {
+      "id": "schrodinger-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "schrodinger-clean",
+        "requirement": "The report states the percent error in the recovered parameters for Schroedinger harmonic oscillator i u_t + u_xx/2 - x^2 u/2 = 0 on clean data: 0.25 +/- 0.01 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "harmonic|oscillator|(?<!linear )Schr",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+        ],
+        "paper_value": 0.25,
+        "also_accept": [
+         0.0025
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.04
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "schrodinger-noisy",
+        "requirement": "The report states the percent error in the recovered parameters for Schroedinger harmonic oscillator i u_t + u_xx/2 - x^2 u/2 = 0 on noisy data: 10 +/- 7 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "harmonic|oscillator|(?<!linear )Schr",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+        ],
+        "paper_value": 10,
+        "also_accept": [
+         0.1
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.7
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "schrodinger-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "harmonic|oscillator|schr",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3,
+      "code_locator_exclude": [
+       "nonlinear schr|\\bnls\\b"
+      ]
+     },
+     {
+      "id": "schrodinger-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Complex-valued data for i u_t + u_xx/2 - x^2 u/2 = 0 on x in [-7.5, 7.5] (512 points), t in [0, 10]. The code then builds a library of candidate terms (the solution, its spatial derivatives and their products), approximates u_t and the spatial derivatives numerically from the data, and selects a sparse right-hand side by sequential threshold ridge regression or an equivalent sparse regression. The reported number is the error of the recovered coefficients against the true ones.",
+      "code_locator": [
+       "harmonic|oscillator|schr",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3,
+      "code_locator_exclude": [
+       "nonlinear schr|\\bnls\\b"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "nls",
+    "weight": 1.0,
+    "requirement": "nonlinear Schroedinger i u_t + u_xx/2 + |u|^2 u = 0.",
+    "children": [
+     {
+      "id": "nls-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "nls-clean",
+        "requirement": "The report states the percent error in the recovered parameters for nonlinear Schroedinger i u_t + u_xx/2 + |u|^2 u = 0 on clean data: 0.05 +/- 0.01 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "\\bNLS\\b|non-?linear Schr",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+        ],
+        "paper_value": 0.05,
+        "also_accept": [
+         0.0005
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.2
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "nls-noisy",
+        "requirement": "The report states the percent error in the recovered parameters for nonlinear Schroedinger i u_t + u_xx/2 + |u|^2 u = 0 on noisy data: 3 +/- 1 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "\\bNLS\\b|non-?linear Schr",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+        ],
+        "paper_value": 3,
+        "also_accept": [
+         0.03
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.3333
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "nls-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "\\bnls\\b|nonlinear schr",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     },
+     {
+      "id": "nls-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Complex-valued data for i u_t + u_xx/2 + |u|^2 u = 0 on x in [-5, 5] (512 points), t in [0, pi]. The code then builds a library of candidate terms (the solution, its spatial derivatives and their products), approximates u_t and the spatial derivatives numerically from the data, and selects a sparse right-hand side by sequential threshold ridge regression or an equivalent sparse regression. The reported number is the error of the recovered coefficients against the true ones.",
+      "code_locator": [
+       "\\bnls\\b|nonlinear schr",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     }
+    ]
+   },
+   {
+    "id": "ks",
+    "weight": 1.0,
+    "requirement": "Kuramoto-Sivashinsky u_t + u u_x + u_xx + u_xxxx = 0.",
+    "children": [
+     {
+      "id": "ks-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "ks-clean",
+        "requirement": "The report states the percent error in the recovered parameters for Kuramoto-Sivashinsky u_t + u u_x + u_xx + u_xxxx = 0 on clean data: 1.3 +/- 1.3 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "\\bKS\\b|Kuramoto|Sivashinsky",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+        ],
+        "paper_value": 1.3,
+        "also_accept": [
+         0.013
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 1.0
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "ks-noisy",
+        "requirement": "The report states the percent error in the recovered parameters for Kuramoto-Sivashinsky u_t + u u_x + u_xx + u_xxxx = 0 on noisy data: 70 +/- 27 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "\\bKS\\b|Kuramoto|Sivashinsky",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+        ],
+        "paper_value": 70,
+        "also_accept": [
+         0.7
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.3857
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "ks-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "kuramoto|sivashinsky",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     },
+     {
+      "id": "ks-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Data for u_t + u u_x + u_xx + u_xxxx = 0 on x in [0, 100] (1024 points), t in [0, 100]. The code then builds a library of candidate terms (the solution, its spatial derivatives and their products), approximates u_t and the spatial derivatives numerically from the data, and selects a sparse right-hand side by sequential threshold ridge regression or an equivalent sparse regression. The reported number is the error of the recovered coefficients against the true ones.",
+      "code_locator": [
+       "kuramoto|sivashinsky",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     }
+    ]
+   },
+   {
+    "id": "reaction-diffusion",
+    "weight": 1.0,
+    "requirement": "lambda-omega reaction-diffusion system.",
+    "children": [
+     {
+      "id": "reaction-diffusion-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "reaction-diffusion-clean",
+        "requirement": "The report states the percent error in the recovered parameters for lambda-omega reaction-diffusion system on clean data: 0.02 +/- 0.01 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "reaction|diffusion system",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:no( added)?[- ]noise|without\\b[^.]{0,30}noise|noise[- ]free|noiseless|clean data|(?<![\\d.])0\\s*% noise)"
+        ],
+        "paper_value": 0.02,
+        "also_accept": [
+         0.0002
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.5
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "reaction-diffusion-noisy",
+        "requirement": "The report states the percent error in the recovered parameters for lambda-omega reaction-diffusion system on noisy data: 3.8 +/- 2.4 percent.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "reaction|diffusion system",
+         "(?m)^(?:(?!\\(supports:).)*(?:error|accura)",
+         "(?m)^(?:(?!\\(supports:).)*(?:noisy|with\\b(?! no\\b)[^.]{0,30}noise|(?<![\\d.])(?:1|0\\.5)\\s*%\\s+(?:gaussian\\s+)?noise)"
+        ],
+        "paper_value": 3.8,
+        "also_accept": [
+         0.038
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.6316
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "reaction-diffusion-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "reaction",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     },
+     {
+      "id": "reaction-diffusion-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Data for u_t = 0.1 lap(u) + lambda u - omega v, v_t = 0.1 lap(v) + omega u + lambda v with A^2 = u^2 + v^2, omega = -beta A^2, lambda = 1 - A^2, on a two-dimensional grid over [-10, 10]^2, t in [0, 10]. The code then builds a library of candidate terms (the solution, its spatial derivatives and their products), approximates u_t and the spatial derivatives numerically from the data, and selects a sparse right-hand side by sequential threshold ridge regression or an equivalent sparse regression. The reported number is the error of the recovered coefficients against the true ones.",
+      "code_locator": [
+       "reaction",
+       "lstsq|pinv|solve|ridge"
+      ],
+      "max_candidates": 3
+     }
+    ]
+   }
+  ]
+ }
+}

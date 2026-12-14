@@ -67,3 +67,10 @@ def test_an_approved_list_loads(tmp_path):
     claims = [_gold("u", ["u"], 1.0)]
     (tmp_path / "p.json").write_text(json.dumps({"status": "approved", "approved_by": "x", "claims": claims}))
     assert es.load_gold("p", tmp_path) == claims
+
+
+def test_also_accept_reads_a_scaled_number_either_way():
+    gold = {"id": "g", "quantity_patterns": ["energy"], "value": 0.38, "also_accept": [0.00038]}
+    for expected in (0.38, 0.00038):
+        assert es.matches(gold, _target("t", "energy error", expected))
+    assert not es.matches(gold, _target("t", "energy error", 0.038))

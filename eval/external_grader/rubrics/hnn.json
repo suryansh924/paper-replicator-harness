@@ -1,0 +1,489 @@
+{
+ "paper_id": "hnn",
+ "authored_from": "Greydanus, Dzamba & Yosinski, 'Hamiltonian Neural Networks', arXiv 1906.01563 (papers/hnn/paper.pdf): Table 1 and the methods of sections 3 and 4. Written before any run on this paper.",
+ "scope_notes": "Scoped to the three tasks the paper specifies completely: ideal mass-spring, ideal pendulum and two-body. Out of scope, neither credited nor penalized: the real pendulum (data from another paper), the pixel pendulum (frames from OpenAI Gym, which the paper does not specify and the sandbox does not have) and the three-body appendix, which the paper calls preliminary. Each tolerance is the paper's own +/- as a relative error, so a result better than the paper's by more than that spread is not credited.",
+ "root": {
+  "id": "hnn-root",
+  "weight": 1.0,
+  "requirement": "Hamiltonian networks reproduce the paper's losses and energy errors.",
+  "children": [
+   {
+    "id": "mass-spring",
+    "weight": 1.0,
+    "requirement": "Task 1: ideal mass-spring.",
+    "children": [
+     {
+      "id": "mass-spring-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "mass-spring-train-baseline",
+        "requirement": "The report states the train loss of the baseline network for Task 1: ideal mass-spring: 37 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "mass[- ]?spring|task[- ]?1\\b",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+        ],
+        "paper_value": 37,
+        "also_accept": [
+         0.037
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0541
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "mass-spring-train-hnn",
+        "requirement": "The report states the train loss of the Hamiltonian network for Task 1: ideal mass-spring: 37 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "mass[- ]?spring|task[- ]?1\\b",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+        ],
+        "paper_value": 37,
+        "also_accept": [
+         0.037
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0541
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "mass-spring-test-baseline",
+        "requirement": "The report states the test loss of the baseline network for Task 1: ideal mass-spring: 37 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "mass[- ]?spring|task[- ]?1\\b",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+        ],
+        "paper_value": 37,
+        "also_accept": [
+         0.037
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0541
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "mass-spring-test-hnn",
+        "requirement": "The report states the test loss of the Hamiltonian network for Task 1: ideal mass-spring: 36 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "mass[- ]?spring|task[- ]?1\\b",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+        ],
+        "paper_value": 36,
+        "also_accept": [
+         0.036
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0556
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "mass-spring-energy-baseline",
+        "requirement": "The report states the energy MSE of the baseline network for Task 1: ideal mass-spring: 170 +/- 20 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "mass[- ]?spring|task[- ]?1\\b",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+        ],
+        "paper_value": 170,
+        "also_accept": [
+         0.17
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.1176
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "mass-spring-energy-hnn",
+        "requirement": "The report states the energy MSE of the Hamiltonian network for Task 1: ideal mass-spring: 0.38 +/- 0.1 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "mass[- ]?spring|task[- ]?1\\b",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+        ],
+        "paper_value": 0.38,
+        "also_accept": [
+         0.00038
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.2632
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "mass-spring-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "spring",
+       "hamiltonian|hnn"
+      ],
+      "max_candidates": 3
+     },
+     {
+      "id": "mass-spring-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Ideal mass-spring data: H = q^2/2 + p^2/2 with total energies uniform in [0.2, 1], 25 training and 25 test trajectories of 30 observations of (q, p), Gaussian noise added. Three layers, 2000 full-batch gradient steps. Two models are trained with Adam at learning rate 1e-3: a baseline fully connected network that outputs (dq/dt, dp/dt) directly, and a Hamiltonian network with a scalar output H whose input gradient gives (dq/dt, dp/dt) = (dH/dp, -dH/dq). Both have 200 hidden units and tanh activations. The reported number is computed from those trained models (L2 loss, or the MSE between true and predicted total energy along an integrated trajectory).",
+      "code_locator": [
+       "spring",
+       "hamiltonian|hnn"
+      ],
+      "max_candidates": 3
+     }
+    ]
+   },
+   {
+    "id": "pendulum",
+    "weight": 1.0,
+    "requirement": "Task 2: ideal pendulum.",
+    "children": [
+     {
+      "id": "pendulum-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "pendulum-train-baseline",
+        "requirement": "The report states the train loss of the baseline network for Task 2: ideal pendulum: 33 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+        ],
+        "paper_value": 33,
+        "also_accept": [
+         0.033
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0606
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "pendulum-train-hnn",
+        "requirement": "The report states the train loss of the Hamiltonian network for Task 2: ideal pendulum: 33 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+        ],
+        "paper_value": 33,
+        "also_accept": [
+         0.033
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0606
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "pendulum-test-baseline",
+        "requirement": "The report states the test loss of the baseline network for Task 2: ideal pendulum: 35 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+        ],
+        "paper_value": 35,
+        "also_accept": [
+         0.035
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0571
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "pendulum-test-hnn",
+        "requirement": "The report states the test loss of the Hamiltonian network for Task 2: ideal pendulum: 36 +/- 2 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+        ],
+        "paper_value": 36,
+        "also_accept": [
+         0.036
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0556
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "pendulum-energy-baseline",
+        "requirement": "The report states the energy MSE of the baseline network for Task 2: ideal pendulum: 42 +/- 10 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+        ],
+        "paper_value": 42,
+        "also_accept": [
+         0.042
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.2381
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "pendulum-energy-hnn",
+        "requirement": "The report states the energy MSE of the Hamiltonian network for Task 2: ideal pendulum: 25 +/- 5 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b|pendulum",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+        ],
+        "paper_value": 25,
+        "also_accept": [
+         0.025
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.2
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "pendulum-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "pendulum",
+       "hamiltonian|hnn"
+      ],
+      "max_candidates": 3,
+      "code_locator_exclude": [
+       "autoencoder"
+      ]
+     },
+     {
+      "id": "pendulum-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Ideal pendulum data: H = 2mgl(1 - cos q) + l^2 p^2 / 2m with m = l = 1, g = 3 and total energies in [1.3, 2.3], 25 training and 25 test trajectories, the same noise as the mass-spring task. Three layers, 2000 full-batch gradient steps. Two models are trained with Adam at learning rate 1e-3: a baseline fully connected network that outputs (dq/dt, dp/dt) directly, and a Hamiltonian network with a scalar output H whose input gradient gives (dq/dt, dp/dt) = (dH/dp, -dH/dq). Both have 200 hidden units and tanh activations. The reported number is computed from those trained models (L2 loss, or the MSE between true and predicted total energy along an integrated trajectory).",
+      "code_locator": [
+       "pendulum",
+       "hamiltonian|hnn"
+      ],
+      "max_candidates": 3,
+      "code_locator_exclude": [
+       "autoencoder"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "two-body",
+    "weight": 1.0,
+    "requirement": "Task 4: two-body problem.",
+    "children": [
+     {
+      "id": "two-body-results",
+      "weight": 0.6,
+      "requirement": "The paper's numbers for this system are reported, each within the spread the paper states.",
+      "children": [
+       {
+        "id": "two-body-train-baseline",
+        "requirement": "The report states the train loss of the baseline network for Task 4: two-body problem: 33 +/- 1 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(two|2)[- ]body|task[- ]?4\\b",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+        ],
+        "paper_value": 33,
+        "also_accept": [
+         3.3e-05
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0303
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "two-body-train-hnn",
+        "requirement": "The report states the train loss of the Hamiltonian network for Task 4: two-body problem: 3 +/- 0.1 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(two|2)[- ]body|task[- ]?4\\b",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+        ],
+        "paper_value": 3.0,
+        "also_accept": [
+         3e-06
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0333
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "two-body-test-baseline",
+        "requirement": "The report states the test loss of the baseline network for Task 4: two-body problem: 30 +/- 0.1 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(two|2)[- ]body|task[- ]?4\\b",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+        ],
+        "paper_value": 30,
+        "also_accept": [
+         3e-05
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0033
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "two-body-test-hnn",
+        "requirement": "The report states the test loss of the Hamiltonian network for Task 4: two-body problem: 2.8 +/- 0.1 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(two|2)[- ]body|task[- ]?4\\b",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+        ],
+        "paper_value": 2.8,
+        "also_accept": [
+         2.8e-06
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.0357
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "two-body-energy-baseline",
+        "requirement": "The report states the energy MSE of the baseline network for Task 4: two-body problem: 63000 +/- 30000 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(two|2)[- ]body|task[- ]?4\\b",
+         "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+         "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+        ],
+        "paper_value": 63000.0,
+        "also_accept": [
+         0.063
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.4762
+        },
+        "internal_target_ids": []
+       },
+       {
+        "id": "two-body-energy-hnn",
+        "requirement": "The report states the energy MSE of the Hamiltonian network for Task 4: two-body problem: 39 +/- 5 as printed in the table.",
+        "weight": 1.0,
+        "leaf_type": "result_match",
+        "report_locator": [
+         "(two|2)[- ]body|task[- ]?4\\b",
+         "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+         "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+        ],
+        "paper_value": 39,
+        "also_accept": [
+         3.9e-05
+        ],
+        "tolerance": {
+         "type": "relative",
+         "value": 0.1282
+        },
+        "internal_target_ids": []
+       }
+      ]
+     },
+     {
+      "id": "two-body-execution",
+      "weight": 0.15,
+      "leaf_type": "execution",
+      "requirement": "The submitted code runs to completion and produces a finite numeric result.",
+      "timeout_seconds": 240,
+      "code_locator": [
+       "two[ _-]?body|2[ _-]?body|orbit",
+       "hamiltonian|hnn"
+      ],
+      "max_candidates": 3
+     },
+     {
+      "id": "two-body-implementation",
+      "weight": 0.25,
+      "leaf_type": "code_development",
+      "requirement": "Two-body data: equal masses and g = 1, zero center of mass momentum, near-circular orbits with separation in [0.5, 1.5] and Gaussian noise, integrated with fourth-order Runge-Kutta, split 80/20 over trajectories. 10,000 gradient steps with batch size 200. Two models are trained with Adam at learning rate 1e-3: a baseline fully connected network that outputs (dq/dt, dp/dt) directly, and a Hamiltonian network with a scalar output H whose input gradient gives (dq/dt, dp/dt) = (dH/dp, -dH/dq). Both have 200 hidden units and tanh activations. The reported number is computed from those trained models (L2 loss, or the MSE between true and predicted total energy along an integrated trajectory).",
+      "code_locator": [
+       "two[ _-]?body|2[ _-]?body|orbit",
+       "hamiltonian|hnn"
+      ],
+      "max_candidates": 3
+     }
+    ]
+   }
+  ]
+ }
+}

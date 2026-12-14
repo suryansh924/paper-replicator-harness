@@ -1,0 +1,608 @@
+{
+ "paper_id": "hnn",
+ "status": "draft",
+ "approved_by": "",
+ "drafted_by": "Claude, from the PDF, on 2026-12-14 before any run on this paper",
+ "claims": [
+  {
+   "id": "mass-spring-train-baseline",
+   "quantity": "train loss of the baseline network",
+   "setting": "Task 1: ideal mass-spring",
+   "value": 37,
+   "also_accept": [
+    0.037
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "mass[- ]?spring|task[- ]?1\\b"
+   ]
+  },
+  {
+   "id": "mass-spring-train-hnn",
+   "quantity": "train loss of the Hamiltonian network",
+   "setting": "Task 1: ideal mass-spring",
+   "value": 37,
+   "also_accept": [
+    0.037
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "mass[- ]?spring|task[- ]?1\\b"
+   ]
+  },
+  {
+   "id": "mass-spring-test-baseline",
+   "quantity": "test loss of the baseline network",
+   "setting": "Task 1: ideal mass-spring",
+   "value": 37,
+   "also_accept": [
+    0.037
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "mass[- ]?spring|task[- ]?1\\b"
+   ]
+  },
+  {
+   "id": "mass-spring-test-hnn",
+   "quantity": "test loss of the Hamiltonian network",
+   "setting": "Task 1: ideal mass-spring",
+   "value": 36,
+   "also_accept": [
+    0.036
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "mass[- ]?spring|task[- ]?1\\b"
+   ]
+  },
+  {
+   "id": "mass-spring-energy-baseline",
+   "quantity": "energy MSE of the baseline network",
+   "setting": "Task 1: ideal mass-spring",
+   "value": 170,
+   "also_accept": [
+    0.17
+   ],
+   "quantity_patterns": [
+    "energy",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "mass[- ]?spring|task[- ]?1\\b"
+   ]
+  },
+  {
+   "id": "mass-spring-energy-hnn",
+   "quantity": "energy MSE of the Hamiltonian network",
+   "setting": "Task 1: ideal mass-spring",
+   "value": 0.38,
+   "also_accept": [
+    0.00038
+   ],
+   "quantity_patterns": [
+    "energy",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "mass[- ]?spring|task[- ]?1\\b"
+   ]
+  },
+  {
+   "id": "pendulum-train-baseline",
+   "quantity": "train loss of the baseline network",
+   "setting": "Task 2: ideal pendulum",
+   "value": 33,
+   "also_accept": [
+    0.033
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?2\\b"
+   ]
+  },
+  {
+   "id": "pendulum-train-hnn",
+   "quantity": "train loss of the Hamiltonian network",
+   "setting": "Task 2: ideal pendulum",
+   "value": 33,
+   "also_accept": [
+    0.033
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?2\\b"
+   ]
+  },
+  {
+   "id": "pendulum-test-baseline",
+   "quantity": "test loss of the baseline network",
+   "setting": "Task 2: ideal pendulum",
+   "value": 35,
+   "also_accept": [
+    0.035
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?2\\b"
+   ]
+  },
+  {
+   "id": "pendulum-test-hnn",
+   "quantity": "test loss of the Hamiltonian network",
+   "setting": "Task 2: ideal pendulum",
+   "value": 36,
+   "also_accept": [
+    0.036
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?2\\b"
+   ]
+  },
+  {
+   "id": "pendulum-energy-baseline",
+   "quantity": "energy MSE of the baseline network",
+   "setting": "Task 2: ideal pendulum",
+   "value": 42,
+   "also_accept": [
+    0.042
+   ],
+   "quantity_patterns": [
+    "energy",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?2\\b"
+   ]
+  },
+  {
+   "id": "pendulum-energy-hnn",
+   "quantity": "energy MSE of the Hamiltonian network",
+   "setting": "Task 2: ideal pendulum",
+   "value": 25,
+   "also_accept": [
+    0.025
+   ],
+   "quantity_patterns": [
+    "energy",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?2\\b"
+   ]
+  },
+  {
+   "id": "real-pendulum-train-baseline",
+   "quantity": "train loss of the baseline network",
+   "setting": "Task 3: real pendulum",
+   "value": 2.7,
+   "also_accept": [
+    0.0027
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?3\\b"
+   ]
+  },
+  {
+   "id": "real-pendulum-train-hnn",
+   "quantity": "train loss of the Hamiltonian network",
+   "setting": "Task 3: real pendulum",
+   "value": 9.2,
+   "also_accept": [
+    0.0092
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?3\\b"
+   ]
+  },
+  {
+   "id": "real-pendulum-test-baseline",
+   "quantity": "test loss of the baseline network",
+   "setting": "Task 3: real pendulum",
+   "value": 2.2,
+   "also_accept": [
+    0.0022
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?3\\b"
+   ]
+  },
+  {
+   "id": "real-pendulum-test-hnn",
+   "quantity": "test loss of the Hamiltonian network",
+   "setting": "Task 3: real pendulum",
+   "value": 6.0,
+   "also_accept": [
+    0.006
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?3\\b"
+   ]
+  },
+  {
+   "id": "real-pendulum-energy-baseline",
+   "quantity": "energy MSE of the baseline network",
+   "setting": "Task 3: real pendulum",
+   "value": 390,
+   "also_accept": [
+    0.39
+   ],
+   "quantity_patterns": [
+    "energy",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?3\\b"
+   ]
+  },
+  {
+   "id": "real-pendulum-energy-hnn",
+   "quantity": "energy MSE of the Hamiltonian network",
+   "setting": "Task 3: real pendulum",
+   "value": 14,
+   "also_accept": [
+    0.014
+   ],
+   "quantity_patterns": [
+    "energy",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pendulum|task[- ]?3\\b"
+   ]
+  },
+  {
+   "id": "two-body-train-baseline",
+   "quantity": "train loss of the baseline network",
+   "setting": "Task 4: two-body problem",
+   "value": 33,
+   "also_accept": [
+    3.3e-05
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "(two|2)[- ]body|task[- ]?4\\b"
+   ]
+  },
+  {
+   "id": "two-body-train-hnn",
+   "quantity": "train loss of the Hamiltonian network",
+   "setting": "Task 4: two-body problem",
+   "value": 3.0,
+   "also_accept": [
+    3e-06
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "(two|2)[- ]body|task[- ]?4\\b"
+   ]
+  },
+  {
+   "id": "two-body-test-baseline",
+   "quantity": "test loss of the baseline network",
+   "setting": "Task 4: two-body problem",
+   "value": 30,
+   "also_accept": [
+    3e-05
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "(two|2)[- ]body|task[- ]?4\\b"
+   ]
+  },
+  {
+   "id": "two-body-test-hnn",
+   "quantity": "test loss of the Hamiltonian network",
+   "setting": "Task 4: two-body problem",
+   "value": 2.8,
+   "also_accept": [
+    2.8e-06
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "(two|2)[- ]body|task[- ]?4\\b"
+   ]
+  },
+  {
+   "id": "two-body-energy-baseline",
+   "quantity": "energy MSE of the baseline network",
+   "setting": "Task 4: two-body problem",
+   "value": 63000.0,
+   "also_accept": [
+    0.063
+   ],
+   "quantity_patterns": [
+    "energy",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "(two|2)[- ]body|task[- ]?4\\b"
+   ]
+  },
+  {
+   "id": "two-body-energy-hnn",
+   "quantity": "energy MSE of the Hamiltonian network",
+   "setting": "Task 4: two-body problem",
+   "value": 39,
+   "also_accept": [
+    3.9e-05
+   ],
+   "quantity_patterns": [
+    "energy",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "(two|2)[- ]body|task[- ]?4\\b"
+   ]
+  },
+  {
+   "id": "pixel-train-baseline",
+   "quantity": "train loss of the baseline network",
+   "setting": "Task 5: pixel pendulum",
+   "value": 18,
+   "also_accept": [
+    0.018
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pixel|task[- ]?5\\b"
+   ]
+  },
+  {
+   "id": "pixel-train-hnn",
+   "quantity": "train loss of the Hamiltonian network",
+   "setting": "Task 5: pixel pendulum",
+   "value": 19,
+   "also_accept": [
+    0.019
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pixel|task[- ]?5\\b"
+   ]
+  },
+  {
+   "id": "pixel-test-baseline",
+   "quantity": "test loss of the baseline network",
+   "setting": "Task 5: pixel pendulum",
+   "value": 17,
+   "also_accept": [
+    0.017
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pixel|task[- ]?5\\b"
+   ]
+  },
+  {
+   "id": "pixel-test-hnn",
+   "quantity": "test loss of the Hamiltonian network",
+   "setting": "Task 5: pixel pendulum",
+   "value": 18,
+   "also_accept": [
+    0.018
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pixel|task[- ]?5\\b"
+   ]
+  },
+  {
+   "id": "pixel-energy-baseline",
+   "quantity": "energy MSE of the baseline network",
+   "setting": "Task 5: pixel pendulum",
+   "value": 9.3,
+   "also_accept": [
+    0.0093
+   ],
+   "quantity_patterns": [
+    "energy",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "pixel|task[- ]?5\\b"
+   ]
+  },
+  {
+   "id": "pixel-energy-hnn",
+   "quantity": "energy MSE of the Hamiltonian network",
+   "setting": "Task 5: pixel pendulum",
+   "value": 0.15,
+   "also_accept": [
+    0.00015
+   ],
+   "quantity_patterns": [
+    "energy",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "pixel|task[- ]?5\\b"
+   ]
+  },
+  {
+   "id": "three-body-train-baseline",
+   "quantity": "train loss of the baseline network",
+   "setting": "Task 4b: three-body problem (appendix)",
+   "value": 9.6,
+   "also_accept": [
+    0.096
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "(three|3)[- ]body|task[- ]?4b"
+   ]
+  },
+  {
+   "id": "three-body-train-hnn",
+   "quantity": "train loss of the Hamiltonian network",
+   "setting": "Task 4b: three-body problem (appendix)",
+   "value": 8.0,
+   "also_accept": [
+    0.08
+   ],
+   "quantity_patterns": [
+    "train",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "(three|3)[- ]body|task[- ]?4b"
+   ]
+  },
+  {
+   "id": "three-body-test-baseline",
+   "quantity": "test loss of the baseline network",
+   "setting": "Task 4b: three-body problem (appendix)",
+   "value": 38,
+   "also_accept": [
+    0.38
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "(three|3)[- ]body|task[- ]?4b"
+   ]
+  },
+  {
+   "id": "three-body-test-hnn",
+   "quantity": "test loss of the Hamiltonian network",
+   "setting": "Task 4b: three-body problem (appendix)",
+   "value": 49,
+   "also_accept": [
+    0.49
+   ],
+   "quantity_patterns": [
+    "test",
+    "loss",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "(three|3)[- ]body|task[- ]?4b"
+   ]
+  },
+  {
+   "id": "three-body-energy-baseline",
+   "quantity": "energy MSE of the baseline network",
+   "setting": "Task 4b: three-body problem (appendix)",
+   "value": 11000.0,
+   "also_accept": [
+    110.0
+   ],
+   "quantity_patterns": [
+    "energy",
+    "baseline"
+   ],
+   "setting_patterns": [
+    "(three|3)[- ]body|task[- ]?4b"
+   ]
+  },
+  {
+   "id": "three-body-energy-hnn",
+   "quantity": "energy MSE of the Hamiltonian network",
+   "setting": "Task 4b: three-body problem (appendix)",
+   "value": 4.2,
+   "also_accept": [
+    0.042
+   ],
+   "quantity_patterns": [
+    "energy",
+    "\\bHNN\\b|hamiltonian"
+   ],
+   "setting_patterns": [
+    "(three|3)[- ]body|task[- ]?4b"
+   ]
+  }
+ ]
+}
