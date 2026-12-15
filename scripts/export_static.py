@@ -35,6 +35,9 @@ PAGES = [
     ("pde-find", "PDE-FIND: held out", "papers/pde-find/workspace",
      "Rudy, Brunton, Proctor & Kutz, arXiv 1609.06401. Run once, after the prompts and gates "
      "were frozen. A negative result."),
+    ("hnn", "HNN: held out", "papers/hnn/workspace",
+     "Greydanus, Dzamba & Yosinski, arXiv 1906.01563. Run once, after the prompts and gates "
+     "were frozen. A negative result."),
 ]
 
 STYLE = """

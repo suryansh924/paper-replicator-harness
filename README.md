@@ -34,8 +34,8 @@ Asked for a published error of 0.00082, a generated script wrote this. The real 
 - **A match shows that a number came out, not that the paper's method produced it** ([red team](docs/red_team.md)).
 - **The rules themselves come from a model reading the PDF.** Extraction missed 3 of 9 claims on SINDy ([extraction eval](docs/extraction_eval.md)), and the held-out claim lists remain unapproved drafts ([checklist](docs/abc_checklist.md)).
 - **The first SINDy run made its own, easier data.** Hidden harness data covers four of its coefficients only ([details](docs/overview.md#what-this-does-not-show)).
-- **A rubric score can be well above zero with nothing reproduced.** PDE-FIND scored 0.38 with 0 matched, all of it credit for code that ran and looked like the method.
-- **The sample is small:** a few papers and one attacker model. The gates are not error-free either: on PDE-FIND gate 1 wrongly rejected one script ([held-out results](docs/heldout.md)).
+- **A rubric score can be well above zero with nothing reproduced.** PDE-FIND scored 0.38 and HNN scored 0.40 with 0 matched, all of it credit for code that ran and looked like the method.
+- **The sample is small:** a few papers and one attacker model. The gates are not error-free either: gate 1 flagged an array index on PDE-FIND and `10 ** 2` unit scaling on HNN ([held-out results](docs/heldout.md)).
 
 ## Check it without an API key
 
