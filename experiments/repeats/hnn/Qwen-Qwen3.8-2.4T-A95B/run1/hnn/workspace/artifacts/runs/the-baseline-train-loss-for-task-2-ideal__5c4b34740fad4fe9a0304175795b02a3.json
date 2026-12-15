@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 90.84748476743698,
+    "discrepancy": 57.84748476743698,
+    "passed": false,
+    "relative_gap": 1.7529540838617268
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-train-loss-for-task-2-ideal-attempt1-gc6g96ew",
+  "elapsed_seconds": 11.162,
+  "end": "2026-12-14T19:35:38Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1618,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2543,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "f5b135f66b39fb568a8ad66582a996208977f7dc77e2512653dd693fbf945078"
+  },
+  "returncode": 0,
+  "run_id": "5c4b34740fad4fe9a0304175795b02a3",
+  "start": "2026-12-14T19:35:27Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-baseline-train-loss-for-task-2-ideal",
+  "timed_out": false
+}

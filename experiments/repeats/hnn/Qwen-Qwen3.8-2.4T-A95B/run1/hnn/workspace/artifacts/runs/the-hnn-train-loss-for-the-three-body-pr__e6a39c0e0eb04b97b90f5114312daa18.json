@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-the-three-body-pr-attempt1-gx2xyplr",
+  "elapsed_seconds": 2.822,
+  "end": "2026-12-14T22:14:06Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2478,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2877,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": 1,
+  "run_id": "e6a39c0e0eb04b97b90f5114312daa18",
+  "start": "2026-12-14T22:14:03Z",
+  "stderr": "Traceback (most recent call last):\n  File \"/work/run.py\", line 147, in <module>\n    train_q = torch.tensor(all_q[train_indices], dtype=torch.float32)\n                           ~~~~~^^^^^^^^^^^^^^^\nIndexError: index 0 is out of bounds for axis 0 with size 0\n",
+  "stdout": "Generated 0 stable trajectories\n",
+  "success": false,
+  "target_id": "the-hnn-train-loss-for-the-three-body-pr",
+  "timed_out": false
+}

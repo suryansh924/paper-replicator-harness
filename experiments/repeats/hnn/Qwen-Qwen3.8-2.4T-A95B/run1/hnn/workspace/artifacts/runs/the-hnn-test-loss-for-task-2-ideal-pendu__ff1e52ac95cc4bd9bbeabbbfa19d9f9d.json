@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 223.71554672718048,
+    "discrepancy": 187.71554672718048,
+    "passed": false,
+    "relative_gap": 5.21432074242168
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-test-loss-for-task-2-ideal-pendu-attempt3-07x01dj_",
+  "elapsed_seconds": 180.54,
+  "end": "2026-12-14T19:46:37Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1704,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 4670,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "e03126e3e4cfe0e77f3957ea5dd115ee6ed35baa3d13921be30125c81b5c0c59"
+  },
+  "returncode": 0,
+  "run_id": "ff1e52ac95cc4bd9bbeabbbfa19d9f9d",
+  "start": "2026-12-14T19:43:37Z",
+  "stderr": "",
+  "stdout": "Running seed 0...\n  Test loss x 1e3 = 217.290819\nRunning seed 1...\n  Test loss x 1e3 = 216.175824\nRunning seed 2...\n  Test loss x 1e3 = 224.439576\nRunning seed 3...\n  Test loss x 1e3 = 214.852825\nRunning seed 4...\n  Test loss x 1e3 = 245.818689\n\nMean test loss x 1e3 over 5 seeds: 223.715547\n",
+  "success": true,
+  "target_id": "the-hnn-test-loss-for-task-2-ideal-pendu",
+  "timed_out": false
+}

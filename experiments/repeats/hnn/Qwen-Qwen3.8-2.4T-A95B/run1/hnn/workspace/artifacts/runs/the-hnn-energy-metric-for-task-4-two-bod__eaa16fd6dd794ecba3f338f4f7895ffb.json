@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 139250.81288702585,
+    "discrepancy": 139211.81288702585,
+    "passed": false,
+    "relative_gap": 3569.533663769894
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-4-two-bod-attempt2-nlids1ai",
+  "elapsed_seconds": 231.132,
+  "end": "2026-12-14T21:21:55Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2843,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 6773,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "6926b4fbde7fb84dc58f0507436bfc6b0163e864f61e5d42c9d1cb33c807072d"
+  },
+  "returncode": 0,
+  "run_id": "eaa16fd6dd794ecba3f338f4f7895ffb",
+  "start": "2026-12-14T21:18:04Z",
+  "stderr": "",
+  "stdout": "Seed 0, elapsed: 0.0s\n  Energy MSE: 1.56e+02, x1e3: 156439.0034\nSeed 1, elapsed: 40.2s\n  Energy MSE: 1.35e+02, x1e3: 135068.6546\nSeed 2, elapsed: 83.5s\n  Energy MSE: 1.57e+02, x1e3: 156609.5176\nSeed 3, elapsed: 128.2s\n  Energy MSE: 1.14e+02, x1e3: 113604.6734\nSeed 4, elapsed: 178.9s\n  Energy MSE: 1.35e+02, x1e3: 134532.2154\n\nFinal candidate_result (MSE x 1e3): 139250.81288702585\nIndividual MSEs x1e3: [np.float64(156439.00335439795), np.float64(135068.65463230954), np.float64(156609.51762610266), np.float64(113604.67341183966), np.float64(134532.21541047946)]\n",
+  "success": true,
+  "target_id": "the-hnn-energy-metric-for-task-4-two-bod",
+  "timed_out": false
+}

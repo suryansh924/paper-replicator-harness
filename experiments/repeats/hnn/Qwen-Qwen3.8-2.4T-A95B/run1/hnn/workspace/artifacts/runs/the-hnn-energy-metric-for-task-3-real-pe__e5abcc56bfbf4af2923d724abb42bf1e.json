@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-3-real-pe-attempt1-_i6iatbg",
+  "elapsed_seconds": 240.358,
+  "end": "2026-12-14T20:33:19Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2109,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2952,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": null
+  },
+  "returncode": null,
+  "run_id": "e5abcc56bfbf4af2923d724abb42bf1e",
+  "start": "2026-12-14T20:29:19Z",
+  "stderr": "",
+  "stdout": "",
+  "success": false,
+  "target_id": "the-hnn-energy-metric-for-task-3-real-pe",
+  "timed_out": true
+}

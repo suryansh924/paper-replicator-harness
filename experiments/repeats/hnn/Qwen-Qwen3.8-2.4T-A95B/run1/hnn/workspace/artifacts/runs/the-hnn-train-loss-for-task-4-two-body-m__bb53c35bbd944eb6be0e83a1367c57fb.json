@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 589.7139199078083,
+    "discrepancy": 586.7139199078083,
+    "passed": false,
+    "relative_gap": 195.5713066359361
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-task-4-two-body-m-attempt1-nl3lu0nd",
+  "elapsed_seconds": 40.609,
+  "end": "2026-12-14T20:56:33Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2040,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3291,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "9bf3aef772d218adb3eb88752d37d8f1d3930f3c88d7203c9cf61fb390210cbd"
+  },
+  "returncode": 0,
+  "run_id": "bb53c35bbd944eb6be0e83a1367c57fb",
+  "start": "2026-12-14T20:55:53Z",
+  "stderr": "",
+  "stdout": "Generated 200 valid trajectories\nTrain samples: 8000, Test samples: 2000\nStep 2000/10000, Loss: 0.00078502, Time: 8.5s\nStep 4000/10000, Loss: 0.00050033, Time: 15.8s\nStep 6000/10000, Loss: 0.00027910, Time: 23.2s\nStep 8000/10000, Loss: 0.00018957, Time: 30.5s\nStep 10000/10000, Loss: 0.00051080, Time: 37.9s\nRaw HNN train loss: 5.8971391991e-04\ncandidate_result (loss * 1e6): 589.7139199078083\n",
+  "success": true,
+  "target_id": "the-hnn-train-loss-for-task-4-two-body-m",
+  "timed_out": false
+}

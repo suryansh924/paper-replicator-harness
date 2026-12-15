@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.3375524262082763,
+    "discrepancy": 35.662447573791724,
+    "passed": false,
+    "relative_gap": 0.9906235437164368
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-test-loss-for-task-1-ideal-mass-attempt3-5y8h9p9m",
+  "elapsed_seconds": 124.857,
+  "end": "2026-12-14T19:16:59Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 3188,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 5101,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "44f3b2d6227d1d730cca58efdaa72f78836c0d5618fad478c11e27ec7bc82249"
+  },
+  "returncode": 0,
+  "run_id": "2d3c8d4f757b483ab72c0503341a884e",
+  "start": "2026-12-14T19:14:54Z",
+  "stderr": "",
+  "stdout": "Run 1: test loss = 0.000136\nRun 2: test loss = 0.000109\nRun 3: test loss = 0.000189\nRun 4: test loss = 0.000043\nRun 5: test loss = 0.001211\n\nMean test loss: 0.000338\nCandidate result (x10^3): 0.337552\n",
+  "success": true,
+  "target_id": "the-hnn-test-loss-for-task-1-ideal-mass",
+  "timed_out": false
+}

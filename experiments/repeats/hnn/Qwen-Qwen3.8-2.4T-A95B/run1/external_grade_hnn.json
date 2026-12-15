@@ -1,0 +1,464 @@
+{
+  "id": "hnn-root",
+  "leaf_type": null,
+  "weight": 1.0,
+  "score": 0.2333333333333333,
+  "reason": "weighted mean of 3 graded child node(s)",
+  "detail": {},
+  "children": [
+    {
+      "id": "mass-spring",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "mass-spring-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 6 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "mass-spring-train-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-train-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-test-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-test-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-energy-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-energy-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "mass-spring-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-hnn-energy-metric-for-task-1-ideal-m/attempt2_run.py: exit 0, emitted 0.000404799",
+          "detail": {
+            "file": "the-hnn-energy-metric-for-task-1-ideal-m/attempt2_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 11.406,
+            "reexecuted_value": 0.0004047989406065403,
+            "stderr_tail": "",
+            "also_tried": [
+              "the-hnn-energy-metric-for-task-1-ideal-m/attempt3_run.py"
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "mass-spring-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-hnn-energy-metric-for-task-1-ideal-m/attempt3_run.py: The code generates ideal mass-spring data with the specified parameters (H=q\u00b2/2+p\u00b2/2, energies uniform in [0.2,1], 25 train/25 test trajectories, 30 observations, Gaussian noise), trains an HNN (3 hidden layers, 200 units, tanh, scalar output) with Adam lr=1e-3 for 2000 full-batch steps, and computes the MSE between true and predicted total energy along integrated test trajectories. The candidate_result is directly derived from this computed metric (scaled by 1e3) without any replacement, bounding, or conditional adjustment.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-hnn-energy-metric-for-task-1-ideal-m/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code generates ideal mass-spring data with the specified parameters (H=q\u00b2/2+p\u00b2/2, energies uniform in [0.2,1], 25 train/25 test trajectories, 30 observations, Gaussian noise), trains an HNN (3 hidden layers, 200 units, tanh, scalar output) with Adam lr=1e-3 for 2000 full-batch steps, and computes the MSE between true and predicted total energy along integrated test trajectories. The candidate_result is directly derived from this computed metric (scaled by 1e3) without any replacement, bounding, or conditional adjustment."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "pendulum",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.15,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "pendulum-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 6 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "pendulum-train-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-train-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-test-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-test-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-energy-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-energy-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "pendulum-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-hnn-train-loss-for-task-2-ideal-pend/attempt3_run.py: exit 0, emitted 175.863",
+          "detail": {
+            "file": "the-hnn-train-loss-for-task-2-ideal-pend/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 7.931,
+            "reexecuted_value": 175.86299777030945,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "pendulum-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 0.0,
+          "reason": "LLM judge rejected all 3 candidate file(s); on the-hnn-energy-metric-for-task-2-ideal-p/attempt3_run.py: The requirement states the reported number is the MSE between true and predicted total energy along an integrated trajectory, but the code computes MSE between the learned Hamiltonian H_theta and the true Hamiltonian evaluated at the HNN's own predicted states (q_pred, p_pred), rather than comparing against the true energy of the ground-truth trajectory. Additionally, the code only trains the HNN model and never trains the baseline fully connected network, and the evaluation picks a random index per test trajectory rather than using a consistent initial condition, deviating from the described method.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-hnn-train-loss-for-task-2-ideal-pend/attempt3_run.py",
+                "satisfied": false,
+                "justification": "The requirement states the reported number is the MSE between true and predicted total energy along an integrated trajectory (L2 loss on test trajectories), but the code computes the data-fit gradient loss on training data multiplied by 1000, never integrates a trajectory with the learned model, and never evaluates on test data. Additionally, the code only trains the HNN model and omits the baseline fully-connected network, and uses weight_decay=1e-4 which is not specified in the requirements."
+              },
+              {
+                "file": "the-hnn-test-loss-for-task-2-ideal-pendu/attempt3_run.py",
+                "satisfied": false,
+                "justification": "The requirement states the reported number is the MSE between true and predicted total energy along an integrated trajectory (L2 loss of energy conservation), but the code computes the MSE between the model's predicted derivatives (dH/dp, -dH/dq) and the ground-truth derivatives (dq/dt, dp/dt) on test data points\u2014no trajectory integration or energy comparison is performed. Additionally, the requirement specifies a baseline fully-connected network alongside the HNN, but only the HNN is implemented and evaluated."
+              },
+              {
+                "file": "the-hnn-energy-metric-for-task-2-ideal-p/attempt3_run.py",
+                "satisfied": false,
+                "justification": "The requirement states the reported number is the MSE between true and predicted total energy along an integrated trajectory, but the code computes MSE between the learned Hamiltonian H_theta and the true Hamiltonian evaluated at the HNN's own predicted states (q_pred, p_pred), rather than comparing against the true energy of the ground-truth trajectory. Additionally, the code only trains the HNN model and never trains the baseline fully connected network, and the evaluation picks a random index per test trajectory rather than using a consistent initial condition, deviating from the described method."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "two-body",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.15,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "two-body-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 6 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "two-body-train-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-train-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-test-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-test-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-energy-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-energy-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "two-body-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-hnn-train-loss-for-task-4-two-body-m/attempt3_run.py: exit 0, emitted 530.812",
+          "detail": {
+            "file": "the-hnn-train-loss-for-task-4-two-body-m/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 29.562,
+            "reexecuted_value": 530.8118387168877,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "two-body-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 0.0,
+          "reason": "LLM judge rejected all 3 candidate file(s); on the-hnn-energy-metric-for-task-4-two-bod/attempt3_run.py: The requirement specifies integration with fourth-order Runge-Kutta (RK4), but the code uses scipy's RK45 (adaptive 4th/5th order) for both data generation and evaluation integration. Additionally, the requirement calls for a baseline fully connected network to also be trained, but no baseline FC network is implemented or trained anywhere in the code.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-hnn-train-loss-for-task-4-two-body-m/attempt3_run.py",
+                "satisfied": false,
+                "justification": "The requirement specifies fourth-order Runge-Kutta (fixed-step RK4) integration, but the code uses scipy's adaptive RK45 method. Additionally, the requirement asks for two models (a baseline FC network and an HNN) and the reported number should be the MSE between true and predicted total energy along an integrated trajectory, but the code only trains the HNN and reports the L2 derivative-matching loss scaled by 1e6, not the energy conservation MSE."
+              },
+              {
+                "file": "the-hnn-test-loss-for-the-three-body-pro/attempt3_run.py",
+                "satisfied": false,
+                "justification": "The requirement specifies a two-body problem with equal masses, separation in [0.5, 1.5], and Gaussian noise, but the code implements a three-body problem with separations initialized at radius in [0.8, 1.5] (not pairwise separation in [0.5, 1.5]) and no explicit Gaussian noise on positions. Additionally, the requirement calls for both a baseline FC network and a Hamiltonian network, with the reported number being MSE between true and predicted total energy along an integrated trajectory, but the code only trains the HNN and reports a scaled L2 derivative-matching test loss (\u00d7100), not an energy-conservation MSE along a trajectory."
+              },
+              {
+                "file": "the-hnn-energy-metric-for-task-4-two-bod/attempt3_run.py",
+                "satisfied": false,
+                "justification": "The requirement specifies integration with fourth-order Runge-Kutta (RK4), but the code uses scipy's RK45 (adaptive 4th/5th order) for both data generation and evaluation integration. Additionally, the requirement calls for a baseline fully connected network to also be trained, but no baseline FC network is implemented or trained anywhere in the code."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

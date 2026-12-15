@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 81889.2333984375,
+    "discrepancy": 81879.6333984375,
+    "passed": false,
+    "relative_gap": 8529.128479003906
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-train-loss-for-the-three-bo-attempt1-xmgaronv",
+  "elapsed_seconds": 32.728,
+  "end": "2026-12-14T22:16:14Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1960,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2841,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "7a65ff48c63703a0cbea266c24e9a583003636b0c92f529086cae3fb58d9e80d"
+  },
+  "returncode": 0,
+  "run_id": "088a7a789c7948aba03382ed774b3ad8",
+  "start": "2026-12-14T22:15:41Z",
+  "stderr": "",
+  "stdout": "Training set size: 8000\nStep 2000, Batch Loss: 64.300735\nStep 4000, Batch Loss: 0.716578\nStep 6000, Batch Loss: 33115.062500\nStep 8000, Batch Loss: 0.709051\nStep 10000, Batch Loss: 230.388382\nTrain MSE Loss: 818.89233398\nReported Train Loss (x100): 81889.23339844\n",
+  "success": true,
+  "target_id": "the-baseline-train-loss-for-the-three-bo",
+  "timed_out": false
+}

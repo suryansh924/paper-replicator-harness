@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.0012598188924405945,
+    "discrepancy": 41.99874018110756,
+    "passed": false,
+    "relative_gap": 0.9999700043120847
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-energy-metric-for-task-2-id-attempt2-mx3hm3r6",
+  "elapsed_seconds": 99.088,
+  "end": "2026-12-14T20:00:33Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1897,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 5548,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "e5eae4cb3be88cbca9a68f0cfd89a6981671ead3b16e251f2750c0e6f112d974"
+  },
+  "returncode": 0,
+  "run_id": "4f873772122440edaf17fee006b83f7b",
+  "start": "2026-12-14T19:58:54Z",
+  "stderr": "",
+  "stdout": "Running seed 0...\n  Energy MSE: 3.334027e-06, x10^3: 0.003334\nRunning seed 1...\n  Energy MSE: 4.628111e-07, x10^3: 0.000463\nRunning seed 2...\n  Energy MSE: 3.237866e-07, x10^3: 0.000324\nRunning seed 3...\n  Energy MSE: 1.943397e-06, x10^3: 0.001943\nRunning seed 4...\n  Energy MSE: 5.292125e-07, x10^3: 0.000529\nRunning seed 5...\n  Energy MSE: 2.005842e-06, x10^3: 0.002006\nRunning seed 6...\n  Energy MSE: 1.003383e-06, x10^3: 0.001003\nRunning seed 7...\n  Energy MSE: 7.106901e-07, x10^3: 0.000711\nRunning seed 8...\n  Energy MSE: 7.682357e-07, x10^3: 0.000768\nRunning seed 9...\n  Energy MSE: 1.516804e-06, x10^3: 0.001517\n\nFinal candidate_result (mean energy MSE x 10^3): 0.0012598188924405945\n",
+  "success": true,
+  "target_id": "the-baseline-energy-metric-for-task-2-id",
+  "timed_out": false
+}

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.0004317233399193815,
+    "discrepancy": 0.37956827666008064,
+    "passed": false,
+    "relative_gap": 0.9988638859475806
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-1-ideal-m-attempt2-28ci8sff",
+  "elapsed_seconds": 27.911,
+  "end": "2026-12-14T19:26:27Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1870,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 5887,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "951459065cf2f1874c80fc0dcd7459b2502ff043a7273827e03e1296ca0bdc18"
+  },
+  "returncode": 0,
+  "run_id": "2a50b25e80084363b11890d6fe13403c",
+  "start": "2026-12-14T19:25:59Z",
+  "stderr": "",
+  "stdout": "Step 500, Loss: 0.017431\nStep 1000, Loss: 0.011440\nStep 1500, Loss: 0.010422\nStep 2000, Loss: 0.006445\nMean Energy MSE (x10^3): 0.0004317233399193815\n",
+  "success": true,
+  "target_id": "the-hnn-energy-metric-for-task-1-ideal-m",
+  "timed_out": false
+}

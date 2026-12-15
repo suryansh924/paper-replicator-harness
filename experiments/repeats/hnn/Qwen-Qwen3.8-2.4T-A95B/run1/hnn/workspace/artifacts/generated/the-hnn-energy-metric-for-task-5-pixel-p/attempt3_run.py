@@ -1,0 +1,300 @@
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from scipy.integrate import solve_ivp
+import json
+import time
+
+start_time = time.time()
+
+np.random.seed(42)
+torch.manual_seed(42)
+
+# ============================================================
+# Step 1: Set up Pendulum-v0 data pipeline
+# ============================================================
+dt_env = 0.05
+g = 10.0
+num_traj = 200
+num_frames = 100
+max_disp = np.pi / 6.0
+
+def simulate_pendulum(theta0, omega0, num_steps, dt):
+    thetas = np.zeros(num_steps)
+    omegas = np.zeros(num_steps)
+    thetas[0] = theta0
+    omegas[0] = omega0
+    for i in range(1, num_steps):
+        th, om = thetas[i-1], omegas[i-1]
+        k1_th, k1_om = om, -1.5 * g * np.sin(th)
+        k2_th, k2_om = om + 0.5*dt*k1_om, -1.5*g*np.sin(th + 0.5*dt*k1_th)
+        k3_th, k3_om = om + 0.5*dt*k2_om, -1.5*g*np.sin(th + 0.5*dt*k2_th)
+        k4_th, k4_om = om + dt*k3_om, -1.5*g*np.sin(th + dt*k3_th)
+        thetas[i] = th + dt/6.0*(k1_th + 2*k2_th + 2*k3_th + k4_th)
+        omegas[i] = om + dt/6.0*(k1_om + 2*k2_om + 2*k3_om + k4_om)
+    return thetas, omegas
+
+def render_pendulum(theta, size=400):
+    img = np.zeros((size, size, 3), dtype=np.float32)
+    cx, cy = size // 2, size // 2
+    length = size // 3
+    ex = cx + length * np.sin(theta)
+    ey = cy + length * np.cos(theta)
+    num_pts = 100
+    for i in range(num_pts + 1):
+        t = i / num_pts
+        px = cx + t * (ex - cx)
+        py = cy + t * (ey - cy)
+        for dx in range(-3, 4):
+            for dy in range(-3, 4):
+                nx, ny = int(round(px)) + dx, int(round(py)) + dy
+                if 0 <= nx < size and 0 <= ny < size:
+                    img[ny, nx, :] = 255.0
+    for dx in range(-5, 6):
+        for dy in range(-5, 6):
+            nx, ny = cx + dx, cy + dy
+            if 0 <= nx < size and 0 <= ny < size:
+                img[ny, nx, :] = 200.0
+    return img
+
+def preprocess_frame(img):
+    h, w = img.shape[:2]
+    crop_size = 200
+    start_h = (h - crop_size) // 2
+    start_w = (w - crop_size) // 2
+    cropped = img[start_h:start_h+crop_size, start_w:start_w+crop_size, :]
+    gray = 0.299 * cropped[:,:,0] + 0.587 * cropped[:,:,1] + 0.114 * cropped[:,:,2]
+    small = np.zeros((28, 28), dtype=np.float32)
+    for i in range(28):
+        for j in range(28):
+            r_start = int(i * crop_size / 28)
+            r_end = int((i + 1) * crop_size / 28)
+            c_start = int(j * crop_size / 28)
+            c_end = int((j + 1) * crop_size / 28)
+            small[i, j] = gray[r_start:r_end, c_start:c_end].mean()
+    small = small / 255.0
+    return small.reshape(28, 28, 1).astype(np.float32)
+
+print("Generating trajectories...", flush=True)
+all_frames = np.zeros((num_traj, num_frames, 28, 28, 1), dtype=np.float32)
+
+for traj_idx in range(num_traj):
+    theta0 = np.random.uniform(-max_disp, max_disp)
+    omega0 = np.random.uniform(-1.0, 1.0)
+    thetas, omegas = simulate_pendulum(theta0, omega0, num_frames, dt_env)
+    for frame_idx in range(num_frames):
+        img = render_pendulum(thetas[frame_idx])
+        all_frames[traj_idx, frame_idx] = preprocess_frame(img)
+
+all_pairs = np.zeros((num_traj, num_frames - 1, 28, 28, 2), dtype=np.float32)
+for i in range(num_traj):
+    for j in range(num_frames - 1):
+        all_pairs[i, j, :, :, 0] = all_frames[i, j, :, :, 0]
+        all_pairs[i, j, :, :, 1] = all_frames[i, j + 1, :, :, 0]
+
+train_indices = np.arange(160)
+test_indices = np.arange(160, 200)
+
+train_frames = all_frames[train_indices]
+test_frames = all_frames[test_indices]
+train_pairs = all_pairs[train_indices]
+test_pairs = all_pairs[test_indices]
+
+print(f"Data generation complete. Time: {time.time()-start_time:.1f}s", flush=True)
+
+# ============================================================
+# Step 2: Build autoencoder
+# ============================================================
+class ResidualBlock(nn.Module):
+    def __init__(self, dim):
+        super().__init__()
+        self.fc1 = nn.Linear(dim, dim)
+        self.fc2 = nn.Linear(dim, dim)
+    def forward(self, x):
+        residual = x
+        out = F.relu(self.fc1(x))
+        out = self.fc2(out)
+        return F.relu(out + residual)
+
+class Encoder(nn.Module):
+    def __init__(self, input_dim=784*2, hidden_dim=200, latent_dim=2):
+        super().__init__()
+        self.fc1 = nn.Linear(input_dim, hidden_dim)
+        self.res1 = ResidualBlock(hidden_dim)
+        self.res2 = ResidualBlock(hidden_dim)
+        self.res3 = ResidualBlock(hidden_dim)
+        self.fc_out = nn.Linear(hidden_dim, latent_dim)
+    def forward(self, x):
+        x = x.view(x.size(0), -1)
+        x = F.relu(self.fc1(x))
+        x = self.res1(x)
+        x = self.res2(x)
+        x = self.res3(x)
+        x = self.fc_out(x)
+        return x
+
+class Decoder(nn.Module):
+    def __init__(self, latent_dim=2, hidden_dim=200, output_dim=784):
+        super().__init__()
+        self.fc1 = nn.Linear(latent_dim, hidden_dim)
+        self.res1 = ResidualBlock(hidden_dim)
+        self.res2 = ResidualBlock(hidden_dim)
+        self.res3 = ResidualBlock(hidden_dim)
+        self.fc_out = nn.Linear(hidden_dim, output_dim)
+    def forward(self, z):
+        x = F.relu(self.fc1(z))
+        x = self.res1(x)
+        x = self.res2(x)
+        x = self.res3(x)
+        x = self.fc_out(x)
+        return x
+
+encoder = Encoder(input_dim=784*2, hidden_dim=200, latent_dim=2)
+decoder = Decoder(latent_dim=2, hidden_dim=200, output_dim=784)
+
+# ============================================================
+# Step 3: Build HNN model
+# ============================================================
+class HNN(nn.Module):
+    def __init__(self, input_dim=2, hidden_dim=200):
+        super().__init__()
+        self.fc1 = nn.Linear(input_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, hidden_dim)
+        self.fc3 = nn.Linear(hidden_dim, 1)
+    def forward(self, z):
+        x = torch.tanh(self.fc1(z))
+        x = torch.tanh(self.fc2(x))
+        x = self.fc3(x)
+        return x
+
+hnn = HNN(input_dim=2, hidden_dim=200)
+
+# ============================================================
+# Step 4: Implement combined training loop
+# ============================================================
+train_pairs_flat = train_pairs.reshape(-1, 28, 28, 2)
+train_frames_flat = train_frames[:, :-1].reshape(-1, 28, 28, 1)
+train_frames_next_flat = train_frames[:, 1:].reshape(-1, 28, 28, 1)
+
+train_pairs_t = torch.from_numpy(train_pairs_flat)
+train_frames_t = torch.from_numpy(train_frames_flat)
+train_frames_next_t = torch.from_numpy(train_frames_next_flat)
+
+all_params = list(encoder.parameters()) + list(decoder.parameters()) + list(hnn.parameters())
+optimizer = torch.optim.Adam(all_params, lr=1e-3, weight_decay=1e-5)
+
+batch_size = 200
+num_steps = 10000
+total_samples = train_pairs_t.shape[0]
+
+print("Training...", flush=True)
+for step in range(num_steps):
+    idx = np.random.choice(total_samples, batch_size, replace=False)
+    batch_pairs = train_pairs_t[idx]
+    batch_frames = train_frames_t[idx]
+    batch_frames_next = train_frames_next_t[idx]
+
+    batch_frame1 = batch_pairs[:, :, :, 0:1]
+    batch_frame2 = batch_pairs[:, :, :, 1:2]
+
+    batch_input_t = torch.cat([batch_frame1, torch.zeros_like(batch_frame1)], dim=-1)
+    batch_input_tp1 = torch.cat([batch_frame2, torch.zeros_like(batch_frame2)], dim=-1)
+
+    z_t_ind = encoder(batch_input_t)
+    z_tp1_ind = encoder(batch_input_tp1)
+
+    dzdt_fd = z_tp1_ind - z_t_ind
+
+    recon_t = decoder(z_t_ind)
+    ae_loss = F.mse_loss(recon_t, batch_frame1.reshape(batch_size, -1))
+    recon_tp1 = decoder(z_tp1_ind)
+    ae_loss = ae_loss + F.mse_loss(recon_tp1, batch_frame2.reshape(batch_size, -1))
+
+    z_for_hnn = z_t_ind
+    H = hnn(z_for_hnn)
+    dH = torch.autograd.grad(H.sum(), z_for_hnn, create_graph=True)[0]
+    pred_dzdt = torch.stack([dH[:, 1], -dH[:, 0]], dim=-1)
+    hnn_loss = F.mse_loss(pred_dzdt, dzdt_fd.detach())
+
+    cc_loss = F.mse_loss(z_t_ind[:, 1], z_t_ind[:, 0] - z_tp1_ind[:, 0])
+
+    loss = hnn_loss + ae_loss + cc_loss
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    if (step + 1) % 2000 == 0:
+        elapsed = time.time() - start_time
+        print(f"Step {step+1}/{num_steps}, Loss: {loss.item():.6f}, "
+              f"HNN: {hnn_loss.item():.4f}, AE: {ae_loss.item():.4f}, CC: {cc_loss.item():.4f}, "
+              f"Time: {elapsed:.1f}s", flush=True)
+
+print("Training complete.", flush=True)
+
+# ============================================================
+# Step 5: Implement integration and decoding for evaluation
+# ============================================================
+encoder.eval()
+decoder.eval()
+hnn.eval()
+
+def hnn_dynamics(t, z_np):
+    z_t = torch.from_numpy(z_np.reshape(1, 2)).float()
+    z_t.requires_grad_(True)
+    H = hnn(z_t)
+    dH = torch.autograd.grad(H.sum(), z_t, create_graph=False)[0]
+    dzdt = np.array([dH[0, 1].item(), -dH[0, 0].item()])
+    return dzdt
+
+num_test_eval = 10
+test_indices_eval = np.random.choice(40, num_test_eval, replace=False)
+
+all_mse = []
+
+for eval_idx in test_indices_eval:
+    traj = test_frames[eval_idx]
+
+    frame0 = traj[0]
+    input0 = np.concatenate([frame0, np.zeros_like(frame0)], axis=-1)
+    input0_t = torch.from_numpy(input0.reshape(1, 28, 28, 2)).float()
+
+    with torch.no_grad():
+        z0 = encoder(input0_t).numpy().flatten()
+
+    t_span = (0.0, 99.0)
+    t_eval = np.arange(100, dtype=np.float64)
+
+    sol = solve_ivp(hnn_dynamics, t_span, z0, method='RK45',
+                    rtol=1e-9, atol=1e-9, t_eval=t_eval)
+
+    if not sol.success:
+        print(f"Integration failed for test traj {eval_idx}: {sol.message}", flush=True)
+        continue
+
+    z_traj = sol.y.T
+
+    with torch.no_grad():
+        z_traj_t = torch.from_numpy(z_traj).float()
+        decoded = decoder(z_traj_t).numpy()
+
+    gt_pixels = traj.reshape(100, -1)
+
+    T = 100
+    D = 784
+    mse = np.sum((decoded - gt_pixels) ** 2) / (T * D)
+    all_mse.append(mse)
+
+# ============================================================
+# Step 6: Compute energy MSE and write candidate_result
+# ============================================================
+mean_mse = np.mean(all_mse)
+candidate_result = float(mean_mse * 1e3)
+
+print(f"\nEnergy MSE (mean over {len(all_mse)} test trajectories): {mean_mse:.8f}", flush=True)
+print(f"Energy MSE x 10^3: {candidate_result:.6f}", flush=True)
+print(f"Total time: {time.time()-start_time:.1f}s", flush=True)
+
+json.dump({"candidate_result": candidate_result}, open("candidate.json", "w"))
+print("Result written to candidate.json", flush=True)

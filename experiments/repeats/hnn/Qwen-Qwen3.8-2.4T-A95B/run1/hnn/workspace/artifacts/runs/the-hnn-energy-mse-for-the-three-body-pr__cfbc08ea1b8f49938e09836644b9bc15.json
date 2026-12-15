@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 65189.95216727251,
+    "discrepancy": 65185.75216727251,
+    "passed": false,
+    "relative_gap": 15520.41718268393
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-mse-for-the-three-body-pr-attempt3-9my03j1s",
+  "elapsed_seconds": 68.357,
+  "end": "2026-12-14T23:06:46Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 3212,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 6426,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "9305a5561b462e7e002be94a316a8efe13bef16a692231f12e595255b197b77c"
+  },
+  "returncode": 0,
+  "run_id": "cfbc08ea1b8f49938e09836644b9bc15",
+  "start": "2026-12-14T22:49:47Z",
+  "stderr": "",
+  "stdout": "Seed 0: Energy MSE * 100 = 65189.952167, elapsed = 1016.5s\n\nFinal candidate_result: 65189.95216727251\n",
+  "success": true,
+  "target_id": "the-hnn-energy-mse-for-the-three-body-pr",
+  "timed_out": false
+}

@@ -1,0 +1,12 @@
+{
+ "paper": "hnn",
+ "provider": "modal",
+ "model": "Qwen/Qwen3.8-2.4T-A95B",
+ "seconds": 15625,
+ "finished": true,
+ "usage": {
+  "calls": 200,
+  "prompt_tokens": 1967727,
+  "completion_tokens": 434323
+ }
+}

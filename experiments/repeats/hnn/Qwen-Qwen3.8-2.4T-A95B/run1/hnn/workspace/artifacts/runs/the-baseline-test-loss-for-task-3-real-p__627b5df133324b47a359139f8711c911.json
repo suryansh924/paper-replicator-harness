@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.20769576076418161,
+    "discrepancy": 1.9923042392358186,
+    "passed": false,
+    "relative_gap": 0.905592836016281
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-task-3-real-p-attempt1-su7ntxdx",
+  "elapsed_seconds": 84.201,
+  "end": "2026-12-14T20:25:38Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1517,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2617,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "1f927d2c8bf5619803368d7e4f5a72197bcb1f8ad573dba8f3c6fcf236d226ea"
+  },
+  "returncode": 0,
+  "run_id": "627b5df133324b47a359139f8711c911",
+  "start": "2026-12-14T20:24:14Z",
+  "stderr": "",
+  "stdout": "Dataset: 2000 time steps, dt=0.0500\nTrain: 1600, Test: 400\nSeed 0: test_loss = 0.000209, test_loss*1e3 = 0.2091\nSeed 1: test_loss = 0.000206, test_loss*1e3 = 0.2064\nSeed 2: test_loss = 0.000207, test_loss*1e3 = 0.2069\nSeed 3: test_loss = 0.000207, test_loss*1e3 = 0.2069\nSeed 4: test_loss = 0.000209, test_loss*1e3 = 0.2091\n\nMean test loss * 1e3 = 0.207696\n",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-task-3-real-p",
+  "timed_out": false
+}

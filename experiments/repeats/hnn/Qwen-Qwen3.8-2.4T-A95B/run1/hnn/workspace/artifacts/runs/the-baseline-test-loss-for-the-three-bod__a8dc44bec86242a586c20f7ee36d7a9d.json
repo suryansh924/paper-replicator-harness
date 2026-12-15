@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 146.7370468378067,
+    "discrepancy": 108.7370468378067,
+    "passed": false,
+    "relative_gap": 2.8615012325738607
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-the-three-bod-attempt1-mh4a0bm5",
+  "elapsed_seconds": 172.741,
+  "end": "2026-12-14T22:35:34Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2539,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2826,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "1d4d99bcba4a8c97eae7c1784a66ec84bd3507a18d38048aa0e2c8aed85c36b3"
+  },
+  "returncode": 0,
+  "run_id": "a8dc44bec86242a586c20f7ee36d7a9d",
+  "start": "2026-12-14T22:32:42Z",
+  "stderr": "",
+  "stdout": "Generating dataset...\nGenerated 1000 trajectories\nTrain: 40000 points, Test: 10000 points\nTraining seed 1/10...\n  Test loss: 1.450530, Test loss x 100: 145.0530\nTraining seed 2/10...\n  Test loss: 1.739417, Test loss x 100: 173.9417\nTraining seed 3/10...\n  Test loss: 0.879793, Test loss x 100: 87.9793\nTraining seed 4/10...\n  Test loss: 1.405401, Test loss x 100: 140.5401\nTraining seed 5/10...\n  Test loss: 1.377980, Test loss x 100: 137.7980\nTraining seed 6/10...\n  Test loss: 1.327775, Test loss x 100: 132.7775\nTraining seed 7/10...\n  Test loss: 1.361634, Test loss x 100: 136.1634\nTraining seed 8/10...\n  Test loss: 1.684254, Test loss x 100: 168.4254\nTraining seed 9/10...\n  Test loss: 1.585199, Test loss x 100: 158.5199\nTraining seed 10/10...\n  Test loss: 1.861722, Test loss x 100: 186.1722\n\nMean test loss x 10^2 over 10 seeds: 146.737047\n\ncandidate_result = 146.7370468378067\n",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-the-three-bod",
+  "timed_out": false
+}

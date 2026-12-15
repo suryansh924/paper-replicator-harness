@@ -1,0 +1,8 @@
+{
+  "author_code_access_policy": "deny",
+  "compute_env": {},
+  "created_at": "2026-12-14T19:00:36Z",
+  "paper_hash": "bd83fe321874ddad9471f83a642ae94ab7412fd9eb0add8caae84a0ee20d168b",
+  "paper_source": "experiments/repeats/hnn/Qwen-Qwen3.8-2.4T-A95B/run1/hnn/paper.pdf",
+  "rerun_instructions": "targets cloned from papers/hnn/workspace: repeated-run study, run1"
+}

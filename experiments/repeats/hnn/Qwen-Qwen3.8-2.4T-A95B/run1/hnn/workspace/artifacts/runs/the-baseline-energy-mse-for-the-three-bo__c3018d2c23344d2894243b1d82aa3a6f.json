@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 1420.663540851221,
+    "discrepancy": 320.6635408512209,
+    "passed": true,
+    "relative_gap": 0.29151230986474624
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-energy-mse-for-the-three-bo-attempt2-t36hjqs6",
+  "elapsed_seconds": 142.036,
+  "end": "2026-12-15T08:29:00Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2831,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 6206,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "e488e501dea30633bd8b0d0fdf0587430dfbf7d767eaeb9dd12e5d85a2005e9c"
+  },
+  "returncode": 0,
+  "run_id": "c3018d2c23344d2894243b1d82aa3a6f",
+  "start": "2026-12-15T08:13:37Z",
+  "stderr": "",
+  "stdout": "Generating trajectories...\n  Generated 200/1000 trajectories\n  Generated 400/1000 trajectories\n  Generated 600/1000 trajectories\n  Generated 800/1000 trajectories\n  Generated 1000/1000 trajectories\nGenerated 1000 valid trajectories\nTraining data shape: (40000, 12)\nTraining baseline model...\n  Step 2000/10000, Loss: 0.001416\n  Step 4000/10000, Loss: 0.014712\n  Step 6000/10000, Loss: 0.000708\n  Step 8000/10000, Loss: 0.000773\n  Step 10000/10000, Loss: 0.000520\nEvaluating energy MSE...\n  Evaluated 50/200 test trajectories, valid: 50\n  Evaluated 100/200 test trajectories, valid: 100\n  Evaluated 150/200 test trajectories, valid: 150\n  Evaluated 200/200 test trajectories, valid: 200\nNumber of valid test trajectories: 200\nAverage energy MSE (raw): 14.20663540851221\ncandidate_result (x10^2): 1420.663540851221\n",
+  "success": true,
+  "target_id": "the-baseline-energy-mse-for-the-three-bo",
+  "timed_out": false
+}

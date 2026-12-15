@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 58.37544873356819,
+    "discrepancy": 52.37544873356819,
+    "passed": false,
+    "relative_gap": 8.729241455594698
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-test-loss-for-task-3-real-pendul-attempt2-e276yd_h",
+  "elapsed_seconds": 76.784,
+  "end": "2026-12-14T20:21:48Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2098,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 5301,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "49446d1508c3bb378817b4b6ed393735cefb5b438cb85d65403c4af1a930ea2d"
+  },
+  "returncode": 0,
+  "run_id": "a93042865dd24cd4b4b9eb7b7042c229",
+  "start": "2026-12-14T20:20:31Z",
+  "stderr": "",
+  "stdout": "Seed 0: test_loss = 0.058064, test_loss*1e3 = 58.0645\nSeed 1: test_loss = 0.058310, test_loss*1e3 = 58.3097\nSeed 2: test_loss = 0.059825, test_loss*1e3 = 59.8250\nSeed 3: test_loss = 0.058698, test_loss*1e3 = 58.6977\nSeed 4: test_loss = 0.057814, test_loss*1e3 = 57.8145\nSeed 5: test_loss = 0.057094, test_loss*1e3 = 57.0940\nSeed 6: test_loss = 0.060322, test_loss*1e3 = 60.3220\nSeed 7: test_loss = 0.056342, test_loss*1e3 = 56.3421\nSeed 8: test_loss = 0.058221, test_loss*1e3 = 58.2208\nSeed 9: test_loss = 0.059064, test_loss*1e3 = 59.0642\n\nMean test loss * 1e3 = 58.3754\n",
+  "success": true,
+  "target_id": "the-hnn-test-loss-for-task-3-real-pendul",
+  "timed_out": false
+}

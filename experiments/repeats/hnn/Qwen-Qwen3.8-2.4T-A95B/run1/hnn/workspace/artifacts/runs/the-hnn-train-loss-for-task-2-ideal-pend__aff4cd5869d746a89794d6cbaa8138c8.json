@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 175.17158389091492,
+    "discrepancy": 142.17158389091492,
+    "passed": false,
+    "relative_gap": 4.30822981487621
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-task-2-ideal-pend-attempt1-x2fjq17j",
+  "elapsed_seconds": 15.79,
+  "end": "2026-12-14T19:33:33Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1934,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3141,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "6a6926ce8c246fdabb187ca74e3c43ee298635de8b6f865f8db30a281fdc04bc"
+  },
+  "returncode": 0,
+  "run_id": "aff4cd5869d746a89794d6cbaa8138c8",
+  "start": "2026-12-14T19:33:17Z",
+  "stderr": "",
+  "stdout": "HNN Train Loss x 10^3 = 175.17158389091492\n",
+  "success": true,
+  "target_id": "the-hnn-train-loss-for-task-2-ideal-pend",
+  "timed_out": false
+}

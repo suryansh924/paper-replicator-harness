@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.05384944796043617,
+    "discrepancy": 16.946150552039565,
+    "passed": false,
+    "relative_gap": 0.9968323854140921
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-task-5-pixel-attempt1-ynn5hl1i",
+  "elapsed_seconds": 210.007,
+  "end": "2026-12-14T21:53:23Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 4532,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3229,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "b7941f125651411fb2058571458a313393b7fac1667b83043b8102fdd9369148"
+  },
+  "returncode": 0,
+  "run_id": "e6a96600fab44f9f9d4bcbcc01ae272b",
+  "start": "2026-12-14T21:49:52Z",
+  "stderr": "",
+  "stdout": "Step 0, Total Loss: 0.360380, Dynamics Loss: 0.249093\nStep 1000, Total Loss: 0.006365, Dynamics Loss: 0.000098\nStep 2000, Total Loss: 0.004273, Dynamics Loss: 0.000236\nStep 3000, Total Loss: 0.004468, Dynamics Loss: 0.000396\nStep 4000, Total Loss: 0.004496, Dynamics Loss: 0.000078\nStep 5000, Total Loss: 0.003897, Dynamics Loss: 0.000041\nStep 6000, Total Loss: 0.003987, Dynamics Loss: 0.000034\nStep 7000, Total Loss: 0.004147, Dynamics Loss: 0.000038\nStep 8000, Total Loss: 0.004282, Dynamics Loss: 0.000032\nStep 9000, Total Loss: 0.004155, Dynamics Loss: 0.000028\nBaseline test loss * 10^3 = 0.05384944796043617\n",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-task-5-pixel",
+  "timed_out": false
+}

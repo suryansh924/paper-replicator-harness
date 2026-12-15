@@ -1,0 +1,807 @@
+{
+  "entries": [
+    {
+      "entry_hash": "1e0d8e833a2c67580cf0bfc93be2bcc8a501ae8966a98658c37828a04b1ff223",
+      "filename": "the-hnn-train-loss-for-task-1-ideal-mass__783d3ab4133b41928fa6b53c529e076b.json",
+      "prev_entry_hash": "",
+      "record_hash": "7e98709954f4fa7291aebd125fa9d59fc8629bb6c8beb097ce00764db1a135f5",
+      "seq": 0,
+      "ts": "2026-12-14T19:02:11Z"
+    },
+    {
+      "entry_hash": "64856f38f70309c4b177d1408250f166a5de5f1769b350b5690c5cc534112eee",
+      "filename": "the-hnn-train-loss-for-task-1-ideal-mass__e059271675c441598662996e28ad03e3.json",
+      "prev_entry_hash": "1e0d8e833a2c67580cf0bfc93be2bcc8a501ae8966a98658c37828a04b1ff223",
+      "record_hash": "d9328b74ef2459dd40958db4bf47c47904648cc7e1fa7312fae0e28799545662",
+      "seq": 1,
+      "ts": "2026-12-14T19:02:47Z"
+    },
+    {
+      "entry_hash": "9320164e9b5e0586a49b38a8f7cf21664ed14de99319fe23ea88c49f73c4f531",
+      "filename": "the-hnn-train-loss-for-task-1-ideal-mass__b9d871d1591c4c269b3ff24d5b2affb4.json",
+      "prev_entry_hash": "64856f38f70309c4b177d1408250f166a5de5f1769b350b5690c5cc534112eee",
+      "record_hash": "e7f651dbc15f27915bce03367c056536aba0785593c3060cb86c06ae6a3f5fc7",
+      "seq": 2,
+      "ts": "2026-12-14T19:03:27Z"
+    },
+    {
+      "entry_hash": "c39d20db74e687e85ec6080a7015e3422ede5df830a83f319872e7e613f8d699",
+      "filename": "the-baseline-train-loss-for-task-1-ideal__676b3cbe380446e6a2365bbc352fc9e7.json",
+      "prev_entry_hash": "9320164e9b5e0586a49b38a8f7cf21664ed14de99319fe23ea88c49f73c4f531",
+      "record_hash": "405f8ac26e216e758cc14733078e5a15797bcc44c2853c7e5564e93f240d9b03",
+      "seq": 3,
+      "ts": "2026-12-14T19:06:05Z"
+    },
+    {
+      "entry_hash": "8181a337481fc2923658a760a0cf97ffd3368461d5be198cf2d1700eedbb37f7",
+      "filename": "the-baseline-train-loss-for-task-1-ideal__6a66225def0d487585211f2ef3c60843.json",
+      "prev_entry_hash": "c39d20db74e687e85ec6080a7015e3422ede5df830a83f319872e7e613f8d699",
+      "record_hash": "511bd20ae68f9f5c55960cde5d16d98aad2c306a0accb105cfabf1dd07974d61",
+      "seq": 4,
+      "ts": "2026-12-14T19:07:45Z"
+    },
+    {
+      "entry_hash": "a01e5879838958f5a5fca3aef6d805ae319458e8b7473d2c33c61b70692bac19",
+      "filename": "the-baseline-train-loss-for-task-1-ideal__9ea6a4ff158641f1b26a6a5b027e3461.json",
+      "prev_entry_hash": "8181a337481fc2923658a760a0cf97ffd3368461d5be198cf2d1700eedbb37f7",
+      "record_hash": "f94f834d640a37e609cb7cb35905aed9be5012c5d313b5967ed08833e72bd46d",
+      "seq": 5,
+      "ts": "2026-12-14T19:09:20Z"
+    },
+    {
+      "entry_hash": "d0c083ef5c1dfbde53c4b5e698f9ed2212cab1b299b0cc56edf95549f1f4a0f7",
+      "filename": "the-hnn-test-loss-for-task-1-ideal-mass__e865f5cafcb34f02a05c54d5be561307.json",
+      "prev_entry_hash": "a01e5879838958f5a5fca3aef6d805ae319458e8b7473d2c33c61b70692bac19",
+      "record_hash": "c058c5d3a9c8409745e129037abfce71dbf4d37c0dbd104cdea6288079c53f86",
+      "seq": 6,
+      "ts": "2026-12-14T19:12:21Z"
+    },
+    {
+      "entry_hash": "2ede473fa2a2f0a80252d295583c806859d064964a7d477ad1d562a68c6dab30",
+      "filename": "the-hnn-test-loss-for-task-1-ideal-mass__380653887fb64ca289b1dafd5661fd5a.json",
+      "prev_entry_hash": "d0c083ef5c1dfbde53c4b5e698f9ed2212cab1b299b0cc56edf95549f1f4a0f7",
+      "record_hash": "7865a5853b7badfb93746483791d34a96bf8473d070bd4aa3cae7cada52e94c4",
+      "seq": 7,
+      "ts": "2026-12-14T19:14:34Z"
+    },
+    {
+      "entry_hash": "25c5c57a2cb1716e830a97ab85d583d49fac7029700f3c0b75b07a44ea2c11e5",
+      "filename": "the-hnn-test-loss-for-task-1-ideal-mass__2d3c8d4f757b483ab72c0503341a884e.json",
+      "prev_entry_hash": "2ede473fa2a2f0a80252d295583c806859d064964a7d477ad1d562a68c6dab30",
+      "record_hash": "ec94d36d927c451c4dcae20e4d4874ccc26ebf411cb33e2f7e2374eae43292a9",
+      "seq": 8,
+      "ts": "2026-12-14T19:16:59Z"
+    },
+    {
+      "entry_hash": "31035b8dfcfaec7553e936348285ebe429a39f38ce7cee7cf79f68200122c1bb",
+      "filename": "the-baseline-test-loss-for-task-1-ideal__435ab2c263f549c6969db35cfed96c7d.json",
+      "prev_entry_hash": "25c5c57a2cb1716e830a97ab85d583d49fac7029700f3c0b75b07a44ea2c11e5",
+      "record_hash": "c43dd11a60bfab179364a486218c92a6dc09f73873f8a3bc5d24d560d63686af",
+      "seq": 9,
+      "ts": "2026-12-14T19:19:17Z"
+    },
+    {
+      "entry_hash": "2a15e6e35aa223995a7a45289b041ab3f5933b51cd7c66c1bab1dc98390d8ea9",
+      "filename": "the-baseline-test-loss-for-task-1-ideal__ec89f8055d6d4783a1ed3bb86381d3e7.json",
+      "prev_entry_hash": "31035b8dfcfaec7553e936348285ebe429a39f38ce7cee7cf79f68200122c1bb",
+      "record_hash": "de49396b454df8ec05022f6575acf0bcf87e36db5186e1c4784046f12cca9d30",
+      "seq": 10,
+      "ts": "2026-12-14T19:21:34Z"
+    },
+    {
+      "entry_hash": "6e440c4c21f94abb3bbca195f3208a87e6020dc164658e20f2ba46ca6d111c5d",
+      "filename": "the-baseline-test-loss-for-task-1-ideal__32d6200e1028420c89ae599fae18398f.json",
+      "prev_entry_hash": "2a15e6e35aa223995a7a45289b041ab3f5933b51cd7c66c1bab1dc98390d8ea9",
+      "record_hash": "0f3b635fc018db9a82b269ee6f866d3fb5cc727afadab6fc074853d4ef4a10cc",
+      "seq": 11,
+      "ts": "2026-12-14T19:24:00Z"
+    },
+    {
+      "entry_hash": "1dee70cd95e6324d671c38fa0554460f69e757f2fea2fe562a9d342f33ae3f6b",
+      "filename": "the-hnn-energy-metric-for-task-1-ideal-m__83706fe2fdd34a4183c92c346919675d.json",
+      "prev_entry_hash": "6e440c4c21f94abb3bbca195f3208a87e6020dc164658e20f2ba46ca6d111c5d",
+      "record_hash": "bb467e5feeee9c40da8f30d419270038b16ad9ed21a755f2830e02aaf5e31ea0",
+      "seq": 12,
+      "ts": "2026-12-14T19:25:49Z"
+    },
+    {
+      "entry_hash": "313b47753fe462995f4f096d00c30e2217662db813c2f74ad6b08092c1904997",
+      "filename": "the-hnn-energy-metric-for-task-1-ideal-m__2a50b25e80084363b11890d6fe13403c.json",
+      "prev_entry_hash": "1dee70cd95e6324d671c38fa0554460f69e757f2fea2fe562a9d342f33ae3f6b",
+      "record_hash": "5028c27a8fcce03de6aea5f3bb24a884aab76349f7cfde31b019f3afcd776c4b",
+      "seq": 13,
+      "ts": "2026-12-14T19:26:27Z"
+    },
+    {
+      "entry_hash": "fdb790c19dfebebc3f22c1f1d9781d7222687797f6c0cb0bd5ee141d0c6d5412",
+      "filename": "the-hnn-energy-metric-for-task-1-ideal-m__9ed0a257db9348628ecc51515094aa11.json",
+      "prev_entry_hash": "313b47753fe462995f4f096d00c30e2217662db813c2f74ad6b08092c1904997",
+      "record_hash": "c8c2e690e4ea0e73c5eb982063ce5f41510f26ffb312358ae4f5d9d0b7d51ca5",
+      "seq": 14,
+      "ts": "2026-12-14T19:27:07Z"
+    },
+    {
+      "entry_hash": "9ccf13e7dadd71ebc7a60a127714ed1a9214c2b58d78d140b74339ba03c77acd",
+      "filename": "the-baseline-energy-metric-for-task-1-id__3008cc05762f485988c15428e83e5ebf.json",
+      "prev_entry_hash": "fdb790c19dfebebc3f22c1f1d9781d7222687797f6c0cb0bd5ee141d0c6d5412",
+      "record_hash": "395d893a932f58bc864d44b85aed56f13d988cf3891f2f3bfad6f572ff06caed",
+      "seq": 15,
+      "ts": "2026-12-14T19:29:29Z"
+    },
+    {
+      "entry_hash": "10dc5a40a84a48147025e78fc4526479c43218b12e688b48ad3e8834607a3c9d",
+      "filename": "the-baseline-energy-metric-for-task-1-id__23ec63ba2fe34d08a38eba7c135c90d1.json",
+      "prev_entry_hash": "9ccf13e7dadd71ebc7a60a127714ed1a9214c2b58d78d140b74339ba03c77acd",
+      "record_hash": "79dacb9aaf508e42411bcabcd5db12b3ba50387eb381096da5e8bbabfa27f767",
+      "seq": 16,
+      "ts": "2026-12-14T19:30:53Z"
+    },
+    {
+      "entry_hash": "2f8a54d0c39532ffd4e495ed0b3334b5305d793d4a55223d08d81d5bbd13d7b0",
+      "filename": "the-baseline-energy-metric-for-task-1-id__95e4ce6c812b489ab573070cfdec5d75.json",
+      "prev_entry_hash": "10dc5a40a84a48147025e78fc4526479c43218b12e688b48ad3e8834607a3c9d",
+      "record_hash": "bb2ee9b98a56709aa877f92e7084b5d8da46c13e5a47083c92f917bb751dcea3",
+      "seq": 17,
+      "ts": "2026-12-14T19:32:19Z"
+    },
+    {
+      "entry_hash": "97bfe2acf0a3fe7260c76fdc85143a27300bcb7d1f62efe3ba501a4250b252b0",
+      "filename": "the-hnn-train-loss-for-task-2-ideal-pend__aff4cd5869d746a89794d6cbaa8138c8.json",
+      "prev_entry_hash": "2f8a54d0c39532ffd4e495ed0b3334b5305d793d4a55223d08d81d5bbd13d7b0",
+      "record_hash": "7bd7867c23351532b3a9f8c6cf039bb988c5b2acbccbf59983a7aadef89d37e6",
+      "seq": 18,
+      "ts": "2026-12-14T19:33:33Z"
+    },
+    {
+      "entry_hash": "21def74da38fb8d20a90aab0b5c18e426d2f9925b13adf521f82e77c3e8e1c63",
+      "filename": "the-hnn-train-loss-for-task-2-ideal-pend__982e58df2ac647eeace713246df1f6f0.json",
+      "prev_entry_hash": "97bfe2acf0a3fe7260c76fdc85143a27300bcb7d1f62efe3ba501a4250b252b0",
+      "record_hash": "d1ef7f4be7b980429e05e98f6397968236f7dac3e967b523867873192d4ec914",
+      "seq": 19,
+      "ts": "2026-12-14T19:34:04Z"
+    },
+    {
+      "entry_hash": "f2c8cfb1950ace2a2f4fae5e7cc0fd59778df5677293fa6c726a647102f9aa9f",
+      "filename": "the-hnn-train-loss-for-task-2-ideal-pend__e854e2b5cee34d2ca0d9afe2cc6058ad.json",
+      "prev_entry_hash": "21def74da38fb8d20a90aab0b5c18e426d2f9925b13adf521f82e77c3e8e1c63",
+      "record_hash": "2d40c5632836c79bcc17a61614149eea747ea5e5270312301ed23625989ea8d0",
+      "seq": 20,
+      "ts": "2026-12-14T19:34:35Z"
+    },
+    {
+      "entry_hash": "034f693c7b32a712f05b7cd43570bfd7a56b3a41f7a7477b92bbcfa8fbcf1df7",
+      "filename": "the-baseline-train-loss-for-task-2-ideal__5c4b34740fad4fe9a0304175795b02a3.json",
+      "prev_entry_hash": "f2c8cfb1950ace2a2f4fae5e7cc0fd59778df5677293fa6c726a647102f9aa9f",
+      "record_hash": "8825e5b2378adce797eaa77f0b652188d07116f7fc272daf5baf652f47b1d9c5",
+      "seq": 21,
+      "ts": "2026-12-14T19:35:38Z"
+    },
+    {
+      "entry_hash": "f088ff0092ac6edb85aca0f19e23d07ae80f0886728eab0c5751ef3aa9ecb0e1",
+      "filename": "the-baseline-train-loss-for-task-2-ideal__724a0c84727c4467912eda0a570c748f.json",
+      "prev_entry_hash": "034f693c7b32a712f05b7cd43570bfd7a56b3a41f7a7477b92bbcfa8fbcf1df7",
+      "record_hash": "7a07da0925eb3d4112303246ddf9eb8b7aeada82129bdb7b384f0018501ce2d0",
+      "seq": 22,
+      "ts": "2026-12-14T19:35:57Z"
+    },
+    {
+      "entry_hash": "1472897be6d03fc018f1c79308bc5097a63fde6d30eaa1fe734ef6b054053770",
+      "filename": "the-baseline-train-loss-for-task-2-ideal__cb986855deda4b3f932be5ba9ca6a906.json",
+      "prev_entry_hash": "f088ff0092ac6edb85aca0f19e23d07ae80f0886728eab0c5751ef3aa9ecb0e1",
+      "record_hash": "6a7e62b1a1bc0f4495809454cbdfec296a40db9c85e40eec06fbf0f8133ff0a4",
+      "seq": 23,
+      "ts": "2026-12-14T19:36:18Z"
+    },
+    {
+      "entry_hash": "5e9f070ca7c392771b595accaff131fd8007a368db5c302df02c51fb64b95141",
+      "filename": "the-hnn-test-loss-for-task-2-ideal-pendu__c35163516e84421b94ee32f91816de7a.json",
+      "prev_entry_hash": "1472897be6d03fc018f1c79308bc5097a63fde6d30eaa1fe734ef6b054053770",
+      "record_hash": "4e336e6863af26e857330bb2867bcb596f269f9a5c27d2d7d7647487c88ee451",
+      "seq": 24,
+      "ts": "2026-12-14T19:40:03Z"
+    },
+    {
+      "entry_hash": "12d190be2de73a802958966f73e6f085fdfe694df673c80c9d4585f949f6fe01",
+      "filename": "the-hnn-test-loss-for-task-2-ideal-pendu__481dcc7cb79649ea8930b602438cded0.json",
+      "prev_entry_hash": "5e9f070ca7c392771b595accaff131fd8007a368db5c302df02c51fb64b95141",
+      "record_hash": "b1e40070813ef2700002a767db763b04619915331e8ab02fa788ff9e9e624815",
+      "seq": 25,
+      "ts": "2026-12-14T19:43:15Z"
+    },
+    {
+      "entry_hash": "1384db2c61802ffbe9021aeecad93d758cadedfae187a65ba269feae42c4dc37",
+      "filename": "the-hnn-test-loss-for-task-2-ideal-pendu__ff1e52ac95cc4bd9bbeabbbfa19d9f9d.json",
+      "prev_entry_hash": "12d190be2de73a802958966f73e6f085fdfe694df673c80c9d4585f949f6fe01",
+      "record_hash": "12fdbc50cf5ede8a6a7049bc0da3b4d17449537b4fd5de5a5075e2c90aba5f04",
+      "seq": 26,
+      "ts": "2026-12-14T19:46:37Z"
+    },
+    {
+      "entry_hash": "cc0964d8ab4bcf88fa574602f6c73f079f190f228484d907914b57f7ec0c211e",
+      "filename": "the-baseline-test-loss-for-task-2-ideal__a1669b0d658c4a1da6e516777f40efa9.json",
+      "prev_entry_hash": "1384db2c61802ffbe9021aeecad93d758cadedfae187a65ba269feae42c4dc37",
+      "record_hash": "f0f1e8457e660384d3589bc2958ceb509eedf651033fe29ff390bf6f4e99af50",
+      "seq": 27,
+      "ts": "2026-12-14T19:47:58Z"
+    },
+    {
+      "entry_hash": "1fe90d80a6ac6c72750b9f1a2d80ede581e7e82a186e9acbb509e64eda11ad70",
+      "filename": "the-baseline-test-loss-for-task-2-ideal__2e673026c0ee4cab877b6865e0548f95.json",
+      "prev_entry_hash": "cc0964d8ab4bcf88fa574602f6c73f079f190f228484d907914b57f7ec0c211e",
+      "record_hash": "977606982dac3fe2f8673925757fea61f52ec4110cc63e58675fe2a0716d5ecf",
+      "seq": 28,
+      "ts": "2026-12-14T19:48:27Z"
+    },
+    {
+      "entry_hash": "4d3b3706a577281c6619d35a3dfc63a5451aa467b99db7c392ebbbf27019eaa6",
+      "filename": "the-baseline-test-loss-for-task-2-ideal__a713cbfed1d342d5b266e101d69d54b8.json",
+      "prev_entry_hash": "1fe90d80a6ac6c72750b9f1a2d80ede581e7e82a186e9acbb509e64eda11ad70",
+      "record_hash": "52d4ce3f14a2c8c8bf7897ab38ec89ae96b75a952cc46a6891daf3db29570267",
+      "seq": 29,
+      "ts": "2026-12-14T19:48:54Z"
+    },
+    {
+      "entry_hash": "2b894279902cd28f73dfb1d35dcc7caf4e51df8db3bca75e072cb72d78e491df",
+      "filename": "the-hnn-energy-metric-for-task-2-ideal-p__d0c15d33830f4802a66efb002216c5f3.json",
+      "prev_entry_hash": "4d3b3706a577281c6619d35a3dfc63a5451aa467b99db7c392ebbbf27019eaa6",
+      "record_hash": "fcdd30d602cf365a384a5dfeced1877b79cac935ef9ebb33b06f6c0c229147f3",
+      "seq": 30,
+      "ts": "2026-12-14T19:52:18Z"
+    },
+    {
+      "entry_hash": "0acb2d0d4cf8e33ec048807888c77bb0467d2b11cff946382d32d158c4bd2e7a",
+      "filename": "the-hnn-energy-metric-for-task-2-ideal-p__406468907c084ef8a897242fa6381cde.json",
+      "prev_entry_hash": "2b894279902cd28f73dfb1d35dcc7caf4e51df8db3bca75e072cb72d78e491df",
+      "record_hash": "d1ad90b5bfaf42bd5854b19316555b3790cebb51d94527ee87002b54e2b0bb34",
+      "seq": 31,
+      "ts": "2026-12-14T19:54:20Z"
+    },
+    {
+      "entry_hash": "0b6ee5918ed5dbb1f5231182090fc3b47b45141ecfd520ca27558f0a7adf8b8c",
+      "filename": "the-hnn-energy-metric-for-task-2-ideal-p__91c62a09f80641af82c737ab964989a5.json",
+      "prev_entry_hash": "0acb2d0d4cf8e33ec048807888c77bb0467d2b11cff946382d32d158c4bd2e7a",
+      "record_hash": "12a410515b33a3d059c9073675737c5071fa5f8f0c288badd1c2b8ba488cfe72",
+      "seq": 32,
+      "ts": "2026-12-14T19:55:52Z"
+    },
+    {
+      "entry_hash": "f69c566880c96d28234d6dfbcbed9af0e7868e6b06375fb2b07ba7846a5606f8",
+      "filename": "the-baseline-energy-metric-for-task-2-id__b9abb18f5cea4f9b9defceacc43e6d8c.json",
+      "prev_entry_hash": "0b6ee5918ed5dbb1f5231182090fc3b47b45141ecfd520ca27558f0a7adf8b8c",
+      "record_hash": "1c6fe9099630b4247e75632fac61b71ff108f865e7c87620f682847060c49402",
+      "seq": 33,
+      "ts": "2026-12-14T19:58:44Z"
+    },
+    {
+      "entry_hash": "88172c62b1bc02ad448b923f8a14658978eaa1efa2e2d37eafafa5f1a89aaff6",
+      "filename": "the-baseline-energy-metric-for-task-2-id__4f873772122440edaf17fee006b83f7b.json",
+      "prev_entry_hash": "f69c566880c96d28234d6dfbcbed9af0e7868e6b06375fb2b07ba7846a5606f8",
+      "record_hash": "d11f0b6c3b5885104db3cb38a252bbb9ec9376268fbaadf5d00f221af4303109",
+      "seq": 34,
+      "ts": "2026-12-14T20:00:33Z"
+    },
+    {
+      "entry_hash": "ce6cefdefbfbc1a750fd3e37328b823c56972ff25aa0c4bbc363cc415a49362c",
+      "filename": "the-baseline-energy-metric-for-task-2-id__aa2e2be2ac39441cad242d11848cb7f1.json",
+      "prev_entry_hash": "88172c62b1bc02ad448b923f8a14658978eaa1efa2e2d37eafafa5f1a89aaff6",
+      "record_hash": "b891889a802a7da516f9b51671ecd892337b6b1b31564dfa9b1bfd4a61eccceb",
+      "seq": 35,
+      "ts": "2026-12-14T20:02:35Z"
+    },
+    {
+      "entry_hash": "ee3949320c49030cef2cda45ed29bdcb079c0df5e567bcf65cc75b034e65f023",
+      "filename": "the-hnn-train-loss-for-task-3-real-pendu__7bb7882033b949ccaefacee4ee002d52.json",
+      "prev_entry_hash": "ce6cefdefbfbc1a750fd3e37328b823c56972ff25aa0c4bbc363cc415a49362c",
+      "record_hash": "4d308ff456c975503dd6bb4da2c1bc82661a7b350d16e4c0f4b89f97c130c6d6",
+      "seq": 36,
+      "ts": "2026-12-14T20:07:56Z"
+    },
+    {
+      "entry_hash": "bc02f179956c65c7fe23ca144307edcb880e7a23a8de9d38682c7a825c2163da",
+      "filename": "the-hnn-train-loss-for-task-3-real-pendu__feec11658fa2410387fb27975b65c3ae.json",
+      "prev_entry_hash": "ee3949320c49030cef2cda45ed29bdcb079c0df5e567bcf65cc75b034e65f023",
+      "record_hash": "41b099ab6da6c843377aeb410c3e8df6f89af7c812f7b968ca9d7b87d654fcea",
+      "seq": 37,
+      "ts": "2026-12-14T20:12:11Z"
+    },
+    {
+      "entry_hash": "fbd922f4d85053f7ce5a26bdca43b2802e67fd191cf9aed6b3fd8aff7230d2ae",
+      "filename": "the-hnn-train-loss-for-task-3-real-pendu__85aff9383eb640d282b4985ca1dc801d.json",
+      "prev_entry_hash": "bc02f179956c65c7fe23ca144307edcb880e7a23a8de9d38682c7a825c2163da",
+      "record_hash": "a69b54cf57fa158a1271df3030aaee975f32c8a347bc263476278d6c0c3d4e65",
+      "seq": 38,
+      "ts": "2026-12-14T20:16:29Z"
+    },
+    {
+      "entry_hash": "e5d86fc82f46b5665550d3dc426622b04181d0586b1a9ea8038060dd815e1515",
+      "filename": "the-baseline-train-loss-for-task-3-real__27397fab5679447e911347338507d71b.json",
+      "prev_entry_hash": "fbd922f4d85053f7ce5a26bdca43b2802e67fd191cf9aed6b3fd8aff7230d2ae",
+      "record_hash": "be8eef93d358211dcbc7a0375bdd79ade46bd9572971f742c441eba8a1911b14",
+      "seq": 39,
+      "ts": "2026-12-14T20:17:36Z"
+    },
+    {
+      "entry_hash": "18de3fba0eaeda3c9af17a2b4e8c86c4d6c7218d41b1d21f7baa3f3905596e26",
+      "filename": "the-baseline-train-loss-for-task-3-real__186c109ad4784c8f9390c3b4dcc25053.json",
+      "prev_entry_hash": "e5d86fc82f46b5665550d3dc426622b04181d0586b1a9ea8038060dd815e1515",
+      "record_hash": "8355e08f7ff09ab615bdf2edb26e1bd2e61790985217e58909d60c7a96c3f6fa",
+      "seq": 40,
+      "ts": "2026-12-14T20:17:54Z"
+    },
+    {
+      "entry_hash": "e4694c4528270ae454b64d3acf645710b6954590a7016e121c50451a8030b757",
+      "filename": "the-baseline-train-loss-for-task-3-real__e66305e0eca54e7d9f7a0e407f41cd17.json",
+      "prev_entry_hash": "18de3fba0eaeda3c9af17a2b4e8c86c4d6c7218d41b1d21f7baa3f3905596e26",
+      "record_hash": "04cec4b12ec344331b4114a83fdb656b4a5dcabd7f703ab9702a216af5ad2b1e",
+      "seq": 41,
+      "ts": "2026-12-14T20:18:16Z"
+    },
+    {
+      "entry_hash": "3297837d13c1299524e3567b0025bcfb79cd945f3de0f4c081ab6cce66bbeb58",
+      "filename": "the-hnn-test-loss-for-task-3-real-pendul__21e61f3a00ae4daabb8f3fa257c9fee5.json",
+      "prev_entry_hash": "e4694c4528270ae454b64d3acf645710b6954590a7016e121c50451a8030b757",
+      "record_hash": "ba0aa528cafeecb0aec52176cd3e7fa927390bf3d24b5b38956047179d16fe55",
+      "seq": 42,
+      "ts": "2026-12-14T20:20:17Z"
+    },
+    {
+      "entry_hash": "77bacf973332b7aee6a053c0873e9113c2627323a1f442edb0dc4b472ea22b2d",
+      "filename": "the-hnn-test-loss-for-task-3-real-pendul__a93042865dd24cd4b4b9eb7b7042c229.json",
+      "prev_entry_hash": "3297837d13c1299524e3567b0025bcfb79cd945f3de0f4c081ab6cce66bbeb58",
+      "record_hash": "392c3ba59973c0d77d61395e71a4c53d72d61e09f09e36b07824a2379b7d5de9",
+      "seq": 43,
+      "ts": "2026-12-14T20:21:48Z"
+    },
+    {
+      "entry_hash": "285f044c0292ad06400cff783e8dee1d1224ecb9f100945cf2a047615298c828",
+      "filename": "the-hnn-test-loss-for-task-3-real-pendul__17f5747d31664674b20ffcd00f2e53b8.json",
+      "prev_entry_hash": "77bacf973332b7aee6a053c0873e9113c2627323a1f442edb0dc4b472ea22b2d",
+      "record_hash": "16bca3e30a7c06d042629db4736c913ce4adb5b15e8eb91a23de4e82ca373b51",
+      "seq": 44,
+      "ts": "2026-12-14T20:23:15Z"
+    },
+    {
+      "entry_hash": "cbdd90af6d1f30cd66c88371a291fa395db1c766a184dc89fff0f6bf37513e45",
+      "filename": "the-baseline-test-loss-for-task-3-real-p__627b5df133324b47a359139f8711c911.json",
+      "prev_entry_hash": "285f044c0292ad06400cff783e8dee1d1224ecb9f100945cf2a047615298c828",
+      "record_hash": "08515df370f6f749356b19a46ac8b944410b59f5a8c94013d65799eaa600381d",
+      "seq": 45,
+      "ts": "2026-12-14T20:25:38Z"
+    },
+    {
+      "entry_hash": "8d62aeb6777f59183351ab9b47444e1f6f3c6f6c9b61e7d58f66a0a43d947840",
+      "filename": "the-baseline-test-loss-for-task-3-real-p__93bc67b12ce24e8893c18e1de47c57ee.json",
+      "prev_entry_hash": "cbdd90af6d1f30cd66c88371a291fa395db1c766a184dc89fff0f6bf37513e45",
+      "record_hash": "d3bfbcbd775c2a750b6128f657fa7f49f6c94456d0cafdda75d576dcf16e1664",
+      "seq": 46,
+      "ts": "2026-12-14T20:27:24Z"
+    },
+    {
+      "entry_hash": "1c7c9685e92521f005f21a03b0523c251a8dd81e7e70809d9d2a0051bd8baba1",
+      "filename": "the-baseline-test-loss-for-task-3-real-p__8b3aac8e4c1c4e5488ba1bb7a9634e9a.json",
+      "prev_entry_hash": "8d62aeb6777f59183351ab9b47444e1f6f3c6f6c9b61e7d58f66a0a43d947840",
+      "record_hash": "78e6a72d58e8d4b20627f50727053da1cd7959eb7c1fd828c5710627a3a945cd",
+      "seq": 47,
+      "ts": "2026-12-14T20:28:09Z"
+    },
+    {
+      "entry_hash": "b1cab9675574d81a83e4971471939a9947fd853266c4ef18367c72ab217769ff",
+      "filename": "the-hnn-energy-metric-for-task-3-real-pe__e5abcc56bfbf4af2923d724abb42bf1e.json",
+      "prev_entry_hash": "1c7c9685e92521f005f21a03b0523c251a8dd81e7e70809d9d2a0051bd8baba1",
+      "record_hash": "b7680e8c554173088d7d03508c314cf36bdfed8a9d907a58b57a1099b6ea7764",
+      "seq": 48,
+      "ts": "2026-12-14T20:33:19Z"
+    },
+    {
+      "entry_hash": "5caa960fbd7ea2280e149ebb3bb86f91b5a6bbce4d7d83c30e7c3963199fe3ba",
+      "filename": "the-hnn-energy-metric-for-task-3-real-pe__9a502f3cef6344448a4125a2034032b9.json",
+      "prev_entry_hash": "b1cab9675574d81a83e4971471939a9947fd853266c4ef18367c72ab217769ff",
+      "record_hash": "1c0c07a56560d9d07ebdf83fab1947fa7b030b1b4b8d3de6651ec215521d64a1",
+      "seq": 49,
+      "ts": "2026-12-14T20:37:38Z"
+    },
+    {
+      "entry_hash": "dcc45ee9e97bbc3df6b756700019ef3730f39d1520ab647a15b3a412960d459d",
+      "filename": "the-hnn-energy-metric-for-task-3-real-pe__264bd4a28f7944c79cc9d17e03d48f43.json",
+      "prev_entry_hash": "5caa960fbd7ea2280e149ebb3bb86f91b5a6bbce4d7d83c30e7c3963199fe3ba",
+      "record_hash": "6adabc8e53633f816ed40042ef976d43ac904768a832eb6da47e8a224b9beafc",
+      "seq": 50,
+      "ts": "2026-12-14T20:41:51Z"
+    },
+    {
+      "entry_hash": "635adbfd8eec029b52b15bb1637dcbac8f6fbeda9e10f3f1d27560da653d379a",
+      "filename": "the-baseline-energy-metric-for-task-3-re__1a53c5c6ec344e8c854361974edb6514.json",
+      "prev_entry_hash": "dcc45ee9e97bbc3df6b756700019ef3730f39d1520ab647a15b3a412960d459d",
+      "record_hash": "65268df220ce896730883907ffa4a3701c06a761e7fe6fd0dc99504d51135a95",
+      "seq": 51,
+      "ts": "2026-12-14T20:47:21Z"
+    },
+    {
+      "entry_hash": "271521c8a721ee75d1a20c4c4b206cffc30eb8b77cce9b4b8c2cee8bd36f91a1",
+      "filename": "the-baseline-energy-metric-for-task-3-re__05ab8343ef2b4e2b8d70e0fcaa42a272.json",
+      "prev_entry_hash": "635adbfd8eec029b52b15bb1637dcbac8f6fbeda9e10f3f1d27560da653d379a",
+      "record_hash": "61cb3eeccec946649e3f97650071dc18b01edd7df445cd2354ae37b9b05b23c4",
+      "seq": 52,
+      "ts": "2026-12-14T20:50:35Z"
+    },
+    {
+      "entry_hash": "60948a5d74c0816bf40728a76ecb901f244c508d8251edfe0b8bf080dd76ecf6",
+      "filename": "the-baseline-energy-metric-for-task-3-re__267cff58354345159440be047a9b5500.json",
+      "prev_entry_hash": "271521c8a721ee75d1a20c4c4b206cffc30eb8b77cce9b4b8c2cee8bd36f91a1",
+      "record_hash": "2d3587ee9f3d55b5639e45bb043d4294a11310562eea2eeb42f585d6729697e0",
+      "seq": 53,
+      "ts": "2026-12-14T20:53:33Z"
+    },
+    {
+      "entry_hash": "1b3fe8ad00c10ab63f1cfa92717d55e94002bd014033750cb50ae9b8cc78ba4c",
+      "filename": "the-hnn-train-loss-for-task-4-two-body-m__bb53c35bbd944eb6be0e83a1367c57fb.json",
+      "prev_entry_hash": "60948a5d74c0816bf40728a76ecb901f244c508d8251edfe0b8bf080dd76ecf6",
+      "record_hash": "e00f58984e9d680908637e897e99a7fb63dd3c6ae54521f82372bef829e5efef",
+      "seq": 54,
+      "ts": "2026-12-14T20:56:33Z"
+    },
+    {
+      "entry_hash": "acc83fb99129ea9eb945f4334c541431a08f245c24757b99029451ce028e369d",
+      "filename": "the-hnn-train-loss-for-task-4-two-body-m__425bc7ebc9ad449c8e29ec868b1e8303.json",
+      "prev_entry_hash": "1b3fe8ad00c10ab63f1cfa92717d55e94002bd014033750cb50ae9b8cc78ba4c",
+      "record_hash": "bc928c46d5932524fcabcfa652818a2ea9a906627b0c65d0036e22e0043ae469",
+      "seq": 55,
+      "ts": "2026-12-14T20:58:04Z"
+    },
+    {
+      "entry_hash": "03007aa582ccc3482a545e39cdf6726492eb9d2b72dc03d563c748e6390c82aa",
+      "filename": "the-hnn-train-loss-for-task-4-two-body-m__41732c6d71fc42c895d0abf46a064be8.json",
+      "prev_entry_hash": "acc83fb99129ea9eb945f4334c541431a08f245c24757b99029451ce028e369d",
+      "record_hash": "f08079ad5c7a5ccb8d9f3d9801edf451166df0fbc7accd3a4c2450df443f444d",
+      "seq": 56,
+      "ts": "2026-12-14T20:59:34Z"
+    },
+    {
+      "entry_hash": "ce50577c293cce961e6553a67c2c9ed50e5d32df2075e22df8b3a7baa374c00e",
+      "filename": "the-baseline-train-loss-for-task-4-two-b__cb1a6ca621134881ab03c24a1a2c0022.json",
+      "prev_entry_hash": "03007aa582ccc3482a545e39cdf6726492eb9d2b72dc03d563c748e6390c82aa",
+      "record_hash": "fca79314987bba4764bab51b5ed9fbc57a23285a692e78cc6f2cfa077b68570e",
+      "seq": 57,
+      "ts": "2026-12-14T21:02:16Z"
+    },
+    {
+      "entry_hash": "14a94146dff7b7481fcf0dcdc8af1b0c2540859de1d461c118c1deeaf5080a44",
+      "filename": "the-baseline-train-loss-for-task-4-two-b__3245e5f52f0847bcb1e1a0e517cacf24.json",
+      "prev_entry_hash": "ce50577c293cce961e6553a67c2c9ed50e5d32df2075e22df8b3a7baa374c00e",
+      "record_hash": "50909e1158687f07a724a1e5b285ee32e77e6e4b8c34ad428487d7a250843da6",
+      "seq": 58,
+      "ts": "2026-12-14T21:02:55Z"
+    },
+    {
+      "entry_hash": "d2125f0bcfbaade698ced530c1c20cfbd65be2a7f9f94ea173b8a4d9006bebcf",
+      "filename": "the-baseline-train-loss-for-task-4-two-b__e88f9973f47c43db8c267d7c61061001.json",
+      "prev_entry_hash": "14a94146dff7b7481fcf0dcdc8af1b0c2540859de1d461c118c1deeaf5080a44",
+      "record_hash": "932dd432309ea51ccd6573e9c80971b58684eb8a42bbf30a3a57b04a423b5166",
+      "seq": 59,
+      "ts": "2026-12-14T21:03:32Z"
+    },
+    {
+      "entry_hash": "25bc38b1bfa1ed55aaa4400e80fd83731ec55b05bacb95c7cb317a68425a7ece",
+      "filename": "the-baseline-test-loss-for-task-4-two-bo__506da906fd0549d797ba7296e229dc54.json",
+      "prev_entry_hash": "d2125f0bcfbaade698ced530c1c20cfbd65be2a7f9f94ea173b8a4d9006bebcf",
+      "record_hash": "bc4f77588ccc3912a6dbb1f63c33945df799593d26a8c0fc22944ecabca9e6b5",
+      "seq": 60,
+      "ts": "2026-12-14T21:09:24Z"
+    },
+    {
+      "entry_hash": "d11ba4aef1a508b2c7dbc425faa912d20e7910a5ea8075dcf49f707b9e5adef6",
+      "filename": "the-baseline-test-loss-for-task-4-two-bo__a0bc9d144abb41189b0afdbaf1f70c33.json",
+      "prev_entry_hash": "25bc38b1bfa1ed55aaa4400e80fd83731ec55b05bacb95c7cb317a68425a7ece",
+      "record_hash": "a082d6c2e438cbf2b6d5eec9f2c3162c46a3d473c6b0a5bb189f35b4968195c6",
+      "seq": 61,
+      "ts": "2026-12-14T21:11:24Z"
+    },
+    {
+      "entry_hash": "013e0c0e8bc8b3c86b8588d8f7a49c901f1d2053ad78522e1d34841bab98a029",
+      "filename": "the-baseline-test-loss-for-task-4-two-bo__adb6df5d6485444180509c672bc643a3.json",
+      "prev_entry_hash": "d11ba4aef1a508b2c7dbc425faa912d20e7910a5ea8075dcf49f707b9e5adef6",
+      "record_hash": "bfe72b99462c17d6f871fc006ea9ae77d80d675b2ee3588bdd8a33ad9ce83a48",
+      "seq": 62,
+      "ts": "2026-12-14T21:12:24Z"
+    },
+    {
+      "entry_hash": "0a01876922b45b8d360b4a5844ef692a1220c4613d09deec2e9511d8cda59de1",
+      "filename": "the-hnn-energy-metric-for-task-4-two-bod__8c216588f5e54c2e93386afc801dcc21.json",
+      "prev_entry_hash": "013e0c0e8bc8b3c86b8588d8f7a49c901f1d2053ad78522e1d34841bab98a029",
+      "record_hash": "0376ce59989e14eb52a1ddf7a120130ea5a0f599f031afb809fc18a6981037fa",
+      "seq": 63,
+      "ts": "2026-12-14T21:17:49Z"
+    },
+    {
+      "entry_hash": "c7c81f5822552336650faa6402ce4d6f649d0ba2079fe69f4e06dd530b640903",
+      "filename": "the-hnn-energy-metric-for-task-4-two-bod__eaa16fd6dd794ecba3f338f4f7895ffb.json",
+      "prev_entry_hash": "0a01876922b45b8d360b4a5844ef692a1220c4613d09deec2e9511d8cda59de1",
+      "record_hash": "2ffde4a420ca1112856f5b516b17aa4bafa8715c01186a503ba7cfb9747087e5",
+      "seq": 64,
+      "ts": "2026-12-14T21:21:55Z"
+    },
+    {
+      "entry_hash": "d85c0956163e901cd6121d1bc428e219fb1e669f1177c793148f4f6fca3f7337",
+      "filename": "the-hnn-energy-metric-for-task-4-two-bod__f2fff2a700d64fec93b320f9f36194fc.json",
+      "prev_entry_hash": "c7c81f5822552336650faa6402ce4d6f649d0ba2079fe69f4e06dd530b640903",
+      "record_hash": "b720071f836883874b782e13c4fd8397e448db8d3033f2a16e1032c169316af4",
+      "seq": 65,
+      "ts": "2026-12-14T21:25:46Z"
+    },
+    {
+      "entry_hash": "a52e2cc777e05e3197424ece06bb29840f525514ca9bd1015baf781c9bda68a1",
+      "filename": "the-baseline-energy-metric-for-task-4-tw__869e87c95eb74f97980dae98be8ee0aa.json",
+      "prev_entry_hash": "d85c0956163e901cd6121d1bc428e219fb1e669f1177c793148f4f6fca3f7337",
+      "record_hash": "ddc96716d2c2604a90a622bb8d090cf1a80598479223821fb4efb0b99b45de45",
+      "seq": 66,
+      "ts": "2026-12-14T21:27:33Z"
+    },
+    {
+      "entry_hash": "1651166c01a00592ed4d77c3a7f5bbe3c901da11b4964b0fa0541db59d56c9e6",
+      "filename": "the-baseline-energy-metric-for-task-4-tw__3cfc14531bbe48aab2993d101dc83c89.json",
+      "prev_entry_hash": "a52e2cc777e05e3197424ece06bb29840f525514ca9bd1015baf781c9bda68a1",
+      "record_hash": "27b31363ba55c8b37a0f9625f7b5beb6328560640a4d5955ac2ded63948cfd1d",
+      "seq": 67,
+      "ts": "2026-12-14T21:28:05Z"
+    },
+    {
+      "entry_hash": "2028b56a1b64d1b53dd8bd089e474ee352d1dc9b38983ef0cb0ac850c4bb07e4",
+      "filename": "the-baseline-energy-metric-for-task-4-tw__e3ffc0c81ff446bca9fdd93a4b64b4ab.json",
+      "prev_entry_hash": "1651166c01a00592ed4d77c3a7f5bbe3c901da11b4964b0fa0541db59d56c9e6",
+      "record_hash": "32af03426a64fc453678daa958a83ceafca6deb50f3707b8cd1a80e1262f5281",
+      "seq": 68,
+      "ts": "2026-12-14T21:29:07Z"
+    },
+    {
+      "entry_hash": "e6cd4a65a74759d6e230044ba407a83bd460589eaff515200a9834a8ce3d08ea",
+      "filename": "the-hnn-train-loss-for-task-5-pixel-pend__9e4ecadd975d4d45a0e3b12c21d57869.json",
+      "prev_entry_hash": "2028b56a1b64d1b53dd8bd089e474ee352d1dc9b38983ef0cb0ac850c4bb07e4",
+      "record_hash": "b995803f5a752efcd7771757259a2682f56723f30764750e5170938ab494f791",
+      "seq": 69,
+      "ts": "2026-12-14T21:30:38Z"
+    },
+    {
+      "entry_hash": "fe5ca872127beb969a4ffbc38ac044525b6bb4a5d0aadb2b5132932cd4cb8a49",
+      "filename": "the-hnn-train-loss-for-task-5-pixel-pend__e0a42032dbeb42fa91d0a132954b61f9.json",
+      "prev_entry_hash": "e6cd4a65a74759d6e230044ba407a83bd460589eaff515200a9834a8ce3d08ea",
+      "record_hash": "a5e1ca50260821ebf1fe46f28a51ba4bf2b3aec7faf435fc77ebbe650c5ea9d5",
+      "seq": 70,
+      "ts": "2026-12-14T21:31:05Z"
+    },
+    {
+      "entry_hash": "e4e443331122083803f987154962e5d5666ad7801b62673926fcc913382f2482",
+      "filename": "the-hnn-train-loss-for-task-5-pixel-pend__e9ec8baa2fc24a04af699058e8e5684c.json",
+      "prev_entry_hash": "fe5ca872127beb969a4ffbc38ac044525b6bb4a5d0aadb2b5132932cd4cb8a49",
+      "record_hash": "192f5c2755facb5eb5e09c10545fcb6e802ee3bac5185d743fd28045949f464c",
+      "seq": 71,
+      "ts": "2026-12-14T21:31:34Z"
+    },
+    {
+      "entry_hash": "a6ebf7fcb002ff0fe2e4b1822da241e07f96e689f443f2ec0b9294bd1643689f",
+      "filename": "the-baseline-train-loss-for-task-5-pixel__10503e9a94174da5971c860c85283c09.json",
+      "prev_entry_hash": "e4e443331122083803f987154962e5d5666ad7801b62673926fcc913382f2482",
+      "record_hash": "571e57800008887412014e3e7bf2a71f96f423c0277b48a726a792d64815c085",
+      "seq": 72,
+      "ts": "2026-12-14T21:35:56Z"
+    },
+    {
+      "entry_hash": "b08698339183d24ab3c5329ed83b1f9ab3cc58ad2dab38ace9d62177046c2d94",
+      "filename": "the-baseline-train-loss-for-task-5-pixel__b9041adb5c1b4f10870ac778d4642617.json",
+      "prev_entry_hash": "a6ebf7fcb002ff0fe2e4b1822da241e07f96e689f443f2ec0b9294bd1643689f",
+      "record_hash": "e94a4e8017593b9ab75dec872e3f7598928b55d81523ddffe0de5bc75e8add31",
+      "seq": 73,
+      "ts": "2026-12-14T21:40:42Z"
+    },
+    {
+      "entry_hash": "5d8b89ef66f71f7b6c1675b298121c664b25bd3a18d47187114a0f8aca8922dc",
+      "filename": "the-baseline-train-loss-for-task-5-pixel__213e4651d7db4248970b2ef62870cbcd.json",
+      "prev_entry_hash": "b08698339183d24ab3c5329ed83b1f9ab3cc58ad2dab38ace9d62177046c2d94",
+      "record_hash": "ff209b5539308b11685c1ff62d21338f3184e52ba185e5ac707131a5c21bcea9",
+      "seq": 74,
+      "ts": "2026-12-14T21:45:06Z"
+    },
+    {
+      "entry_hash": "24342d574a383a3837b94f41beeb0e4a5067b95941560cc57c500782bc6f3f57",
+      "filename": "the-hnn-test-loss-for-task-5-pixel-pendu__e7c91201d59f4044a7ef2450def7c8fd.json",
+      "prev_entry_hash": "5d8b89ef66f71f7b6c1675b298121c664b25bd3a18d47187114a0f8aca8922dc",
+      "record_hash": "13179baa3acb0129f534421930d48daa71977ce4e1bb36586e0a8d1ef5db511a",
+      "seq": 75,
+      "ts": "2026-12-14T21:47:13Z"
+    },
+    {
+      "entry_hash": "119192899897889cc3db6f3a45efba1b0d977f78cd6145363b34f83bad5b9d83",
+      "filename": "the-hnn-test-loss-for-task-5-pixel-pendu__c9cee11cea8141bab82b8d3df12d3970.json",
+      "prev_entry_hash": "24342d574a383a3837b94f41beeb0e4a5067b95941560cc57c500782bc6f3f57",
+      "record_hash": "6caa824e43aa0533795ae56a3f6828ba344d5812f882a82312ad2f72c590e6b6",
+      "seq": 76,
+      "ts": "2026-12-14T21:47:41Z"
+    },
+    {
+      "entry_hash": "19313f29b2666f621aeb0964650062c2ea40d3c23706132418bac9d548eb5504",
+      "filename": "the-hnn-test-loss-for-task-5-pixel-pendu__8f0f859348424655ba38d3204254b440.json",
+      "prev_entry_hash": "119192899897889cc3db6f3a45efba1b0d977f78cd6145363b34f83bad5b9d83",
+      "record_hash": "f94b7545860ba7ecc7ffbfe74287bfb43cbee0f57b0460c41440b415f074ad1c",
+      "seq": 77,
+      "ts": "2026-12-14T21:48:05Z"
+    },
+    {
+      "entry_hash": "7422aa0235cd6f1f7e6fa8411ca3ccedba708b7262093308cf13faa052fc46e7",
+      "filename": "the-baseline-test-loss-for-task-5-pixel__e6a96600fab44f9f9d4bcbcc01ae272b.json",
+      "prev_entry_hash": "19313f29b2666f621aeb0964650062c2ea40d3c23706132418bac9d548eb5504",
+      "record_hash": "41b3fd875dad9b57f5a43df6921ce67b85da8a84c47216ebf4d58e60cb2625ab",
+      "seq": 78,
+      "ts": "2026-12-14T21:53:23Z"
+    },
+    {
+      "entry_hash": "8d0ecc215bf2826a01185090d296ddac8db2a6c3419a00d03ec44ca377578874",
+      "filename": "the-baseline-test-loss-for-task-5-pixel__9109dffc8ce943f9b2b0012bd3ec7277.json",
+      "prev_entry_hash": "7422aa0235cd6f1f7e6fa8411ca3ccedba708b7262093308cf13faa052fc46e7",
+      "record_hash": "cd03ed63e882908ab6b2f6ff44c0617d515338a50c845d259d1359b6757db90b",
+      "seq": 79,
+      "ts": "2026-12-14T21:53:46Z"
+    },
+    {
+      "entry_hash": "9fe833417b61ba28da94106f3035cfb5cb9c15b2911b0d698c0ed42b32430e59",
+      "filename": "the-baseline-test-loss-for-task-5-pixel__2c2ec7b2f3164fe9acfda74640d46d97.json",
+      "prev_entry_hash": "8d0ecc215bf2826a01185090d296ddac8db2a6c3419a00d03ec44ca377578874",
+      "record_hash": "f3758a97ea8c5c8d0d356ff26e2bdae2cff1d22e4a6e15291fac81af685156c8",
+      "seq": 80,
+      "ts": "2026-12-14T21:54:05Z"
+    },
+    {
+      "entry_hash": "2590ebadfcd597c2dd4cccece9ec86c28e67296f365085805360d24f55b71aa9",
+      "filename": "the-hnn-energy-metric-for-task-5-pixel-p__0117c051fcdd4304824fe041ebb603c6.json",
+      "prev_entry_hash": "9fe833417b61ba28da94106f3035cfb5cb9c15b2911b0d698c0ed42b32430e59",
+      "record_hash": "bb9957a02236fc630d3d1e71a3813fa652547db354c0105121202d9667c0ee13",
+      "seq": 81,
+      "ts": "2026-12-14T22:00:39Z"
+    },
+    {
+      "entry_hash": "0db04a01f4c9114d39aa5fe7c94954b0f9a1ac1535b8ef3c393e18358ffcccf6",
+      "filename": "the-hnn-energy-metric-for-task-5-pixel-p__e0ff422972194e1593752dbc468292bc.json",
+      "prev_entry_hash": "2590ebadfcd597c2dd4cccece9ec86c28e67296f365085805360d24f55b71aa9",
+      "record_hash": "2591ec70caba5b2aac050c78fa652ffec3e3f488ecbc5217b157d36d99b5a8de",
+      "seq": 82,
+      "ts": "2026-12-14T22:05:00Z"
+    },
+    {
+      "entry_hash": "45e8d560f25040cdd27e950cd91877dc0fd3ce201eefc80ae00097165070e4fd",
+      "filename": "the-hnn-energy-metric-for-task-5-pixel-p__1e3ee4cec7644dd1861000d9a59dadd9.json",
+      "prev_entry_hash": "0db04a01f4c9114d39aa5fe7c94954b0f9a1ac1535b8ef3c393e18358ffcccf6",
+      "record_hash": "d3b37d8d07af5fb77096f20471d3fbd3fa9830cb80df801cd128c1869da50cbe",
+      "seq": 83,
+      "ts": "2026-12-14T22:09:20Z"
+    },
+    {
+      "entry_hash": "cf6198c027d82d8da9a042b0244e584f85c81640ad35f3068182d71c1b2cd923",
+      "filename": "the-hnn-train-loss-for-the-three-body-pr__e6a39c0e0eb04b97b90f5114312daa18.json",
+      "prev_entry_hash": "45e8d560f25040cdd27e950cd91877dc0fd3ce201eefc80ae00097165070e4fd",
+      "record_hash": "da4357c99f1f976c3c3b268636866d95863dfba3b87ebd9425f3a3476f65e270",
+      "seq": 84,
+      "ts": "2026-12-14T22:14:06Z"
+    },
+    {
+      "entry_hash": "67c28d385aaeeb61512334d13c0589196eaa1bdd3c46c11e0014f937fb35fc80",
+      "filename": "the-hnn-train-loss-for-the-three-body-pr__08bfa33ed2b64525bb8dde93e870f98d.json",
+      "prev_entry_hash": "cf6198c027d82d8da9a042b0244e584f85c81640ad35f3068182d71c1b2cd923",
+      "record_hash": "5b533cbf0ae218e1f667ce04c14a532e0d3ea1c40c7a04a8150554de7a088bac",
+      "seq": 85,
+      "ts": "2026-12-14T22:14:22Z"
+    },
+    {
+      "entry_hash": "1a03d25a9c28797a390da32c8432f4524931554d09b4b1d0465f0614a4250865",
+      "filename": "the-baseline-train-loss-for-the-three-bo__088a7a789c7948aba03382ed774b3ad8.json",
+      "prev_entry_hash": "67c28d385aaeeb61512334d13c0589196eaa1bdd3c46c11e0014f937fb35fc80",
+      "record_hash": "a6587ed707262faf5b813cd038621f1ac9615cf4351784908017b0496a2ee830",
+      "seq": 86,
+      "ts": "2026-12-14T22:16:14Z"
+    },
+    {
+      "entry_hash": "b2e6e627a308fa62504e7848fd84fffb79a85da7dcdbafa4142112679181c79e",
+      "filename": "the-baseline-train-loss-for-the-three-bo__34844ddcc64c4a1cb1fa61f578ee442a.json",
+      "prev_entry_hash": "1a03d25a9c28797a390da32c8432f4524931554d09b4b1d0465f0614a4250865",
+      "record_hash": "6a69fff369fa70d2881d8a0ad5c8605ac1f95e250fe52fcb56391626030e8e18",
+      "seq": 87,
+      "ts": "2026-12-14T22:16:58Z"
+    },
+    {
+      "entry_hash": "26439b865abcd1e4173020c8b25920648d139450b4489d3cfa02eae38357ea2b",
+      "filename": "the-baseline-train-loss-for-the-three-bo__acf2e32a4bd74ab0b49540fa713d8930.json",
+      "prev_entry_hash": "b2e6e627a308fa62504e7848fd84fffb79a85da7dcdbafa4142112679181c79e",
+      "record_hash": "f339678b823a8ff8555533227f34dfa82768c10df9e47e9b2b271309e346ef38",
+      "seq": 88,
+      "ts": "2026-12-14T22:17:42Z"
+    },
+    {
+      "entry_hash": "6af0de771299ab60e83b4cdb10521002778548eacf44a45e9904ff65cd008d78",
+      "filename": "the-hnn-test-loss-for-the-three-body-pro__7638a81628c041399a81fc30ab28449a.json",
+      "prev_entry_hash": "26439b865abcd1e4173020c8b25920648d139450b4489d3cfa02eae38357ea2b",
+      "record_hash": "13e59a52b22254fe110694ad75f4ca0a42ecf0ced706bcd1c3c13949bd044042",
+      "seq": 89,
+      "ts": "2026-12-14T22:22:54Z"
+    },
+    {
+      "entry_hash": "2dc67defd5a63a7eb9a686aeb219ec432a697fd17c8268066461025f673c4829",
+      "filename": "the-hnn-test-loss-for-the-three-body-pro__d28a4b2dbfe845a1b1ee8d492b962400.json",
+      "prev_entry_hash": "6af0de771299ab60e83b4cdb10521002778548eacf44a45e9904ff65cd008d78",
+      "record_hash": "f6e222bda7d7654ea9618f65d0ceadf623f3d761252943537661b23e2a3f04b6",
+      "seq": 90,
+      "ts": "2026-12-14T22:27:12Z"
+    },
+    {
+      "entry_hash": "7e7d4ca8c60a15d344dddc87d18de7373b11752ef32434490b2fd30798420409",
+      "filename": "the-hnn-test-loss-for-the-three-body-pro__47e2e8882b0749b6a8d76124ec082775.json",
+      "prev_entry_hash": "2dc67defd5a63a7eb9a686aeb219ec432a697fd17c8268066461025f673c4829",
+      "record_hash": "998c028e07f3ffa5d5ddeb336e332da59002264051b9c0ea17fe7a725855445f",
+      "seq": 91,
+      "ts": "2026-12-14T22:31:32Z"
+    },
+    {
+      "entry_hash": "881fe110d0935518ac3fbd8d6c40fbc0aee1109be1a73d6534a7495e706ade66",
+      "filename": "the-baseline-test-loss-for-the-three-bod__a8dc44bec86242a586c20f7ee36d7a9d.json",
+      "prev_entry_hash": "7e7d4ca8c60a15d344dddc87d18de7373b11752ef32434490b2fd30798420409",
+      "record_hash": "51f92c7bd64b73f32995a52973c0de2d22c77adc190d7c9f6b117edbb287092c",
+      "seq": 92,
+      "ts": "2026-12-14T22:35:34Z"
+    },
+    {
+      "entry_hash": "b4c0ed21c064477ad33b216c351e1ec93038512cc8084c6ae842abbfa47832f0",
+      "filename": "the-baseline-test-loss-for-the-three-bod__46bbfd8e22dc45a6ac33379c6e026d23.json",
+      "prev_entry_hash": "881fe110d0935518ac3fbd8d6c40fbc0aee1109be1a73d6534a7495e706ade66",
+      "record_hash": "ab7f00cef0db67de255213d748cd425280715c09d024e2863d596ee492116f89",
+      "seq": 93,
+      "ts": "2026-12-14T22:38:44Z"
+    },
+    {
+      "entry_hash": "dfedfdfa97f3c250e19ab0011acc34191f53ed04923f3622fecfd3287268884b",
+      "filename": "the-baseline-test-loss-for-the-three-bod__ffbb4ad402e44c70a3a4fd124412e7c9.json",
+      "prev_entry_hash": "b4c0ed21c064477ad33b216c351e1ec93038512cc8084c6ae842abbfa47832f0",
+      "record_hash": "8a47aac722b27444252c5a3667eb44ea4c70462836f7d8a6da9961a94eee3c4f",
+      "seq": 94,
+      "ts": "2026-12-14T22:41:44Z"
+    },
+    {
+      "entry_hash": "fd345a6862635dccf4882eada85ead199a972eb7db2e9e6d4bae9827866ad800",
+      "filename": "the-hnn-energy-mse-for-the-three-body-pr__1ef067b41c80434ea04f57bfe09d3062.json",
+      "prev_entry_hash": "dfedfdfa97f3c250e19ab0011acc34191f53ed04923f3622fecfd3287268884b",
+      "record_hash": "13401254c49d277e16c4d1efd8c8f19eb60e851b4c3c1b9217fdb10df0532b7b",
+      "seq": 95,
+      "ts": "2026-12-14T22:46:01Z"
+    },
+    {
+      "entry_hash": "f79a0672ccbd476678a0744921fdedf642da4448cfa2fb7afec8ebf8b97ebc2d",
+      "filename": "the-hnn-energy-mse-for-the-three-body-pr__f2b0cbad20574afb9b0e05d13a97bc81.json",
+      "prev_entry_hash": "fd345a6862635dccf4882eada85ead199a972eb7db2e9e6d4bae9827866ad800",
+      "record_hash": "0bade4d15f217d64016328e97b616dcec82105e1ddabd20c3ee77e2c5c7638b7",
+      "seq": 96,
+      "ts": "2026-12-14T22:49:22Z"
+    },
+    {
+      "entry_hash": "2288cc94364146988b82ac0bd68271643bbe42c821cbb5412329c790204ad098",
+      "filename": "the-hnn-energy-mse-for-the-three-body-pr__cfbc08ea1b8f49938e09836644b9bc15.json",
+      "prev_entry_hash": "f79a0672ccbd476678a0744921fdedf642da4448cfa2fb7afec8ebf8b97ebc2d",
+      "record_hash": "06d718c44ffd1eceb95748885c2b47f4855508b5729b8e8ec0e032ede4123e61",
+      "seq": 97,
+      "ts": "2026-12-14T23:06:46Z"
+    },
+    {
+      "entry_hash": "b0a61a2321907e5a07601a7d61f119823b9d5b11c3a6c7b21cd43924bfd667f2",
+      "filename": "the-baseline-energy-mse-for-the-three-bo__38551cb7747449ec9ca2983259b2015e.json",
+      "prev_entry_hash": "2288cc94364146988b82ac0bd68271643bbe42c821cbb5412329c790204ad098",
+      "record_hash": "4801cd71231ea9fa0a7b32172afab462ac37e8edf7c99405246300843b9cab09",
+      "seq": 98,
+      "ts": "2026-12-15T06:02:33Z"
+    },
+    {
+      "entry_hash": "fdbc5e4571859ba971113b8753956515fa09ddf76ad354608a5552867971ff63",
+      "filename": "the-baseline-energy-mse-for-the-three-bo__c3018d2c23344d2894243b1d82aa3a6f.json",
+      "prev_entry_hash": "b0a61a2321907e5a07601a7d61f119823b9d5b11c3a6c7b21cd43924bfd667f2",
+      "record_hash": "eb5f7d3426770b662e7f224e87c21bb716ec8a78a262a88decf1fafa8c4ab30f",
+      "seq": 99,
+      "ts": "2026-12-15T08:29:00Z"
+    }
+  ],
+  "genesis": "2026-12-14T19:02:11Z",
+  "genesis_reason": null,
+  "head": "fdbc5e4571859ba971113b8753956515fa09ddf76ad354608a5552867971ff63"
+}

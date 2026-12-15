@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.6322986970189959,
+    "discrepancy": 36.367701302981004,
+    "passed": false,
+    "relative_gap": 0.9829108460265136
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-task-1-ideal-attempt1-tftfywda",
+  "elapsed_seconds": 73.781,
+  "end": "2026-12-14T19:19:17Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 1673,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3176,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "5993183edc51fcbc3e9c358ccb51ea5115b2d9e9744a3555a0e41165738be6cd"
+  },
+  "returncode": 0,
+  "run_id": "435ab2c263f549c6969db35cfed96c7d",
+  "start": "2026-12-14T19:18:03Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-task-1-ideal",
+  "timed_out": false
+}

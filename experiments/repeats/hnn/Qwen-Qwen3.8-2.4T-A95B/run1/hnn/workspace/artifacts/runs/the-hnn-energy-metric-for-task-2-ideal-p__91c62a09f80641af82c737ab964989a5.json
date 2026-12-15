@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 237441.86245610638,
+    "discrepancy": 237416.86245610638,
+    "passed": false,
+    "relative_gap": 9496.674498244254
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-2-ideal-p-attempt3-49g9jq_a",
+  "elapsed_seconds": 76.859,
+  "end": "2026-12-14T19:55:52Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2459,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 5781,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "6c0f48b4a684c965bd5dfb2c962fbaf074efa01529ed884bafd2b04ec3bf1816"
+  },
+  "returncode": 0,
+  "run_id": "91c62a09f80641af82c737ab964989a5",
+  "start": "2026-12-14T19:54:36Z",
+  "stderr": "",
+  "stdout": "Step 0, Loss: 11.621546\nStep 500, Loss: 0.041119\nStep 1000, Loss: 0.035361\nStep 1500, Loss: 0.030259\nFinal loss: 0.025945\nPer-trajectory MSE values: [np.float64(237.45708384891978), np.float64(237.4638590961154), np.float64(237.41516613800133), np.float64(237.42749247264166), np.float64(237.40894717816713), np.float64(237.42111730929798), np.float64(237.45550374753094), np.float64(237.4439918947505), np.float64(237.45630675706744), np.float64(237.448053859118), np.float64(237.42831315461206), np.float64(237.42004123626364), np.float64(237.42270902897232), np.float64(237.429570232639), np.float64(237.42451265143893), np.float64(237.4632452951363), np.float64(237.45933030873837), np.float64(237.45559366127242), np.float64(237.4549266182239), np.float64(237.46129643304093), np.float64(237.4577474397623), np.float64(237.4307271737324), np.float64(237.45438107823549), np.float64(237.43651344229312), np.float64(237.45013134668775)]\nAverage Energy MSE: 237.44186245610638\nCandidate result (x10^3): 237441.86245610638\n",
+  "success": true,
+  "target_id": "the-hnn-energy-metric-for-task-2-ideal-p",
+  "timed_out": false
+}

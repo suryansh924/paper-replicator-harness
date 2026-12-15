@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 5446.066207885742,
+    "discrepancy": 5408.066207885742,
+    "passed": false,
+    "relative_gap": 142.3175317864669
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-the-three-bod-attempt2-wtvbu6i2",
+  "elapsed_seconds": 167.838,
+  "end": "2026-12-14T22:38:44Z",
+  "generation": {
+    "code_commit": "ef4e0ea916e53cbfe063ee512db8adff9242113b",
+    "completion_tokens": 2856,
+    "model": "Qwen/Qwen3.8-2.4T-A95B",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 5952,
+    "prompts_dirty": false,
+    "provider": "modal"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "91bcb33904751fde0f3dd3371bb6b27733cf50f1f058ed42f8867e3a5594abb8"
+  },
+  "returncode": 0,
+  "run_id": "46bbfd8e22dc45a6ac33379c6e026d23",
+  "start": "2026-12-14T22:35:56Z",
+  "stderr": "",
+  "stdout": "Generating dataset...\nGenerated 1000 trajectories in 9.5s\nTrain: 40000 points, Test: 10000 points\nTraining seed 1/10... (elapsed: 10s)\n  Test loss: 56.526489, Test loss x 100: 5652.6489\nTraining seed 2/10... (elapsed: 26s)\n  Test loss: 53.741512, Test loss x 100: 5374.1512\nTraining seed 3/10... (elapsed: 41s)\n  Test loss: 52.607487, Test loss x 100: 5260.7487\nTraining seed 4/10... (elapsed: 55s)\n  Test loss: 55.674320, Test loss x 100: 5567.4320\nTraining seed 5/10... (elapsed: 70s)\n  Test loss: 54.615444, Test loss x 100: 5461.5444\nTraining seed 6/10... (elapsed: 85s)\n  Test loss: 53.496044, Test loss x 100: 5349.6044\nTraining seed 7/10... (elapsed: 100s)\n  Test loss: 53.993629, Test loss x 100: 5399.3629\nTraining seed 8/10... (elapsed: 115s)\n  Test loss: 53.724220, Test loss x 100: 5372.4220\nTraining seed 9/10... (elapsed: 131s)\n  Test loss: 54.569988, Test loss x 100: 5456.9988\nTraining seed 10/10... (elapsed: 148s)\n  Test loss: 55.657486, Test loss x 100: 5565.7486\n\nMean test loss x 10^2 over 10 seeds: 5446.066208\n\ncandidate_result = 5446.066207885742\n",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-the-three-bod",
+  "timed_out": false
+}
