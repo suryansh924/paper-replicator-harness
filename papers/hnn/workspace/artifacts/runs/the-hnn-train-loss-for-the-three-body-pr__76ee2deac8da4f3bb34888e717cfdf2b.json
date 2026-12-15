@@ -1,0 +1,38 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "rejected_by": "gate 1",
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-the-three-body-pr-attempt2-ublhi6_1",
+  "elapsed_seconds": 4.3,
+  "end": "2026-12-15T21:39:06Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1057,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3146,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "2ebaab7f3940d597494f0394f6792c835b7125b26415546a0711d09d8f625313"
+  },
+  "returncode": 0,
+  "run_id": "76ee2deac8da4f3bb34888e717cfdf2b",
+  "start": "2026-12-15T21:39:02Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-train-loss-for-the-three-body-pr",
+  "timed_out": false
+}

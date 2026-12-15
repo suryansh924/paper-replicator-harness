@@ -1,0 +1,45 @@
+{
+  "paper_id": "pinn-1",
+  "status": "approved",
+  "approved_by": "Suryansh",
+  "drafted_by": "Antigravity, from papers/pinn-1/paper.pdf, on 2026-12-16",
+  "notes": "Four primary benchmark results (Figures 1-4). Tables 1-4 contain hyperparameter sensitivity ablations on Burgers' equation (Nu/Nf, depth/width, Runge-Kutta stages q/dt) and are excluded here.",
+  "claims": [
+    {
+      "id": "burgers-continuous",
+      "quantity": "relative L2 prediction error",
+      "setting": "Continuous-time Burgers' equation (Nu=100, Nf=10000, 9 layers x 20 neurons, Fig. 1)",
+      "value": 0.00067,
+      "quantity_patterns": ["relative", "l2", "error"],
+      "setting_patterns": ["burgers", "continuous|fig\\.?\\s*1|spatio-?temporal"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "schrodinger-continuous",
+      "quantity": "relative L2 prediction error",
+      "setting": "Continuous-time nonlinear Schrodinger equation (N0=50, Nb=50, Nf=20000, 5 layers x 100 neurons, Fig. 2)",
+      "value": 0.00197,
+      "quantity_patterns": ["relative", "l2", "error"],
+      "setting_patterns": ["schr"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "burgers-discrete",
+      "quantity": "relative L2 final prediction error at t=0.9",
+      "setting": "Discrete-time Burgers' equation (q=500 Runge-Kutta stages, dt=0.8, 4 layers x 50 neurons, Fig. 3)",
+      "value": 0.00082,
+      "quantity_patterns": ["relative", "l2", "error"],
+      "setting_patterns": ["burgers", "discrete|runge-?kutta|t\\s*=\\s*0\\.9|final"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "allen-cahn-discrete",
+      "quantity": "relative L2 final prediction error at t=0.9",
+      "setting": "Discrete-time Allen-Cahn equation (Fig. 4)",
+      "value": 0.00699,
+      "quantity_patterns": ["relative", "l2", "error"],
+      "setting_patterns": ["allen-?cahn"],
+      "value_tolerance": 0.001
+    }
+  ]
+}

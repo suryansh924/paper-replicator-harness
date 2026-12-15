@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.007557322987850057,
+    "discrepancy": 5.99244267701215,
+    "passed": false,
+    "relative_gap": 0.9987404461686916
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-test-loss-for-task-3-real-pendul-attempt3-4498e_m5",
+  "elapsed_seconds": 16.658,
+  "end": "2026-12-15T20:48:38Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1372,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 2920,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "ccc58e3d31a6d4cda6239ac9e81dbf3c10d2e8d38a24149bed8b1659469afd5e"
+  },
+  "returncode": 0,
+  "run_id": "f491d7824b3744ba8a3ea717c2ce5490",
+  "start": "2026-12-15T20:48:21Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-test-loss-for-task-3-real-pendul",
+  "timed_out": false
+}

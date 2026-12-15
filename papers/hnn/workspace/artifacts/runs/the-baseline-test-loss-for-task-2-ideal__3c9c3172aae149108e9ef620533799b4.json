@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 863.8492822647095,
+    "discrepancy": 828.8492822647095,
+    "passed": false,
+    "relative_gap": 23.681408064705984
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-task-2-ideal-attempt2-mvk7dbjw",
+  "elapsed_seconds": 10.591,
+  "end": "2026-12-15T20:35:29Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1551,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3401,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "9709471708ddc0c04df0773663d4fa12befddc7727d90c25e3e5284f6eda207f"
+  },
+  "returncode": 0,
+  "run_id": "3c9c3172aae149108e9ef620533799b4",
+  "start": "2026-12-15T20:35:19Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-task-2-ideal",
+  "timed_out": false
+}

@@ -1,0 +1,38 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": null,
+    "discrepancy": null,
+    "passed": false,
+    "rejected_by": "gate 1",
+    "relative_gap": null
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-test-loss-for-the-three-bod-attempt1-esbm8jv6",
+  "elapsed_seconds": 83.758,
+  "end": "2026-12-15T21:42:43Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1359,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 1456,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "50ff1d83e5b8e0ca182aa46a0815a52ae3a2852bbf25ba1c36fe1f0ae2cc509a"
+  },
+  "returncode": 0,
+  "run_id": "7db9518b44ed4217af3939638db40e92",
+  "start": "2026-12-15T21:41:19Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-baseline-test-loss-for-the-three-bod",
+  "timed_out": false
+}

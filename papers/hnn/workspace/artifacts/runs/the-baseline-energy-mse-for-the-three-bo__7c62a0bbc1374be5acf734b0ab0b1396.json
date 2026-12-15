@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.12985715132257347,
+    "discrepancy": 1099.8701428486775,
+    "passed": false,
+    "relative_gap": 0.9998819480442522
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-energy-mse-for-the-three-bo-attempt3-grb18bz2",
+  "elapsed_seconds": 5.65,
+  "end": "2026-12-15T21:44:42Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1841,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3624,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "848aa66590054ae109bfcc3f3bffdc82cc8a7bd317a4b31c115dc75bf1b8af23"
+  },
+  "returncode": 0,
+  "run_id": "7c62a0bbc1374be5acf734b0ab0b1396",
+  "start": "2026-12-15T21:44:36Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-baseline-energy-mse-for-the-three-bo",
+  "timed_out": false
+}

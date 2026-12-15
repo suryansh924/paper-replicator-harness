@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.00252369090958382,
+    "discrepancy": 9.197476309090415,
+    "passed": false,
+    "relative_gap": 0.9997256857706974
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-task-3-real-pendu-attempt2-b4s95_4l",
+  "elapsed_seconds": 9.409,
+  "end": "2026-12-15T20:44:42Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1185,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3778,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "5ee790d0e225c9b6b6b4f4305d17525f668604a09cf96d8e84c27f0a05d0a877"
+  },
+  "returncode": 0,
+  "run_id": "7889e6ad080547a6b0b742b79035f506",
+  "start": "2026-12-15T20:44:32Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-train-loss-for-task-3-real-pendu",
+  "timed_out": false
+}

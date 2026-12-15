@@ -1,0 +1,57 @@
+{
+ "sindy": {
+  "sets": {
+   "canonical": {
+    "gold": 9,
+    "extracted": 7,
+    "matched": 6,
+    "recall": 0.6666666666666666,
+    "precision": 0.8571428571428571,
+    "missed": [
+     {
+      "id": "lorenz-dy-x",
+      "quantity": "coefficient of x in dy/dt",
+      "value": 28.0,
+      "unmatched_targets_with_this_value": []
+     },
+     {
+      "id": "lorenz-dy-y",
+      "quantity": "coefficient of y in dy/dt",
+      "value": -1.0,
+      "unmatched_targets_with_this_value": []
+     },
+     {
+      "id": "lorenz-dz-xy",
+      "quantity": "coefficient of xy in dz/dt",
+      "value": 1.0,
+      "unmatched_targets_with_this_value": [
+       "the-parameters-for-the-logistic-map-dyna"
+      ]
+     }
+    ],
+    "extra": [
+     "the-parameters-for-the-logistic-map-dyna"
+    ],
+    "matrix": "papers/sindy/workspace/reproduction_matrix.json",
+    "excluded": []
+   }
+  },
+  "gold": 9
+ },
+ "pinn-1": {
+  "sets": {
+   "canonical": {
+    "gold": 4,
+    "extracted": 4,
+    "matched": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "missed": [],
+    "extra": [],
+    "matrix": "papers/pinn-1/workspace/reproduction_matrix.json",
+    "excluded": []
+   }
+  },
+  "gold": 4
+ }
+}

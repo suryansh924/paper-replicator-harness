@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 3042.2239303588867,
+    "discrepancy": 3006.2239303588867,
+    "passed": false,
+    "relative_gap": 83.50622028774686
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-test-loss-for-task-2-ideal-pendu-attempt2-i3na6xvu",
+  "elapsed_seconds": 15.931,
+  "end": "2026-12-15T20:33:59Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1874,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 4210,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "6aa3f1248fbef7b0f291b7ccfa4923cce362b6bf74d16f39915cbad07f3b5b8e"
+  },
+  "returncode": 0,
+  "run_id": "d7fd8acce8fe45419c50d7fcfcc1e08f",
+  "start": "2026-12-15T20:33:43Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-test-loss-for-task-2-ideal-pendu",
+  "timed_out": false
+}

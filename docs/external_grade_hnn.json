@@ -1,0 +1,444 @@
+{
+  "id": "hnn-root",
+  "leaf_type": null,
+  "weight": 1.0,
+  "score": 0.4000000000000001,
+  "reason": "weighted mean of 3 graded child node(s)",
+  "detail": {},
+  "children": [
+    {
+      "id": "mass-spring",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "mass-spring-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 6 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "mass-spring-train-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-train-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-test-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-test-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-energy-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "mass-spring-energy-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "mass[- ]?spring|task[- ]?1\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "mass-spring-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-hnn-train-loss-for-task-1-ideal-mass/attempt3_run.py: exit 0, emitted 4546.19",
+          "detail": {
+            "file": "the-hnn-train-loss-for-task-1-ideal-mass/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 7.095,
+            "reexecuted_value": 4546.1907386779785,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "mass-spring-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-hnn-train-loss-for-task-1-ideal-mass/attempt3_run.py: The submitted code implements the generation of mass-spring training data, constructs a Hamiltonian Neural Network (HNN) with the correct architecture and activation, trains it using Adam for 2000 gradient steps, and calculates the final L2 loss via automatic differentiation to write to disk.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-hnn-train-loss-for-task-1-ideal-mass/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The submitted code implements the generation of mass-spring training data, constructs a Hamiltonian Neural Network (HNN) with the correct architecture and activation, trains it using Adam for 2000 gradient steps, and calculates the final L2 loss via automatic differentiation to write to disk."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "pendulum",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "pendulum-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 6 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "pendulum-train-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-train-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-test-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-test-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-energy-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "pendulum-energy-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(ideal|frictionless)[- ]pendulum|task[- ]?2\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "pendulum-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-hnn-test-loss-for-task-2-ideal-pendu/attempt3_run.py: exit 0, emitted 3041.17",
+          "detail": {
+            "file": "the-hnn-test-loss-for-task-2-ideal-pendu/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 6.526,
+            "reexecuted_value": 3041.1689281463623,
+            "stderr_tail": "",
+            "also_tried": []
+          },
+          "children": []
+        },
+        {
+          "id": "pendulum-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-hnn-test-loss-for-task-2-ideal-pendu/attempt3_run.py: The code correctly implements the Hamiltonian neural network for the ideal pendulum, trains it via full-batch gradient steps using Adam, and computes the test loss using the model's predicted derivatives from input gradients. All required stages are fully executed and trace directly to the saved candidate result.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-hnn-test-loss-for-task-2-ideal-pendu/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly implements the Hamiltonian neural network for the ideal pendulum, trains it via full-batch gradient steps using Adam, and computes the test loss using the model's predicted derivatives from input gradients. All required stages are fully executed and trace directly to the saved candidate result."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "two-body",
+      "leaf_type": null,
+      "weight": 1.0,
+      "score": 0.4,
+      "reason": "weighted mean of 3 graded child node(s)",
+      "detail": {},
+      "children": [
+        {
+          "id": "two-body-results",
+          "leaf_type": null,
+          "weight": 0.6,
+          "score": 0.0,
+          "reason": "weighted mean of 6 graded child node(s)",
+          "detail": {},
+          "children": [
+            {
+              "id": "two-body-train-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-train-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:train[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-test-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-test-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:test[^.]*loss)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-energy-baseline",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?!(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian))(?:(?!\\(supports:).)*baseline",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            },
+            {
+              "id": "two-body-energy-hnn",
+              "leaf_type": "result_match",
+              "weight": 1.0,
+              "score": 0.0,
+              "reason": "the report contains no section addressing this claim \u2014 an unreported result is not a reproduced result",
+              "detail": {
+                "searched_for": [
+                  "(two|2)[- ]body|task[- ]?4\\b",
+                  "(?m)^(?:(?!\\(supports:).)*(?:\\bHNN\\b|hamiltonian)",
+                  "(?m)^(?:(?!\\(supports:).)*(?:energy)"
+                ]
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "two-body-execution",
+          "leaf_type": "execution",
+          "weight": 0.15,
+          "score": 1.0,
+          "reason": "re-executed the-hnn-test-loss-for-task-4-two-body-mu/attempt3_run.py: exit 0, emitted 1.83361e+06",
+          "detail": {
+            "file": "the-hnn-test-loss-for-task-4-two-body-mu/attempt3_run.py",
+            "returncode": 0,
+            "timed_out": false,
+            "elapsed_seconds": 11.746,
+            "reexecuted_value": 1833606.045693159,
+            "stderr_tail": "",
+            "also_tried": [
+              "the-hnn-train-loss-for-task-4-two-body-m/attempt3_run.py"
+            ]
+          },
+          "children": []
+        },
+        {
+          "id": "two-body-implementation",
+          "leaf_type": "code_development",
+          "weight": 0.25,
+          "score": 1.0,
+          "reason": "LLM judge on the-hnn-train-loss-for-task-4-two-body-m/attempt3_run.py: The code correctly implements data generation, model architecture, training loop, and evaluation according to the specified requirements. The candidate result is derived directly from the computed L2 loss of the trained Hamiltonian neural network.",
+          "detail": {
+            "verdicts": [
+              {
+                "file": "the-hnn-train-loss-for-task-4-two-body-m/attempt3_run.py",
+                "satisfied": true,
+                "justification": "The code correctly implements data generation, model architecture, training loop, and evaluation according to the specified requirements. The candidate result is derived directly from the computed L2 loss of the trained Hamiltonian neural network."
+              }
+            ]
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

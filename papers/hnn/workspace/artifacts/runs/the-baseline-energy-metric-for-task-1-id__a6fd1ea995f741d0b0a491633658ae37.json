@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 1.4496963671806792e-05,
+    "discrepancy": 169.99998550303633,
+    "passed": false,
+    "relative_gap": 0.999999914723743
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-baseline-energy-metric-for-task-1-id-attempt2-_upxmw1w",
+  "elapsed_seconds": 10.729,
+  "end": "2026-12-15T20:29:13Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1874,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 4091,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "de9b4edaa0465b20467602105db8729f7fd0be9703e99ee6c0035a80c6c0192a"
+  },
+  "returncode": 0,
+  "run_id": "a6fd1ea995f741d0b0a491633658ae37",
+  "start": "2026-12-15T20:29:02Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-baseline-energy-metric-for-task-1-id",
+  "timed_out": false
+}

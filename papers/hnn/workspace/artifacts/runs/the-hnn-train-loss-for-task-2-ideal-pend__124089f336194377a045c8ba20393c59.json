@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 9567.851066589355,
+    "discrepancy": 9534.851066589355,
+    "passed": false,
+    "relative_gap": 288.93488080573803
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-task-2-ideal-pend-attempt2-6o3bn3g7",
+  "elapsed_seconds": 17.516,
+  "end": "2026-12-15T20:30:58Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1600,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 4385,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "ef870dfaaf5f3f9f0a98eee904450c2bba1af878cab6e0ac506955c1f170fe94"
+  },
+  "returncode": 0,
+  "run_id": "124089f336194377a045c8ba20393c59",
+  "start": "2026-12-15T20:30:41Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-train-loss-for-task-2-ideal-pend",
+  "timed_out": false
+}

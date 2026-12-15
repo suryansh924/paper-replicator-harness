@@ -1,0 +1,90 @@
+{
+  "paper_id": "sindy",
+  "status": "approved",
+  "approved_by": "Suryansh",
+  "drafted_by": "Antigravity, from papers/sindy/paper.pdf, on 2026-12-16",
+  "notes": "Main paper numeric claims: 7 nonzero coefficients of the Lorenz system (Eqs. 7a-7c, Fig. 1, p. 3935: within 0.03%) and 2 coefficients of the parameterized logistic map (p. 3936: within 0.1%). Hopf normal form and cylinder vortex shedding have no numeric values stated in the main paper.",
+  "claims": [
+    {
+      "id": "lorenz-dx-y",
+      "quantity": "coefficient of y in dx/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": 10.0,
+      "quantity_patterns": ["coefficient", "\\by\\b", "dx/dt|x_dot|\\b_x\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "lorenz-dx-x",
+      "quantity": "coefficient of x in dx/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": -10.0,
+      "quantity_patterns": ["coefficient", "\\bx\\b", "dx/dt|x_dot|\\b_x\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "lorenz-dy-x",
+      "quantity": "coefficient of x in dy/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": 28.0,
+      "quantity_patterns": ["coefficient", "\\bx\\b", "dy/dt|y_dot|\\b_y\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "lorenz-dy-y",
+      "quantity": "coefficient of y in dy/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": -1.0,
+      "quantity_patterns": ["coefficient", "\\by\\b", "dy/dt|y_dot|\\b_y\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "lorenz-dy-xz",
+      "quantity": "coefficient of xz in dy/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": -1.0,
+      "quantity_patterns": ["coefficient", "xz", "dy/dt|y_dot|\\b_y\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "lorenz-dz-xy",
+      "quantity": "coefficient of xy in dz/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": 1.0,
+      "quantity_patterns": ["coefficient", "xy", "dz/dt|z_dot|\\b_z\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "lorenz-dz-z",
+      "quantity": "coefficient of z in dz/dt",
+      "setting": "Chaotic Lorenz system (sigma = 10, rho = 28, beta = 8/3)",
+      "value": -2.6666666667,
+      "quantity_patterns": ["coefficient", "\\bz\\b", "dz/dt|z_dot|\\b_z\\b"],
+      "setting_patterns": ["lorenz"],
+      "value_tolerance": 0.001
+    },
+    {
+      "id": "logistic-mu-x",
+      "quantity": "coefficient of mu*x in x_{k+1}",
+      "setting": "Parameterized logistic map with stochastic forcing",
+      "value": 1.0,
+      "quantity_patterns": ["coefficient", "mu.*x|x.*mu"],
+      "setting_patterns": ["logistic"],
+      "value_tolerance": 0.002
+    },
+    {
+      "id": "logistic-mu-x2",
+      "quantity": "coefficient of mu*x^2 in x_{k+1}",
+      "setting": "Parameterized logistic map with stochastic forcing",
+      "value": -1.0,
+      "quantity_patterns": ["coefficient", "x\\^?2|x2"],
+      "setting_patterns": ["logistic"],
+      "value_tolerance": 0.002
+    }
+  ]
+}

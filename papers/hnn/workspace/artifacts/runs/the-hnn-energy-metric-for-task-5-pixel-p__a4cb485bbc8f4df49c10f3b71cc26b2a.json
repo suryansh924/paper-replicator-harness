@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 167.23790764808655,
+    "discrepancy": 167.08790764808654,
+    "passed": false,
+    "relative_gap": 1113.919384320577
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-5-pixel-p-attempt2-gizoyh5z",
+  "elapsed_seconds": 226.108,
+  "end": "2026-12-15T21:32:57Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 2734,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 6129,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "36a6112b9379043c24d4051b5c710bec9c6d9be618dcc68809a96a2c170ceb0e"
+  },
+  "returncode": 0,
+  "run_id": "a4cb485bbc8f4df49c10f3b71cc26b2a",
+  "start": "2026-12-15T21:29:11Z",
+  "stderr": "",
+  "stdout": "Generating dataset...\nTraining HNN + Autoencoder...\nEvaluating and computing energy metric...\nComputed candidate_result: 167.23790764808655\n",
+  "success": true,
+  "target_id": "the-hnn-energy-metric-for-task-5-pixel-p",
+  "timed_out": false
+}

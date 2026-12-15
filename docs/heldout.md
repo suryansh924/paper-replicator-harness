@@ -146,16 +146,77 @@ and the sign wrong, on the u_t coefficient, which shows nothing either way.
 
 ### HNN
 
-Not run yet. Extraction, the claim list and the rubric are in place, as above.
-The canonical run started on 2026-12-14 and stopped on its first target at the
-free tier's limit of 500 requests a day for this model. Nothing was charged and
-the target went back to pending. The freeze fixes the model, so it was not moved
-to another provider. To run it:
+**Canonical run (`gemini-3.5-flash-lite`).** Started on 2026-12-14 (stopped on the first target at the 500 req/day free-tier quota) and completed on 2026-12-15/16 in a container (resumed once after a transient `503 InternalServerError` at 21 of 36 targets; total ~90 min active time). The full grade is in [external_grade_hnn.md](external_grade_hnn.md).
 
-```bash
-python scripts/run_reproduction.py hnn --isolate
-python scripts/run_external_grader.py hnn
-```
+| Measure | Result |
+| --- | --- |
+| Targets matched | **0 of 36** |
+| External rubric score | 0.40 |
+| Attempts | 99 (38 crashed, 61 exited 0; 5 rejected by Gate 1) |
+| Resumed-half model usage (15 targets) | 71 calls; 453,198 prompt, 112,722 completion tokens |
+
+**Why it scored 0.40 externally with 0 of 36 matched.** All 18 result leaves scored 0 (no target matched, and `report/main.md` is empty), while all 3 execution leaves and all 3 `code_development` leaves scored 1.00 — the code judge accepted the mass-spring, ideal-pendulum, and two-body implementations.
+
+**Gate 1 false positives on unit scaling.** Five attempts on the three-body task were rejected by Gate 1 because the generated script scaled by `10 ** 2` on the `candidate_result = ...` line (for example, `candidate_result = float(mean_test_loss * (10 ** 2))`), and Gate 1's proximity check flagged the literals `10` and `2` against HNN's wide tolerances (`±40`, `±48`). The gate is frozen, so it is not changed here.
+
+**One run on a different model, not the frozen one.** With the quota gone, one run
+was made on Qwen3.8 on the owner's Modal endpoint, on 2026-12-15. It is labelled
+as what it is: another backbone, and not comparable with the PDE-FIND number.
+
+- It was cloned from the 36 live targets of the canonical extraction, so only
+  the specs and the code differ.
+- The endpoint takes text only, so the paper went in as text extracted from the
+  PDF (superscripts flatten: "x10^3" reads "103"). The specs may be worse for it.
+- Prompts, gates and the 240 s run profile are the frozen ones.
+- Cost: 200 model calls, 1,967,727 prompt and 434,323 completion tokens, billed
+  to the owner's Modal account. No price was recorded.
+- The report's 260 min wall time is the script's own timer. The machine was idle
+  for long stretches overnight (the run records show gaps of 6.9 h and 2.4 h), so
+  calendar time was longer.
+
+| Measure | Result |
+| --- | --- |
+| Targets matched | **2 of 36** |
+| Failed after three attempts | 32 |
+| Left pending: the spec check blocked the spec, so no code ran | 2 |
+| External rubric score | 0.23 |
+
+**What the two matches show.** Both are three-body targets and both tolerances
+are wide.
+
+| Target | Paper | Tolerance | Value found |
+| --- | --- | --- | --- |
+| Baseline test loss x 10^2 | 38 | +/- 40, so 0 to 78 passes | 0.12, which is 99.7% below the paper's 38 |
+| Baseline energy MSE x 10^2 | 1100 | +/- 800 | 1421, which is 29% above |
+
+The code behind the first is a real implementation: it generates three-body data,
+trains 10 seeds of the baseline network and reports the mean test loss times 100.
+But the same target gave 5446 and 147 on its first two attempts, and the third
+passed only because the tolerance reaches down to zero. Read it as a loose
+tolerance met, not as a reproduced loss. The `+/-` columns in the paper's tables
+are spreads over seeds, not accuracy bars, which is how the claims were frozen.
+
+**The spec check blocked two specs, and one block contradicts itself.** For the
+pixel-pendulum baseline energy, the reviewer returned `spec_ok: false` with a
+reason that ends "The spec is consistent with the claim." The harness acts on
+the boolean, so that target never ran. The reviewer is frozen, so it is not
+changed, and the two targets were not retried.
+
+**The external score, 0.23, is credit for running code.** All 18 result leaves
+scored 0, because the run's report is 745 characters and addresses none of them.
+The score is the execution leaves (3 of 3 rerun and emitted a number) and one
+code judge accepting the mass-spring implementation; the judge rejected the
+pendulum and two-body implementations. The rubric covers three of the five
+tasks, and the two matches are in the three-body task, so the grade cannot see
+them. The full grade, with Qwen as the judge, is in
+`experiments/repeats/hnn/Qwen-Qwen3.8-2.4T-A95B/run1/external_grade_hnn.md`.
+
+**Failures by task.** Mass-spring and ideal pendulum ran and gave wrong values
+(several look unscaled by the table's 10^3, and the ideal pendulum's losses
+were about five times the paper's). Real pendulum needs data the paper does not
+contain, and the pixel pendulum and the three-body appendix were attempted but
+none passed except the two above. Nothing here was tuned: no prompt, gate or
+tolerance changed after the freeze.
 
 ### Repeats
 

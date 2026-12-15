@@ -8,6 +8,303 @@
       "supporting_evidence": "The paper explicitly writes \\sigma^2 = 0.1 in the text for Task 1.",
       "target_id": "the-hnn-train-loss-for-task-1-ideal-mass",
       "ts": "2026-12-14T17:29:51Z"
+    },
+    {
+      "assumption_made": "A fixed random seed (e.g., seed 0) is used for both numpy/torch random number generators during dataset generation and network training.",
+      "how_tested": "Varying the random seed across multiple runs and measuring the variance of the resulting baseline train loss multiplied by $10^3$ to ensure it falls within the expected tolerance.",
+      "id": "71b2edc07e6b",
+      "question": "The exact random seed used for generating the synthetic trajectories and initializing network weights is not specified in the paper.",
+      "supporting_evidence": "Standard machine learning experimental protocol when seeds are omitted in academic literature.",
+      "target_id": "the-baseline-train-loss-for-task-1-ideal",
+      "ts": "2026-12-15T20:16:37Z"
+    },
+    {
+      "assumption_made": "Interpreted the noise parameter as a standard deviation of sigma = 0.1.",
+      "how_tested": "Check sensitivity of test loss to noise scale variations around 0.1 vs sqrt(0.1).",
+      "id": "4a92b16e6da5",
+      "question": "The paper states \"Gaussian noise with standard deviation sigma^2 = 0.1\", which notationally mixes variance (sigma^2) and standard deviation (sigma).",
+      "supporting_evidence": "Standard typo in machine learning papers where sigma^2 is loosely used to denote the parameter symbol or variance value; sigma = 0.1 is standard for these synthetic low-dimensional physics benchmarks.",
+      "target_id": "the-hnn-test-loss-for-task-1-ideal-mass",
+      "ts": "2026-12-15T20:19:31Z"
+    },
+    {
+      "assumption_made": "Interpreted sigma^2 = 0.1 literally as variance = 0.1, meaning standard deviation sigma = sqrt(0.1).",
+      "how_tested": "Check sensitivity of the test energy metric by running evaluations with sigma = 0.1 versus sigma = sqrt(0.1).",
+      "id": "66952c068bea",
+      "question": "Whether 'Gaussian noise with standard deviation sigma^2 = 0.1' in Section 3 means standard deviation sigma = sqrt(0.1) or sigma = 0.1 where the paper author wrote sigma^2 loosely.",
+      "supporting_evidence": "The paper explicitly writes \\sigma^2 = 0.1, which strictly denotes variance in standard notation.",
+      "target_id": "the-hnn-energy-metric-for-task-1-ideal-m",
+      "ts": "2026-12-15T20:24:03Z"
+    },
+    {
+      "assumption_made": "Interpret \\sigma^2 = 0.1 as setting the variance to 0.1 (hence standard deviation is \\sqrt{0.1} \\approx 0.3162), or alternatively setting standard deviation directly to 0.1. We assume standard deviation parameter in numpy/random generator is set to \\sqrt{0.1}.",
+      "how_tested": "Check sensitivity of baseline energy metric to the exact noise scale interpretation (0.1 vs \\sqrt{0.1}).",
+      "id": "07c11050c87d",
+      "question": "The paper states 'Gaussian noise with standard deviation \\sigma^2 = 0.1', which notationally confuses variance and standard deviation.",
+      "supporting_evidence": "Standard physics simulation noise setups in prior HNN literature.",
+      "target_id": "the-baseline-energy-metric-for-task-1-id",
+      "ts": "2026-12-15T20:28:24Z"
+    },
+    {
+      "assumption_made": "A fixed default random seed (e.g., seed 0) is used for all pseudo-random operations.",
+      "how_tested": "Check sensitivity of the final multiplied train loss value across multiple different random seeds.",
+      "id": "cad389ca6172",
+      "question": "What specific random seed is used for generating the initial trajectories and initializing the neural network weights?",
+      "supporting_evidence": "The paper does not report random seeds, which is standard in papers focusing on qualitative trajectory behavior rather than exact decimal leaderboard benchmarks.",
+      "target_id": "the-hnn-train-loss-for-task-2-ideal-pend",
+      "ts": "2026-12-15T20:29:53Z"
+    },
+    {
+      "assumption_made": "A fixed random seed of 0 is used for all pseudo-random operations.",
+      "how_tested": "Check sensitivity of the baseline train loss across a few different random seeds to ensure the resulting value remains within the reported confidence interval.",
+      "id": "3c12b5ebad4a",
+      "question": "What specific random seed was used for generating the initial coordinates, adding Gaussian noise, and initializing network weights?",
+      "supporting_evidence": "The paper does not report random seeds, but standard machine learning evaluation practices use fixed arbitrary seeds for determinism.",
+      "target_id": "the-baseline-train-loss-for-task-2-ideal",
+      "ts": "2026-12-15T20:32:10Z"
+    },
+    {
+      "assumption_made": "Initial positions $q_0$ and momenta $p_0$ are sampled uniformly within bounds that result in total energy falling in $[1.3, 2.3]$ using rejection sampling or direct inversion.",
+      "how_tested": "Check sensitivity of final test loss to variations in the initial state sampling seed or exact bounding box.",
+      "id": "44618e5e385c",
+      "question": "The exact uniform sampling method for initial coordinates $(q_0, p_0)$ given an energy range $[1.3, 2.3]$ is not explicitly specified.",
+      "supporting_evidence": "Standard practice for generating synthetic physics datasets where specific energy bands are desired.",
+      "target_id": "the-hnn-test-loss-for-task-2-ideal-pendu",
+      "ts": "2026-12-15T20:33:05Z"
+    },
+    {
+      "assumption_made": "Initial positions $q$ and momenta $p$ are generated by uniformly sampling energy $E \\in [1.3, 2.3]$ and phase angle, then mapping to $(q, p)$ via the pendulum Hamiltonian.",
+      "how_tested": "Check sensitivity of baseline test loss to variations in initial sampling seed.",
+      "id": "a19704175c7b",
+      "question": "Exact sampling procedure for initial coordinates given a total energy range [1.3, 2.3].",
+      "supporting_evidence": "Standard procedure for generating synthetic mechanical datasets when explicit sampling algorithms are omitted.",
+      "target_id": "the-baseline-test-loss-for-task-2-ideal",
+      "ts": "2026-12-15T20:34:56Z"
+    },
+    {
+      "assumption_made": "A fixed default random seed (e.g., 0) is used for all pseudo-random number generation.",
+      "how_tested": "Check sensitivity of the final scaled energy metric across multiple different random seeds (e.g., 0 to 9) to ensure stability within the reported tolerance bounds.",
+      "id": "840a8786db6e",
+      "question": "What is the specific random seed used for generating the synthetic trajectories and initializing neural network weights?",
+      "supporting_evidence": "The paper does not report random seeds, but standard machine learning evaluation practices rely on fixed default seeds for reproducibility.",
+      "target_id": "the-hnn-energy-metric-for-task-2-ideal-p",
+      "ts": "2026-12-15T20:36:15Z"
+    },
+    {
+      "assumption_made": "A default random seed (e.g., seed 0) is used for both data generation and model weight initialization.",
+      "how_tested": "Run multiple seeds (e.g., 5 different seeds) to measure the sensitivity and variance of the final multiplied energy metric around the expected value.",
+      "id": "ca87954d914f",
+      "question": "What specific random seed was used for generating the synthetic trajectories and initializing the neural network weights?",
+      "supporting_evidence": "Standard machine learning benchmarking practice when random seeds are omitted in the text.",
+      "target_id": "the-baseline-energy-metric-for-task-2-id",
+      "ts": "2026-12-15T20:39:41Z"
+    },
+    {
+      "assumption_made": "Assumed the standard convention of computing the mean L2 loss across all training samples.",
+      "how_tested": "Check if multiplying by sample count or averaging yields the target magnitude when combined with the learning rate and architecture.",
+      "id": "05c413cba4f5",
+      "question": "Does the reported L2 train loss represent the mean or sum of the loss function across training examples?",
+      "supporting_evidence": "Standard machine learning framework implementations (like PyTorch/TensorFlow) default to returning mean reduction for MSE/L2 losses.",
+      "target_id": "the-hnn-train-loss-for-task-3-real-pendu",
+      "ts": "2026-12-15T20:44:03Z"
+    },
+    {
+      "assumption_made": "Standard first-order forward/central finite differences between adjacent timestamp observations in the trajectory.",
+      "how_tested": "Check sensitivity of the baseline train loss to different finite difference stencils (e.g., forward vs central difference).",
+      "id": "6f224dc27db7",
+      "question": "What exact finite difference formula (e.g. forward difference, central difference) was used to calculate time derivatives for the real pendulum dataset where analytic derivatives were unavailable?",
+      "supporting_evidence": "The paper notes 'we calculated finite difference approximations' without specifying the stencil, which is standard practice when velocity/derivative observations are discrete.",
+      "target_id": "the-baseline-train-loss-for-task-3-real",
+      "ts": "2026-12-15T20:45:07Z"
+    },
+    {
+      "assumption_made": "Use standard first-order or central finite differences over the trajectory array to generate time derivatives.",
+      "how_tested": "Check test loss sensitivity to forward vs. central finite difference schemes.",
+      "id": "009b7616cf55",
+      "question": "The paper states that finite difference approximations were used where analytic time derivatives were unavailable (such as Task 3), but does not specify the exact finite difference stencil or padding/boundary handling used.",
+      "supporting_evidence": "Standard practice for discrete trajectory data where velocities are not directly recorded.",
+      "target_id": "the-hnn-test-loss-for-task-3-real-pendul",
+      "ts": "2026-12-15T20:47:11Z"
+    },
+    {
+      "assumption_made": "The raw $(q, p)$ time-series data from Schmidt & Lipson is split directly into the first 4/5 for training and last 1/5 for evaluation, with derivatives computed via standard finite differences without additional normalization beyond what was present in the source dataset.",
+      "how_tested": "Check sensitivity of the final test loss to minor variations in finite difference stencils or input scaling.",
+      "id": "1e9239538015",
+      "question": "The paper mentions using data from a Science paper by Schmidt & Lipson [35] but does not provide the exact numerical file or preprocessing pipeline (such as normalization, coordinate scaling, or finite difference stencil) used to obtain the training and test vectors.",
+      "supporting_evidence": "Appendix A explicitly details the 4/5 train and 1/5 test partition for Task 3 and states that finite differences were used where analytic derivatives were unavailable.",
+      "target_id": "the-baseline-test-loss-for-task-3-real-p",
+      "ts": "2026-12-15T20:49:51Z"
+    },
+    {
+      "assumption_made": "The first point of the test set (or a fixed index within the 1/5 test split) is used as the random test point for integration.",
+      "how_tested": "Check sensitivity of the resulting energy metric value across multiple initial points within the test set split.",
+      "id": "c12f89f2865c",
+      "question": "Which specific random test point from the test set is selected to initialize the integration for the energy metric calculation?",
+      "supporting_evidence": "The paper states integration starts from 'a random test point' but does not specify the exact index or random seed.",
+      "target_id": "the-hnn-energy-metric-for-task-3-real-pe",
+      "ts": "2026-12-15T20:50:08Z"
+    },
+    {
+      "assumption_made": "Use the first state vector of the $1/5$ test split trajectory as the initial condition $(q_0, p_0)$ for the integration span.",
+      "how_tested": "Check sensitivity of the resulting MSE metric to slight shifts in the starting index within the test split.",
+      "id": "9d3a764e5fd4",
+      "question": "Exactly which initial test point or points from the $1/5$ test split are chosen as the starting point for `solve_ivp` when computing the long-term energy MSE metric.",
+      "supporting_evidence": "Standard evaluation practice when a single test trajectory segment is provided is to initiate integration from the very beginning of the test partition.",
+      "target_id": "the-baseline-energy-metric-for-task-3-re",
+      "ts": "2026-12-15T20:51:18Z"
+    },
+    {
+      "assumption_made": "Use the 200 trajectories integrated via Runge-Kutta with an 80/20 train/test split (160 train trajectories, 40 test trajectories), or interpret the dataset size as 1000 trajectories. We assume the 200 trajectory figure governs the dataset used for training.",
+      "how_tested": "Check sensitivity of final train loss magnitude to total trajectory count (1000 vs 200).",
+      "id": "e4f6aee427d1",
+      "question": "The text mentions generating 1000 trajectories in the first paragraph of Section 4.1, but later states 'We used fourth-order Runge-Kutta integration to find 200 trajectories of 50 observations each'.",
+      "supporting_evidence": "Both numbers appear in Section 4.1, but 200 trajectories of 50 observations each matches standard dataset construction phrasing in the paper.",
+      "target_id": "the-hnn-train-loss-for-task-4-two-body-m",
+      "ts": "2026-12-15T20:53:19Z"
+    },
+    {
+      "assumption_made": "Use a fixed batch size of 200 as explicitly mandated in Section 4.1 for Task 4.",
+      "how_tested": "Check sensitivity of the final training loss to batch size 200 versus total dataset size batch size.",
+      "id": "22c22a71ef7a",
+      "question": "Section 4.1 states 'we used a batch size of 200', but Section 3.1 states 'we set the batch size to be the total number of examples.'",
+      "supporting_evidence": "Section 4.1 specifically details the hyperparameters for Task 4, overriding general defaults from Section 3.",
+      "target_id": "the-baseline-train-loss-for-task-4-two-b",
+      "ts": "2026-12-15T20:57:00Z"
+    },
+    {
+      "assumption_made": "Standard mean squared error ($L_2$ loss averaged over all batch elements and coordinate dimensions in the test set).",
+      "how_tested": "Check if the resulting scale matches the expected order of magnitude reported in Table 1.",
+      "id": "f43d1d37ffd2",
+      "question": "Exactly how the $L_2$ test loss is aggregated (mean over all time steps, trajectories, or sum of squared errors) when multiplied by $10^9$ to yield the reported table value.",
+      "supporting_evidence": "Standard machine learning evaluation practice for continuous regression tasks.",
+      "target_id": "the-baseline-test-loss-for-task-4-two-bo",
+      "ts": "2026-12-15T21:04:39Z"
+    },
+    {
+      "assumption_made": "A default random seed (e.g., seed 0) is used for all pseudo-random number generation.",
+      "how_tested": "Check sensitivity of the final energy metric value across multiple different random seeds.",
+      "id": "325810493a55",
+      "question": "What specific random seed was used for generating the initial trajectories and initializing the neural network weights?",
+      "supporting_evidence": "Standard machine learning benchmarking practice when the paper omits specific seed values.",
+      "target_id": "the-hnn-energy-metric-for-task-4-two-bod",
+      "ts": "2026-12-15T21:07:01Z"
+    },
+    {
+      "assumption_made": "Use the first test trajectory's initial state (or average over test trajectories) as the random test point.",
+      "how_tested": "Check sensitivity of the resulting energy metric value across multiple randomly sampled test points from the test set.",
+      "id": "a54987f1215e",
+      "question": "The paper specifies evaluating the energy metric by integrating starting from 'a random test point' using solve_ivp, but does not specify which exact test trajectory or initial point within the test set is chosen for this evaluation.",
+      "supporting_evidence": "Standard evaluation practice when paper leaves test point selection unspecified among a test set.",
+      "target_id": "the-baseline-energy-metric-for-task-4-tw",
+      "ts": "2026-12-15T21:09:02Z"
+    },
+    {
+      "assumption_made": "Trained for 10,000 gradient steps matching the multi-coordinate/two-body task (Section 4.1) referenced by Section 5.1.",
+      "how_tested": "Monitor the HNN train loss convergence curve to verify it reaches a stable plateau around the expected magnitude within 10,000 steps.",
+      "id": "1de0c345e26b",
+      "question": "The exact number of training epochs or gradient steps for Task 5 is stated as following Section 4.1 (\"trained for 10,000 gradient steps\"), but Section 5.1 mentions utilizing the training procedure from Section 4.1 without explicitly restating the step count.",
+      "supporting_evidence": "Section 5.1 explicitly states: 'Unless otherwise specified, we used the same training procedure as described in Section 4.1.'",
+      "target_id": "the-hnn-train-loss-for-task-5-pixel-pend",
+      "ts": "2026-12-15T21:10:31Z"
+    },
+    {
+      "assumption_made": "First-order forward differences $\\Delta z^t / \\Delta t = z^{t+1} - z^t$ (with $\\Delta t = 1$ time step) are used as the target derivatives.",
+      "how_tested": "Check sensitivity of the training loss to alternative central difference formulations.",
+      "id": "d19d9712b0c0",
+      "question": "How exactly are finite differences calculated from the discrete frame pairs to serve as targets for time derivatives in the pixel/latent space?",
+      "supporting_evidence": "Standard practice for discrete frame data where consecutive frames define temporal transitions.",
+      "target_id": "the-baseline-train-loss-for-task-5-pixel",
+      "ts": "2026-12-15T21:19:57Z"
+    },
+    {
+      "assumption_made": "A default random seed (e.g., `0`) is used for both environment trajectory sampling and neural network weight initialization.",
+      "how_tested": "Run multiple independent seeds to check the variance of the resulting HNN test loss multiplied by $10^3$ around the target value.",
+      "id": "308434612c98",
+      "question": "The paper does not specify the exact random seed used for generating the OpenAI Gym Pendulum-v0 trajectories and weight initialization.",
+      "supporting_evidence": "Standard practice in machine learning benchmarking when specific seeds are omitted is to fix a reproducible default seed.",
+      "target_id": "the-hnn-test-loss-for-task-5-pixel-pendu",
+      "ts": "2026-12-15T21:25:05Z"
+    },
+    {
+      "assumption_made": "An 80/20% train/test split over the 200 generated trajectories, matching the protocol used in Task 4.",
+      "how_tested": "Check sensitivity of the baseline test loss to split ratios like 70/30 or 85/15.",
+      "id": "5fbdadf5478f",
+      "question": "What is the exact train/test split ratio for Task 5 (Pixel pendulum)?",
+      "supporting_evidence": "Section 4.1 specifies an 80/20% train/test split over trajectories, which serves as the standard split convention across the paper's multi-trajectory experiments.",
+      "target_id": "the-baseline-test-loss-for-task-5-pixel",
+      "ts": "2026-12-15T21:26:03Z"
+    },
+    {
+      "assumption_made": "Use a default random seed (e.g., seed 0) for environment rollout generation and model weight initialization.",
+      "how_tested": "Run multiple trials with different random seeds and evaluate the variance of the final energy metric.",
+      "id": "0e4333fde71d",
+      "question": "The paper specifies training for Task 5 uses the training procedure from Section 4.1 (10,000 gradient steps, batch size 200) but does not state the exact random seed used for data generation and weight initialization.",
+      "supporting_evidence": "Standard machine learning benchmarking practice when seeds are omitted in the primary text.",
+      "target_id": "the-hnn-energy-metric-for-task-5-pixel-p",
+      "ts": "2026-12-15T21:28:19Z"
+    },
+    {
+      "assumption_made": "A fixed default random seed (e.g., seed=0) is used for all pseudo-random number generation.",
+      "how_tested": "Check sensitivity of the final baseline energy metric to variations in the random seed across multiple runs (e.g., seeds 0 through 4).",
+      "id": "463b60281f0b",
+      "question": "What specific random seed was used for weight initialization and data splitting/sampling in Task 5?",
+      "supporting_evidence": "Papers often omit initialization and data shuffling seeds; standard practice is to pick an arbitrary default and verify stability over multiple seeds.",
+      "target_id": "the-baseline-energy-metric-for-task-5-pi",
+      "ts": "2026-12-15T21:37:28Z"
+    },
+    {
+      "assumption_made": "A 500-step warm-start phase using Adam with learning rate $10^{-3}$ is applied prior to recording final train loss.",
+      "how_tested": "Check sensitivity of final train loss to the number of warm-start steps (e.g., testing 200 vs 1000 steps).",
+      "id": "4d33fb6a1e62",
+      "question": "The paper specifies the Adam optimizer and learning rate $10^{-3}$ for training, but does not state an explicit warm-start schedule or initialization seed for the three-body problem.",
+      "supporting_evidence": "Standard stabilization technique for neural network loss landscapes involving second-order derivatives through `tanh` activations.",
+      "target_id": "the-hnn-train-loss-for-the-three-body-pr",
+      "ts": "2026-12-15T21:38:51Z"
+    },
+    {
+      "assumption_made": "The implementation uses 10,000 gradient steps and batch size equal to the total dataset size, matching the setup described in Section 4.1 for Task 4 (Two-body problem).",
+      "how_tested": "Check if varying training steps between 2,000 and 10,000 substantially alters the resulting train loss reported in Table 2.",
+      "id": "ceb6094e8c36",
+      "question": "The main text of Appendix B mentions running the same set of experiments on the three-body problem but does not explicitly re-state the exact number of training steps or batch size used for Table 2.",
+      "supporting_evidence": "Appendix B states 'we ran the same set of experiments on the chaotic three-body problem,' implying the same hyperparameters from Section 4.1 were applied.",
+      "target_id": "the-baseline-train-loss-for-the-three-bo",
+      "ts": "2026-12-15T21:39:24Z"
+    },
+    {
+      "assumption_made": "The three-body dataset is generated using unit masses ($m_1 = m_2 = m_3 = 1$), gravitational constant $G = 1$, and initial positions/velocities sampled analogously to the two-body task with 200 trajectories of 50 observations each and an 80/20 train/test split.",
+      "how_tested": "Check sensitivity of the HNN test loss to variations in initial sampling radii and integration time steps.",
+      "id": "bfe9b2cc5e1d",
+      "question": "The paper mentions training on the three-body problem in Appendix B and reports Table 2 results, but does not explicitly detail the exact initial conditions, masses, and trajectory count specific to the three-body dataset generation.",
+      "supporting_evidence": "The paper notes in Section 4.1 and Appendix B that the three-body experiments followed the same experimental framework and setup as the two-body task.",
+      "target_id": "the-hnn-test-loss-for-the-three-body-pro",
+      "ts": "2026-12-15T21:40:30Z"
+    },
+    {
+      "assumption_made": "The three-body dataset is generated analogously to the two-body dataset (Section 4.1) scaled to three bodies, utilizing fourth-order Runge-Kutta integration.",
+      "how_tested": "Verify that training yields test loss values within the high variance / wide confidence intervals reported in Table 2.",
+      "id": "d8e0eede6250",
+      "question": "The paper presents the three-body results in Appendix B and Table 2 without exhaustively detailing the exact number of trajectories, initial conditions, and integration time step used specifically for the three-body dataset generation.",
+      "supporting_evidence": "The paper notes in Appendix B that the three-body setup follows the same experimental pipeline as the two-body task described in Section 4.1.",
+      "target_id": "the-baseline-test-loss-for-the-three-bod",
+      "ts": "2026-12-15T21:41:14Z"
+    },
+    {
+      "assumption_made": "Adopt the exact data generation protocol from the two-body problem (Task 4): 1000 trajectories (or a proportional subset for training/testing), 50 observations per trajectory, integrated via 4th-order Runge-Kutta, with unit masses and gravitational constant.",
+      "how_tested": "Check sensitivity of the final energy MSE by varying the number of training trajectories and integration time span.",
+      "id": "4b66c4b75ed7",
+      "question": "The paper does not provide the exact dataset generation parameters (initial positions, velocities, time step, trajectory length, and number of trajectories) for the three-body problem, only mentioning in Appendix B that they ran the same set of experiments as the two-body problem.",
+      "supporting_evidence": "The paper explicitly states in Appendix B: 'having achieved success on the two-body problem, we ran the same set of experiments on the chaotic three-body problem.'",
+      "target_id": "the-hnn-energy-mse-for-the-three-body-pr",
+      "ts": "2026-12-15T21:43:01Z"
+    },
+    {
+      "assumption_made": "Adopt the exact same dataset generation parameters as Task 4 (1000 trajectories, 50 observations each, 80/20 train/test split, and near-circular randomized initial conditions with $\\sigma^2 = 0.05$ noise).",
+      "how_tested": "Check if training loss and test loss magnitudes align with the values reported in Table 2 ($9.6 \\pm 7$ for train loss, $38 \\pm 40$ for test loss).",
+      "id": "85099e133436",
+      "question": "The paper provides preliminary results for the three-body problem in Appendix B and Table 2, but does not explicitly state the exact dataset size (number of trajectories and observations per trajectory) or initialization bounds used for the three-body data generation, unlike the two-body task (Task 4) which uses 1000 trajectories of 50 observations.",
+      "supporting_evidence": "The paper states in Section 4 that for the two-body problem they ran a set of experiments, and \"Having achieved success on the two-body problem, we ran the same set of experiments on the chaotic three-body problem,\" implying identical data generation pipelines.",
+      "target_id": "the-baseline-energy-mse-for-the-three-bo",
+      "ts": "2026-12-15T21:44:04Z"
     }
   ]
 }

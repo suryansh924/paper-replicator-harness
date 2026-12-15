@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 4628.629684448242,
+    "discrepancy": 4591.629684448242,
+    "passed": false,
+    "relative_gap": 124.09809957968223
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-train-loss-for-task-1-ideal-mass-attempt3-c_l2ivb3",
+  "elapsed_seconds": 18.022,
+  "end": "2026-12-15T20:16:02Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1446,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3421,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "04b06f1d6186d97b5904f01188c4b3cca9edf8e6ac9dd2b16648b94d472a39f6"
+  },
+  "returncode": 0,
+  "run_id": "9da955f2940d4b34b382bd65a8b14a7b",
+  "start": "2026-12-15T20:15:44Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-train-loss-for-task-1-ideal-mass",
+  "timed_out": false
+}

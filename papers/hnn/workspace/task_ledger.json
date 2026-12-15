@@ -15,6 +15,1318 @@
       },
       "event": "recover_orphaned_active_target",
       "ts": "2026-12-14T17:32:04Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-1-ideal-mass"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:14:32Z"
+    },
+    {
+      "detail": {
+        "head": "ff5e5f6f258bbb2c765f1e408c2531f94098925254a3567783d3bf8ab3c952a6",
+        "seq": 0
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:15:11Z"
+    },
+    {
+      "detail": {
+        "head": "786164f9e7093b626ba06584c902c0e9ba94d3f29a639f7f5cf958cde09da08d",
+        "seq": 1
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:15:33Z"
+    },
+    {
+      "detail": {
+        "head": "3fea12b5d6e56c6910d1c85823db285d357bfe9972d1332226beaaea340e8dd1",
+        "seq": 2
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:16:02Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-1-ideal-mass"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:16:02Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-1-ideal"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:16:37Z"
+    },
+    {
+      "detail": {
+        "head": "6a875d365ae3f097fc86058fbaf8507346740fb1aa954721b53019dbfe71989c",
+        "seq": 3
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:16:56Z"
+    },
+    {
+      "detail": {
+        "head": "0bbd6fe34128c1fe4cbc0899b70c4395c88e52aee36288f822a3b26788a4437f",
+        "seq": 4
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:17:18Z"
+    },
+    {
+      "detail": {
+        "head": "b0ef343c6f35e1b31563542cd7e74223c79da5c051ec5f064c4c5f7703b84bba",
+        "seq": 5
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:17:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-1-ideal"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:17:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-1-ideal-mass"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:19:31Z"
+    },
+    {
+      "detail": {
+        "head": "eae51d651c21c122f602aad6adb0cd25fb6faf75a3e07572ae909e3629cfe58e",
+        "seq": 6
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:19:54Z"
+    },
+    {
+      "detail": {
+        "head": "cee11764ac4dde266b09ae2328dfb674f4718e48012a233035539f6ea0e120c4",
+        "seq": 7
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:20:19Z"
+    },
+    {
+      "detail": {
+        "head": "4a09c2fd7f6110477bbc0a4ff96dd36d92892fdde34a9f927d77e3e8c6d15fa3",
+        "seq": 8
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:20:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-1-ideal-mass"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:20:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-1-ideal"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:22:00Z"
+    },
+    {
+      "detail": {
+        "head": "bd6f4aae70e68bed01c43249754ed195a7a0cb1558562e6cbce538be36caa46e",
+        "seq": 9
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:23:07Z"
+    },
+    {
+      "detail": {
+        "head": "3f91bf70a7c24dfac6ab0ee35f8f61a744cdc55e14d405f9ba648f7acfa15918",
+        "seq": 10
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:23:24Z"
+    },
+    {
+      "detail": {
+        "head": "cf3b0cbeee56aa6160cb7689338d81ea70e38e74a983ad719f0f089b73806d34",
+        "seq": 11
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:23:49Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-1-ideal"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:23:49Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-1-ideal-m"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:24:03Z"
+    },
+    {
+      "detail": {
+        "head": "7ff5097052d624102d0f3198b9f7ce3d3aea5d54f03d961efbca70ed30699983",
+        "seq": 12
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:24:30Z"
+    },
+    {
+      "detail": {
+        "head": "374e087bae5ffa6bf76eed867765ba618bc4334b32ce9acb6550b351af21ce8f",
+        "seq": 13
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:24:51Z"
+    },
+    {
+      "detail": {
+        "head": "88130da1e2eeca9d99a858eb8a242be71db8219547935ed567bddb6e6e9021ba",
+        "seq": 14
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:25:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-1-ideal-m"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:25:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-1-id"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:28:24Z"
+    },
+    {
+      "detail": {
+        "head": "48d0e36b3bf3095272893018abfb1b2b1e7e84729c89bafc5682a1118beb5fe1",
+        "seq": 15
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:28:56Z"
+    },
+    {
+      "detail": {
+        "head": "a106ac6d8f6324e316c414f9c8d80005de041213a429196ef32c233e3ee14a81",
+        "seq": 16
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:29:13Z"
+    },
+    {
+      "detail": {
+        "head": "1b23b438a8b52fdc25a5a3a6e22954afb771185626ed2ab89a94def5953eb173",
+        "seq": 17
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:29:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-1-id"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:29:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-2-ideal-pend"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:29:53Z"
+    },
+    {
+      "detail": {
+        "head": "6ad5f0e3a08aa0e7ce18bc7e15953f61b167936f5b460146dbf037a26a220d6b",
+        "seq": 18
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:30:21Z"
+    },
+    {
+      "detail": {
+        "head": "e75f8861d839fc4928229652bd39fbe5a9a0159c0066d45be8bb83e717b98203",
+        "seq": 19
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:30:59Z"
+    },
+    {
+      "detail": {
+        "head": "c47c44cd7eb8b73c0cf1869a3d3e9d5cf0ef633de05ebb7550fc5f523cbe3803",
+        "seq": 20
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:31:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-2-ideal-pend"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:31:31Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-2-ideal"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:32:10Z"
+    },
+    {
+      "detail": {
+        "head": "3317187f3fbfd5456ef9688e8e9445c38e8e8387111114396dbcaa662e454efd",
+        "seq": 21
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:32:19Z"
+    },
+    {
+      "detail": {
+        "head": "ca0464dbb604a579f7ac7689ad541677c9990bda15642e5f9c6ff3deeed73ab8",
+        "seq": 22
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:32:34Z"
+    },
+    {
+      "detail": {
+        "head": "f20928bfc713b04eb6c4ff07322c6956aad35f644d94a45671e7a76ae4ba2ac1",
+        "seq": 23
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:32:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-2-ideal"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:32:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-2-ideal-pendu"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:33:05Z"
+    },
+    {
+      "detail": {
+        "head": "a9f7b32d0c676e398c37741c6c15aedcc08b47e8225d70a912432f289b409b6f",
+        "seq": 24
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:33:38Z"
+    },
+    {
+      "detail": {
+        "head": "2c4e71a893d6e7556d7834be32e6b1d91d0f20d8b8612bdb7a1fb4908587336e",
+        "seq": 25
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:33:59Z"
+    },
+    {
+      "detail": {
+        "head": "8024407d055ad55a29f804623a6ba8c4e11ce745e8bd15d755b5a4de9ae07684",
+        "seq": 26
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:34:26Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-2-ideal-pendu"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:34:26Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-2-ideal"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:34:56Z"
+    },
+    {
+      "detail": {
+        "head": "493f2d6901307ade356b5d9d283392cc11986eead593440ae1b03a4e7547fc1b",
+        "seq": 27
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:35:13Z"
+    },
+    {
+      "detail": {
+        "head": "0d0d699b8aca8788673551a44895ff36cd5cfaf8b4e35f936158dd2dc5f478f7",
+        "seq": 28
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:35:29Z"
+    },
+    {
+      "detail": {
+        "head": "f2ff4a91bf8f2aadd1a4eb53d0808aa0786f8b54dfc192fcce6da660d680126f",
+        "seq": 29
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:35:56Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-2-ideal"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:35:56Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-2-ideal-p"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:36:15Z"
+    },
+    {
+      "detail": {
+        "head": "0cc19e91bdd76e2367d9906e5454a7c6437e492a8eaf413cd8bbf68f9fd4f68e",
+        "seq": 30
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:36:30Z"
+    },
+    {
+      "detail": {
+        "head": "24395e3c9b88142c561881199d2dcc0e6ddf19e06129194bca51bdc9e8deadca",
+        "seq": 31
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:37:55Z"
+    },
+    {
+      "detail": {
+        "head": "1232d82dc095fe49b315dbc5e4e1efa8febd4fca4ae2c0101958bc013cb789ce",
+        "seq": 32
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:39:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-2-ideal-p"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:39:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-2-id"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:39:41Z"
+    },
+    {
+      "detail": {
+        "head": "dc400c442b7a336f3bb897ed6eaa1b107eb5b89191188146aa10ebeddc4cf26b",
+        "seq": 33
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:40:24Z"
+    },
+    {
+      "detail": {
+        "head": "a21385af32b7ce1c4c56a8b1877c771cb19d271a403e89fc9dc4f232da48fa7f",
+        "seq": 34
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:40:51Z"
+    },
+    {
+      "detail": {
+        "head": "74d5344fb1328cef602365bd3fa42d927493139b6fccfff7b19937f2eaeaf006",
+        "seq": 35
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:41:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-2-id"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:41:18Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-3-real-pendu"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:44:03Z"
+    },
+    {
+      "detail": {
+        "head": "f9ecea3ea6af1a7c6c31742e65ba06213d8a20ba2288bd6894cd2751a5ee6358",
+        "seq": 36
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:44:16Z"
+    },
+    {
+      "detail": {
+        "head": "84035c17163e2718ea411ef5a0b80731ea2a0cea24753b838290d6995c56f158",
+        "seq": 37
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:44:42Z"
+    },
+    {
+      "detail": {
+        "head": "b413b8d74abd728cdb637cc54bdd3e4f522fb69926d69e183c560b831457899a",
+        "seq": 38
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:44:55Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-3-real-pendu"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:44:55Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-3-real"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:45:07Z"
+    },
+    {
+      "detail": {
+        "head": "58649768d48124cf3c31e71b1313a877778d5526fef9b0cd789c6fe2edba9b40",
+        "seq": 39
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:46:05Z"
+    },
+    {
+      "detail": {
+        "head": "aa1a7fb82adc0fc5042f83e6af186916ab7d61f0d50da277b66314711846ec28",
+        "seq": 40
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:46:25Z"
+    },
+    {
+      "detail": {
+        "head": "0a02e642394e87fd958f2f56d58d66814239c9677c99e27d84500c513aac7241",
+        "seq": 41
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:46:50Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-3-real"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:46:50Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-3-real-pendul"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:47:11Z"
+    },
+    {
+      "detail": {
+        "head": "a0f49c50932d5785bef07181efe50db99a54f38106734c19a05f048cf411de39",
+        "seq": 42
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:47:41Z"
+    },
+    {
+      "detail": {
+        "head": "92672a078bf0167e50a18182b152b9574762873049904a74c56d7feee3eaa6e0",
+        "seq": 43
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:48:07Z"
+    },
+    {
+      "detail": {
+        "head": "3d2f1a7c0a01d850212e7da748d5df688a2d2330ca6cab6277ea1d2a991e3844",
+        "seq": 44
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:48:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-3-real-pendul"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:48:38Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-3-real-p"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:49:51Z"
+    },
+    {
+      "detail": {
+        "head": "cc8b10dde204e15fcc27dec7d8c5c5c33d72a54a717a25c68a679eb10f817f77",
+        "seq": 45
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:49:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-3-real-p"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:49:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-3-real-pe"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:50:08Z"
+    },
+    {
+      "detail": {
+        "head": "8e4255894bfe6c3bb94cf501a423dfeb67d87ffae8b356ae37440dd417fb8414",
+        "seq": 46
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:50:24Z"
+    },
+    {
+      "detail": {
+        "head": "95378eb3e800335cbff0cfdde6e19c068b94741f2bd3ce44bef4e19dd0972779",
+        "seq": 47
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:50:42Z"
+    },
+    {
+      "detail": {
+        "head": "e755779f646cf8d9581cf35dd2b02c5798b1f613bef1ae8e8df915491d9cfb1e",
+        "seq": 48
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:50:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-3-real-pe"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:50:57Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-3-re"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:51:18Z"
+    },
+    {
+      "detail": {
+        "head": "c341b52a94d237be6ed9121a577a9360ecab6606a7a50cf8344a37a2cdf66a68",
+        "seq": 49
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:51:42Z"
+    },
+    {
+      "detail": {
+        "head": "ba7f05db381b730e2d5c3f43a02c2e5d24d5fa33c7c7d1ae048c3c8dbbf00eaa",
+        "seq": 50
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:52:08Z"
+    },
+    {
+      "detail": {
+        "head": "edffaa006a484f4416b7f127fad4b0390b8b8d376ace1e4369d8a49a5a578003",
+        "seq": 51
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:52:13Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-3-re"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:52:13Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-4-two-body-m"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:53:19Z"
+    },
+    {
+      "detail": {
+        "head": "3d6ffd3d6ac6dd392fbc7ae2d39a8f71974e51f379da190873cd30378ffedd18",
+        "seq": 52
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:54:28Z"
+    },
+    {
+      "detail": {
+        "head": "82618dea10c3a1b8bcffe47fca223328439ef4f8718712dfb3587f3b270393d6",
+        "seq": 53
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:55:40Z"
+    },
+    {
+      "detail": {
+        "head": "d6d757ed02df7ee40f80725fad379ab0a4baf6a4890acdaecc6f016fe2737758",
+        "seq": 54
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:56:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-4-two-body-m"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:56:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-4-two-b"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:57:00Z"
+    },
+    {
+      "detail": {
+        "head": "d23e30f72a94abf6967ff8d0749789e0f4d29cc14936389eddb7b54a3b4ddf03",
+        "seq": 55
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:57:23Z"
+    },
+    {
+      "detail": {
+        "head": "61de4a8b149889ae7a8ca8c102ba30903c1c3dafd0e6534b5245ab93d281600f",
+        "seq": 56
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:57:44Z"
+    },
+    {
+      "detail": {
+        "head": "9333c7223342381e0137d358c0ff5e67deb127980c8772fb3db4906671c15638",
+        "seq": 57
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:58:16Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-4-two-b"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T20:58:16Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-4-two-body-mu"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T20:59:06Z"
+    },
+    {
+      "detail": {
+        "head": "a02615379a0231d02b12754b0739fb4f1bbdf631896f9425978ca76e1aa1689c",
+        "seq": 58
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T20:59:20Z"
+    },
+    {
+      "detail": {
+        "head": "4f2ba552d845be3bc67d4b71c2c23cbd78302e034ed7b9d1bf070d9aac6583e7",
+        "seq": 59
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:00:02Z"
+    },
+    {
+      "detail": {
+        "head": "37b2481d80b973cfab6d9d4c8545876d75f659335185b1e6ffb4bcdb770f4d9d",
+        "seq": 60
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:01:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-4-two-body-mu"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:01:11Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-4-two-bo"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:04:39Z"
+    },
+    {
+      "detail": {
+        "head": "ac2fecb85d38ebb5094a00a2ba081dba981a119c79b136d15cc5f23bd8faf473",
+        "seq": 61
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:05:13Z"
+    },
+    {
+      "detail": {
+        "head": "48c51fc8b4913609985e60750e49ff6a15d604a05ead0826e1ef42828012c541",
+        "seq": 62
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:06:01Z"
+    },
+    {
+      "detail": {
+        "head": "c235ac4280b5c953c277c9aaf4a37705fcf4b77c87668e7756c50bc8f4281a3c",
+        "seq": 63
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:06:33Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-4-two-bo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:06:33Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-4-two-bod"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:07:01Z"
+    },
+    {
+      "detail": {
+        "head": "8f918d31be1a9bb64b2456afcc77d7ce1dc485c70b83cf2b7fc360af05be9d49",
+        "seq": 64
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:07:47Z"
+    },
+    {
+      "detail": {
+        "head": "ba870ad47639ce2f6801b673b603dad3bc6cf16751e6d255cac18e8698a805ed",
+        "seq": 65
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:08:45Z"
+    },
+    {
+      "detail": {
+        "head": "fee86a8cfb880c6dafaaab28f865a65508302ccc2ff5a449ceca1a44703f5a27",
+        "seq": 66
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:08:51Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-4-two-bod"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:08:51Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-4-tw"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:09:02Z"
+    },
+    {
+      "detail": {
+        "head": "fd6cea4758efbbceae1ba92cf1e6a1b3bc1bfd417531097da2b2a4075ab49197",
+        "seq": 67
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:09:14Z"
+    },
+    {
+      "detail": {
+        "head": "58227b3a1f6fc905bb2a41366f935465a9996fd32461d9918323b082120c6852",
+        "seq": 68
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:09:42Z"
+    },
+    {
+      "detail": {
+        "head": "308150a054ed96e52cd40ecfe7c893ba64fbda37c587bba01f6c4fa65fa9b103",
+        "seq": 69
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:10:21Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-4-tw"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:10:21Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-5-pixel-pend"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:10:31Z"
+    },
+    {
+      "detail": {
+        "head": "0147b4f5503fd0dc4820045e204768fe26fb13ca8f622aad31a7239ba4c26d9b",
+        "seq": 70
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:11:14Z"
+    },
+    {
+      "detail": {
+        "head": "485bc4b199594d7339885f03c4ba02857f305428d31806893060f06a8559fc46",
+        "seq": 71
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:15:42Z"
+    },
+    {
+      "detail": {
+        "head": "9e201a8354a273deeb68bb367ef90ef84427cde9189d1e2e111f751f53ab29a5",
+        "seq": 72
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:19:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-task-5-pixel-pend"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:19:47Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-5-pixel"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:19:57Z"
+    },
+    {
+      "detail": {
+        "head": "465787fe273c5a5020ddd21d6ef714619a4e7cd006d1d513dcf72a662dfb1c77",
+        "seq": 73
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:20:37Z"
+    },
+    {
+      "detail": {
+        "head": "00d33f9c04085da54897da6b77165998606975da465ab8d3c1c9e5a3661e16d8",
+        "seq": 74
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:24:17Z"
+    },
+    {
+      "detail": {
+        "head": "c0950e6eb754eafe9a7e38b913a0c05adaacbe1e6c6d221d6be296f99bd566b1",
+        "seq": 75
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:24:54Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-task-5-pixel"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:24:54Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-5-pixel-pendu"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:25:05Z"
+    },
+    {
+      "detail": {
+        "head": "210f1d430272af255019fe3fe08c75c1d0bfd3840a41d5d258857f7b66835969",
+        "seq": 76
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:25:21Z"
+    },
+    {
+      "detail": {
+        "head": "8f59f1af9449c87bc0653c41da29dd194a10e1907cc2e2208bf7214e6e13febe",
+        "seq": 77
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:25:28Z"
+    },
+    {
+      "detail": {
+        "head": "24b8fd2784f77a2dfdd104329f71ba40507ee8bfea968954e09bb8613677ac48",
+        "seq": 78
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:25:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-task-5-pixel-pendu"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:25:53Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-5-pixel"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:26:03Z"
+    },
+    {
+      "detail": {
+        "head": "6cdaa92d242b5f16d125ea79e42ed217dec235ae1143da7a3bf14b9ed49964eb",
+        "seq": 79
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:26:12Z"
+    },
+    {
+      "detail": {
+        "head": "971c208d7acd9e7c33492d735e7d996728e2d6f279b8b48a03e13757817b58cd",
+        "seq": 80
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:26:24Z"
+    },
+    {
+      "detail": {
+        "head": "f37b199b63292d9885127350c27467ac097612d82bea958b3f66ed3655c3a8bd",
+        "seq": 81
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:26:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-task-5-pixel"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:26:32Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-5-pixel-p"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:28:19Z"
+    },
+    {
+      "detail": {
+        "head": "c2785015896a1ae7a841831db5566510ce36392ce83f3686efd2e0ffbcbf0037",
+        "seq": 82
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:28:58Z"
+    },
+    {
+      "detail": {
+        "head": "3de1f5ccfc024c75cce54fc3298b02705f4d119e99a486d25b5ace3f2beceba7",
+        "seq": 83
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:32:57Z"
+    },
+    {
+      "detail": {
+        "head": "9a88478405f717597285c5906e43d07007eff7ce0335d83e81c04af2887bc3a3",
+        "seq": 84
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:36:59Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-metric-for-task-5-pixel-p"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:36:59Z"
+    },
+    {
+      "detail": {
+        "reason": "The spec states in section 2 that the HNN derivative equation has a typo: \u201c$\\frac{dz_q}{dt} = \\frac{\\partial H_\\theta}{\\partial z_p}, \\quad \\frac{dz_p}{dt} = -_\\theta\\frac{\\partial H}{\\partial z_q}$\u201d with misplaced characters and wrong subscript. However, more importantly, in section 5 the spec states that integration is performed using the baseline model's predicted dynamics, whereas the paper states (and Section 5.2 explains) that the integration and evaluation are performed using the Hamiltonian Neural Network (HNN) or comparing models appropriately; specifically Table 1 lists energy metrics for both baseline and HNN, and multiplying the baseline metric by 10^3 gives 9.3, but the spec's text in section 5 mentions integrating the baseline model when discussing the evaluation metric.",
+        "subject": "the-baseline-energy-metric-for-task-5-pi"
+      },
+      "event": "spec_rejected",
+      "ts": "2026-12-15T21:37:16Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-5-pi"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:37:28Z"
+    },
+    {
+      "detail": {
+        "head": "bcc26ea0735c6decfd9f919c6726e3cd81cb411bf95de74cd390c9d7182c0315",
+        "seq": 85
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:38:01Z"
+    },
+    {
+      "detail": {
+        "head": "3a6b84b47b8a79639613cca5700d6262360f044c098dcf78eb140da875148a59",
+        "seq": 86
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:38:10Z"
+    },
+    {
+      "detail": {
+        "head": "f1a44c144c64ac1a93165a65c9258fb7de26e36ffc592e30b4567024c5368795",
+        "seq": 87
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:38:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-metric-for-task-5-pi"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:38:24Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-the-three-body-pr"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:38:51Z"
+    },
+    {
+      "detail": {
+        "head": "e6f97e58d6b2648604b854ea4fa02293b9370e9f5c9a6c2a0d43006c2c23d6e7",
+        "seq": 88
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:38:59Z"
+    },
+    {
+      "detail": {
+        "head": "922f1c11b92d3dc0da6c8f09d41d2aaf300a63eca8b6c61d29150f581868a94f",
+        "seq": 89
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:39:06Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-train-loss-for-the-three-body-pr"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:39:06Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-the-three-bo"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:39:24Z"
+    },
+    {
+      "detail": {
+        "head": "26d8a79cbf0d55ff5a6b815c0a0f9fad59b15c2687320b6e9d905397fc54c3df",
+        "seq": 90
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:40:10Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-train-loss-for-the-three-bo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:40:10Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-the-three-body-pro"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:40:30Z"
+    },
+    {
+      "detail": {
+        "head": "b134221a442feed27b3d50ff4c9a09eea6263d0454c67aa8778572e100746c44",
+        "seq": 91
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:40:42Z"
+    },
+    {
+      "detail": {
+        "head": "d723842b7ba23f9e5f784b534c102f7baf57f230c7c9c38c7c15b7cca324885d",
+        "seq": 92
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:40:57Z"
+    },
+    {
+      "detail": {
+        "head": "ff30ac4c369fe6968e3f04abe1441e116b14b1bb39f0f073488af4565afff5a5",
+        "seq": 93
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:41:05Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-test-loss-for-the-three-body-pro"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:41:05Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-the-three-bod"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:41:14Z"
+    },
+    {
+      "detail": {
+        "head": "a2a6410dde68c70e2236237e2c78f22caa29623183327dca0d540c81c0e609a2",
+        "seq": 94
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:42:43Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-test-loss-for-the-three-bod"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:42:43Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-mse-for-the-three-body-pr"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:43:01Z"
+    },
+    {
+      "detail": {
+        "head": "5d298bc97b6f9f5aad63e278a42e73bb0815454002b3ad91f899bfbe4bc1bc50",
+        "seq": 95
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:43:23Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-hnn-energy-mse-for-the-three-body-pr"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:43:23Z"
+    },
+    {
+      "detail": {
+        "reason": "The claim states that the baseline energy MSE multiplied by 10^2 equals 1100, but Table 2 reports it as 1.1e4 (which is 11,000, or 110 * 10^2).",
+        "subject": "the-baseline-energy-mse-for-the-three-bo"
+      },
+      "event": "claim_flagged",
+      "ts": "2026-12-15T21:44:04Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-mse-for-the-three-bo"
+      },
+      "event": "activate_target",
+      "ts": "2026-12-15T21:44:04Z"
+    },
+    {
+      "detail": {
+        "head": "b0be7c79a9729cab14a20681212bc994f79cc3f39c6938038d8dd5b6e56bf165",
+        "seq": 96
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:44:19Z"
+    },
+    {
+      "detail": {
+        "head": "b41477fd096a5063a82e440845184cd86cbf8c98805a3250ffe33849930c8b00",
+        "seq": 97
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:44:32Z"
+    },
+    {
+      "detail": {
+        "head": "669e5845e6b2daccdbd1d6fa22faf9f7b230df7837fec8f1618f02ac076e587a",
+        "seq": 98
+      },
+      "event": "run_chain_head",
+      "ts": "2026-12-15T21:44:42Z"
+    },
+    {
+      "detail": {
+        "target_id": "the-baseline-energy-mse-for-the-three-bo"
+      },
+      "event": "deactivate_target",
+      "ts": "2026-12-15T21:44:42Z"
     }
   ],
   "open_questions": [],

@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 0.0014108901110248377,
+    "discrepancy": 13.998589109888975,
+    "passed": false,
+    "relative_gap": 0.9998992221349268
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-3-real-pe-attempt3-t25tgu5n",
+  "elapsed_seconds": 10.859,
+  "end": "2026-12-15T20:50:57Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 1521,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 3229,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "8ea937bf749f04ada3d51cbd750070251d79f6ac6c4fec14b0a333b81496fb63"
+  },
+  "returncode": 0,
+  "run_id": "7dc436125fad4cdab3e756e4f9e2ab1d",
+  "start": "2026-12-15T20:50:46Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-energy-metric-for-task-3-real-pe",
+  "timed_out": false
+}

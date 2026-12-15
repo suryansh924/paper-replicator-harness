@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python",
+    "run.py"
+  ],
+  "comparison": {
+    "candidate": 111074.28664337643,
+    "discrepancy": 111035.28664337643,
+    "passed": false,
+    "relative_gap": 2847.0586318814467
+  },
+  "cwd": "/var/folders/1_/86sxbdk55v790461blg7n7xr0000gn/T/the-hnn-energy-metric-for-task-4-two-bod-attempt1-dpoiwq0b",
+  "elapsed_seconds": 29.886,
+  "end": "2026-12-15T21:07:47Z",
+  "generation": {
+    "code_commit": "1fc96c78fab7e840f12bfd16ffd9fa428eb601f8",
+    "completion_tokens": 2860,
+    "model": "gemini-3.5-flash-lite",
+    "prompt_commit": "2110f3121c3835f2540d169a53b256264a279027",
+    "prompt_sha256": "fa665f51764dbc4b3a3a8f1f3b6b2c7d54909adda0bb5a1a309161c0c8c4c070",
+    "prompt_tokens": 1870,
+    "prompts_dirty": false,
+    "provider": "gemini"
+  },
+  "isolation": "container:replicator-sandbox",
+  "output_file_hashes": {
+    "candidate.json": "25946f36d4a0d7cda6370cb9730a79908d7f1b57211871fdbb5fe19823e0ab9e"
+  },
+  "returncode": 0,
+  "run_id": "9d275557a00c41adac8f6a2b12b220ec",
+  "start": "2026-12-15T21:07:17Z",
+  "stderr": "",
+  "stdout": "",
+  "success": true,
+  "target_id": "the-hnn-energy-metric-for-task-4-two-bod",
+  "timed_out": false
+}
